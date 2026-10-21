@@ -46,12 +46,14 @@ npm run phase -- reset        # 任务结束或重来
 
 ## 验证
 
-- `npm run gate`：**交付前的统一门禁**，按 `spec/DONE.yaml` 依次执行测试、类型检查、测试完整性、架构不变量与变更范围检查，任一 required 项失败即拒绝放行。人工无法口头豁免。
+- `npm run check`：**交付前跑这个**。先执行全部自动门禁，再列出无法机械判定、必须由人确认的事项（自动从 `spec/INVARIANTS.md` 提取 `[人工]` 条目）。
+- `npm run gate`：只跑自动门禁，输出简洁，供 CI 与 pre-commit 使用。退出码非0 即失败。
 - `npm test`：评分、输入边界与来源校验。
 - `npm run typecheck`：TypeScript 检查。
-- `npm run check:test-integrity`：统计测试文件/用例/断言数并与 `spec/test-baseline.json` 比对，任何下降或出现 `skip`/`only` 均失败，防止靠删断言让测试变绿。新增测试后需同步上调基线。
-- `npm run check:invariants`：校验 `spec/INVARIANTS.md` 中可静态判定的条目（Collection access覆盖、前台不直连数据库、四套模板源样式齐备、验证脚本须带本地实例断言）。
-- `npm run check:scope`：变更范围与受保护路径检查。未初始化 git 时降级为静态检查并提示。
+- `npm run baseline`：重算 `spec/test-baseline.json`。新增测试后需上调计数；`node scripts/update-baseline.mjs --dry-run` 可先看逐文件差异。计数下降时脚本会警告 —— 确认不是靠删断言让测试变绿。
+- `npm run check:test-integrity`：统计测试文件/用例/断言数并与基线比对，任何下降或出现 `skip`/`only` 均失败。
+- `npm run check:invariants`：校验 `spec/INVARIANTS.md` 中可静态判定的条目（Collection access 覆盖、前台不直连数据库、四套模板源样式齐备、验证脚本须带本地实例断言）。
+- `npm run check:scope`：变更范围与受保护路径检查。
 - `npm run build`，然后 `npm start -- -p 3100`：生产构建与运行。
 - `node_modules/.bin/tsx.cmd scripts/verify-site.ts`：本机 Chrome 浏览器端到端检查，截图写入 `docs/verification`。脚本创建临时账号、询盘、101 条线索分页数据、505 条访问分页数据及内容/配图，验证跟进、阶段历史、内容增删改、站点设置和主题，再恢复设置并删除自身创建的记录。连续运行应间隔至少一分钟，或重启专用测试服务，以避免前一次请求占用限流额度。默认测试本地 3000 端口，可用 `TEST_BASE_URL` 指定隔离测试实例。不要对生产数据库执行。
 - 修改 Collection 后执行 `npm run payload -- generate:types`；修改后台组件注册后执行 `npm run payload -- generate:importmap`。

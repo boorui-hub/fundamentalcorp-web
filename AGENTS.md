@@ -98,12 +98,18 @@
 
 | 命令 | 作用 |
 |---|---|
-| `npm run gate` | 执行全部 required 检查，任一失败即拒绝放行 |
+| `npm run check` | **交付前用这个**：跑门禁 + 列出需人工确认的事项 |
+| `npm run gate` | 只跑自动检查（pre-commit 与 CI 用这个） |
+| `npm run baseline` | 重算测试基线；`--dry-run` 可先看差异 |
 | `npm run phase -- status` | 查看当前阶段与待满足证据 |
 | `npm run phase -- start` | 开始一个任务，进入 spec 阶段 |
 | `npm run phase -- advance` | 校验证据并执行绑定命令，通过才推进 |
 | `npm run check:test-integrity` | 用例数/断言数不得低于 `spec/test-baseline.json`；拦截 skip/only |
 | `npm run check:invariants` | 校验 22 个 Collection 的 access、前台不得直连数据库、验证脚本须带本地断言 |
 | `npm run check:scope` | 变更范围与受保护路径检查 |
+
+**测试基线**：新增测试后跑 `npm run baseline` 上调计数。若计数下降，先确认不是靠删断言让测试变绿 —— 该脚本会打印逐文件差异并警告。
+
+`npm run check` 会从 `spec/INVARIANTS.md` 自动提取所有 `[人工]` 条目。门禁全绿**不代表**这些已满足，只代表机器能判的都判过了。
 
 `.git/hooks/pre-commit` 已接入门禁，`git commit` 时自动执行。规则来源：`spec/DONE.yaml`。

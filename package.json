@@ -12,6 +12,8 @@
     "seed": "tsx scripts/seed.ts",
     "test": "tsx --test tests/*.test.ts",
     "gate": "node scripts/gate.mjs",
+    "check": "node scripts/check.mjs",
+    "baseline": "node scripts/update-baseline.mjs",
     "check:test-integrity": "node scripts/check-test-integrity.mjs",
     "check:invariants": "node scripts/check-invariants.mjs",
     "check:scope": "node scripts/check-scope.mjs",
