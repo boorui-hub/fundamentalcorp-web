@@ -1,0 +1,56 @@
+{
+  "_note": "测试完整性基线，由 scripts/check-test-integrity.mjs 强制（统计前已剥离注释）。任何数值下降都会被 gate 拦截。新增测试时请同步上调数值。",
+  "files": 12,
+  "cases": 30,
+  "asserts": 107,
+  "perFile": {
+    "attribution.test.ts": {
+      "cases": 2,
+      "asserts": 7
+    },
+    "builder.test.ts": {
+      "cases": 1,
+      "asserts": 1
+    },
+    "config.test.ts": {
+      "cases": 1,
+      "asserts": 3
+    },
+    "lead.test.ts": {
+      "cases": 5,
+      "asserts": 11
+    },
+    "local-test-login.test.ts": {
+      "cases": 1,
+      "asserts": 4
+    },
+    "metrics.test.ts": {
+      "cases": 5,
+      "asserts": 17
+    },
+    "parametric-seo.test.ts": {
+      "cases": 2,
+      "asserts": 16
+    },
+    "product-catalog.test.ts": {
+      "cases": 3,
+      "asserts": 11
+    },
+    "registration.test.ts": {
+      "cases": 1,
+      "asserts": 6
+    },
+    "templates.test.ts": {
+      "cases": 2,
+      "asserts": 6
+    },
+    "traffic.test.ts": {
+      "cases": 4,
+      "asserts": 16
+    },
+    "visitor.test.ts": {
+      "cases": 3,
+      "asserts": 9
+    }
+  }
+}

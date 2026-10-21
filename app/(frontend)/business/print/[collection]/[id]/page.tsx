@@ -1,0 +1,8 @@
+import {headers} from 'next/headers'
+import {notFound} from 'next/navigation'
+import {cms} from '@/lib/payload'
+import {isSales} from '@/lib/access'
+import {money} from '@/lib/commerce'
+import PrintButton from '@/components/PrintButton'
+export const metadata={title:'业务单据',robots:{index:false,follow:false}}
+export default async function Page({params}:{params:Promise<{collection:string;id:string}>}){const {collection,id}=await params;const p=await cms();const {user}=await p.auth({headers:await headers()});if(!isSales(user)||!['quotes','orders'].includes(collection))notFound();let d;try{d=await p.findByID({collection:collection as 'quotes',id:Number(id),user,overrideAccess:false,depth:1})}catch{notFound()}const lead=typeof d.lead==='object'?d.lead:null;return <section className="business-public business-print"><style>{'@media print{header,footer,.print-button,.skip-link{display:none!important}.business-print{padding:0;max-width:none}.business-print table{width:100%}}'}</style><PrintButton/><h1>{collection==='quotes'?'报价单':'订单'} · {d.number}</h1><p>客户：{lead?.companyName} · 联系人：{lead?.contactName}</p><p>币种：{d.currency} · 日期：{new Date(d.createdAt).toLocaleDateString('zh-CN')}</p><table><thead><tr><th>品名 / 规格</th><th>数量</th><th>单价</th><th>金额</th></tr></thead><tbody>{d.items.map((i:any,index:number)=><tr key={index}><td>{i.description}</td><td>{i.quantity}</td><td>{money(i.unitPriceCents,d.currency)}</td><td>{money(i.quantity*i.unitPriceCents,d.currency)}</td></tr>)}</tbody></table><h2>合计 {money(d.totalCents||0,d.currency)}</h2><p style={{whiteSpace:'pre-wrap'}}>{d.terms}</p>{collection==='quotes'&&<p>报价有效期至 {new Date(d.validUntil).toLocaleDateString('zh-CN')}</p>}</section>}

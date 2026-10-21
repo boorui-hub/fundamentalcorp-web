@@ -1,0 +1,16 @@
+'use client'
+import {useEffect,useState} from 'react'
+import Link from 'next/link'
+import {statuses,statusLabels,applicationLabels} from '@/lib/lead'
+import {AdminShell} from './AdminShell'
+
+type Lead={id:number;companyName:string;application:string;bantScore:number;status:string;assignedTo?:{name?:string;email?:string}|number}
+export function KanbanView(){
+ const [leads,setLeads]=useState<Lead[]>([]),[error,setError]=useState(''),[loading,setLoading]=useState(true),[busy,setBusy]=useState<number|null>(null),[query,setQuery]=useState('')
+ async function load(){setError('');setLoading(true);try{const rows:Lead[]=[];let page=1,more=true;while(more){const res=await fetch('/api/leads?limit=100&sort=-createdAt&depth=1&page='+page);if(!res.ok)throw new Error('无法读取线索，请检查登录权限。');const result=await res.json();rows.push(...result.docs);more=result.hasNextPage;page++}setLeads(rows)}catch(e){setError(String(e))}finally{setLoading(false)}}
+ useEffect(()=>{void load()},[])
+ async function move(id:number,status:string){if(busy!==null||loading)return;setBusy(id);setError('');try{const res=await fetch(`/api/leads/${id}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status})});if(!res.ok)throw new Error('更新失败，请重试。');setLeads(v=>v.map(l=>l.id===id?{...l,status}:l))}catch(e){setError(String(e))}finally{setBusy(null)}}
+ const visible=leads.filter(lead=>lead.companyName.toLowerCase().includes(query.trim().toLowerCase()))
+ return <AdminShell><main className="ic-pipeline"><div className="ic-pipeline__header"><div><span className="ic-kicker">IC 芯存科技 / 销售工作台</span><h1>销售管道</h1><p>展示全部 {leads.length} 条线索。拖动卡片或选择阶段后即时保存。</p></div><Link href="/admin">返回业务概览 →</Link></div><div className="ic-pipeline__tools"><label>搜索公司 <input aria-label="搜索公司" value={query} onChange={event=>setQuery(event.target.value)}/></label><button type="button" onClick={load} disabled={loading||busy!==null}>刷新线索</button><Link className="ic-action-primary" href="/admin/collections/leads/create">新建线索</Link></div>{error&&<p role="alert">{error}</p>}{loading?<p>正在读取线索…</p>:<div className="ic-pipeline__board">{statuses.map(status=><section className="ic-pipeline__column" key={status} onDragOver={event=>event.preventDefault()} onDrop={event=>{event.preventDefault();const id=Number(event.dataTransfer.getData('text/plain'));if(leads.some(lead=>lead.id===id))void move(id,status)}}><h2>{statusLabels[status]} · {visible.filter(lead=>lead.status===status).length}</h2>{visible.filter(lead=>lead.status===status).map(lead=><article className="ic-pipeline__card" key={lead.id} draggable={busy===null} onDragStart={event=>event.dataTransfer.setData('text/plain',String(lead.id))}><Link href={`/admin/collections/leads/${lead.id}`}><strong>{lead.companyName}</strong></Link><p>{applicationLabels[lead.application]} · BANT {lead.bantScore}</p><p>负责人：{lead.assignedTo&&typeof lead.assignedTo==='object'?(lead.assignedTo.name||lead.assignedTo.email):'未分配'}</p><select aria-label={`${lead.companyName} 销售阶段`} disabled={busy!==null} value={lead.status} onChange={event=>void move(lead.id,event.target.value)}>{statuses.map(value=><option key={value} value={value}>{statusLabels[value]}</option>)}</select></article>)}</section>)}</div>}</main></AdminShell>
+}
+

@@ -1,0 +1,119 @@
+/* Shared backend redesign: all Payload collections and custom workspaces. */
+@media(max-width:800px){
+ .template-default .app-header__content{padding-left:16px;min-width:0}
+ .template-default .app-header__wrapper,.template-default .app-header__step-nav-wrapper{min-width:0}
+ .template-default .app-header__step-nav-wrapper{overflow:hidden}
+ .template-default .doc-controls__meta{min-width:0;flex-wrap:wrap;gap:4px 16px}
+ .template-default .doc-controls__list-item{min-width:0;max-width:100%}
+}
+:root{--ic-admin-blue:#286450;--ic-admin-accent:#286450;--ic-admin-accent-hover:#174833;--ic-admin-ink:#18312a;--ic-admin-muted:#586960;--ic-admin-line:#dce3db;--ic-admin-canvas:#f3f5ef;--ic-admin-panel:#fff;--ic-admin-soft:#e6efdc;--ic-admin-chart:#4a8261;--ic-admin-sidebar:#142e26;--ic-admin-sidebar-text:#d5e1d4;--ic-admin-sidebar-hover:#254638}
+.ic-admin-topbar{height:64px;background:#142e26;color:#fff;border-bottom:1px solid #345043;padding-inline:28px}.ic-admin-topbar__mark{background:#d6f47c;color:#142e26;border-radius:0;width:34px;height:34px}.ic-admin-topbar__brand{font-weight:500;letter-spacing:.04em}.ic-admin-topbar__section{color:#c0d0c1;border-color:#49604e}.ic-admin-topbar nav a{color:#dce8d7;min-height:44px;font-weight:400}.ic-admin-topbar nav a:hover,.ic-admin-topbar nav a:focus-visible{background:#2b4d3c;color:#e5ffb0}.ic-admin-topbar a:focus-visible{outline:2px solid #d6f47c;outline-offset:2px}.template-default,.ic-pipeline-shell{background:#f3f5ef;color:#18312a}.template-default .nav{background:#142e26}.template-default .nav__link:has(.nav__link-indicator),.ic-admin-shortcuts a[aria-current=page],.ic-pipeline-shell__nav a.active{background:#d6f47c;color:#142e26}.template-default .nav__link:has(.nav__link-indicator) .icon,.ic-admin-shortcuts a[aria-current=page] svg{color:#142e26}.template-default .nav__link-indicator{background:#285d4d}.template-default .nav-group__toggle,.ic-admin-shortcuts>span{color:#a9c2ad;letter-spacing:.07em}.template-default .nav__link,.ic-admin-shortcuts a{min-height:38px}.ic-admin-shortcuts{border-bottom-color:#385440;padding-bottom:22px}.ic-admin-shortcuts a{border-radius:3px}.template-default .step-nav{border-bottom:1px solid #dce3db;background:#fff;min-height:55px}.template-default .collection-list__header h1,.template-default .global-edit__header h1,.template-default .collection-edit__header h1{font-weight:500;letter-spacing:-.03em}.template-default .collection-list__header,.template-default .global-edit__header{padding-top:28px;padding-bottom:28px}.template-default .doc-controls{background:#fafcf7;border-block:1px solid #dce3db}.template-default .render-fields{border-color:#dce3db}.template-default .field-type input:not([type=checkbox]):not([type=radio]),.template-default .field-type textarea{border-radius:3px;border-color:#bdcbbd;background:#fff}.template-default .field-type input:focus,.template-default .field-type textarea:focus{border-color:#286450;box-shadow:0 0 0 3px #28645012}.template-default .btn--style-primary{--bg-color:#286450;--hover-bg:#174833;--color:#fff}.template-default .btn{border-radius:3px}.template-default .btn--style-secondary{border-color:#c4d2c0}.template-default .search-bar{border-color:#c4d2c0;border-radius:3px;background:#fff}.template-default .table{background:#fff}.template-default .table th{background:#eaf0e4;color:#3a5342;font-size:12px;letter-spacing:.02em;font-weight:600}.template-default .table td{border-bottom:1px solid #e1e8dc;padding-block:17px}.template-default .table tr:hover td{background:#f1f6eb}.template-default .table tr:has(input:checked) td{background:#e7f0dc}.template-default .table a{font-weight:500}.template-default .tabs-field__tabs{border-bottom-color:#dce3db}.template-default .tabs-field__tab-button--active{border-color:#286450;color:#174833}.template-default .field-description{line-height:1.8}.template-default .pill{border-radius:4px}.template-default .pagination__page--is-current{background:#286450;color:#fff}
+.ic-workspace{background:#f3f5ef}.ic-workspace__title{border-bottom:1px solid #c9d7c5;padding-bottom:24px;margin-bottom:28px}.ic-workspace__title h1{font-weight:500;letter-spacing:-.04em}.ic-kicker{color:#4d7256;font-size:10px;letter-spacing:.16em}.ic-workspace__metrics{gap:1px;background:#d8e2d2;border:1px solid #d8e2d2;border-radius:4px;overflow:hidden}.ic-workspace__metrics>div,.ic-workspace__metrics>a,.ic-workspace__metrics>article{background:#fff;border:0!important;border-radius:0!important;box-shadow:none!important}.ic-workspace__metrics strong{font-weight:500;color:#244631}.ic-action-primary{background:#286450;color:#fff;border-radius:3px}.ic-action-primary:hover{background:#174833}.ic-action-secondary{border-radius:3px}.ic-overview-column{background:#e8eee1;border-color:#d0ddc8;border-radius:4px}.ic-overview-column>header{border-color:#d0ddc8}.ic-overview-card{border-radius:4px!important;border-color:#d6e0cf!important;box-shadow:none!important}.ic-board-tools input{border-radius:3px;border-color:#bccdb7}.ic-business-section{background:#fff;border:1px solid #dce3db;padding:28px;margin:24px 0;border-radius:4px}.ic-business-links a{border-radius:3px!important;background:#e6efdc!important;color:#254c33!important;border-color:#c4d5bb!important;min-height:44px;display:inline-flex;align-items:center;padding:10px 16px}.ic-business-section table th,.ic-visitor-table th{background:#eaf0e4;color:#3a5342}.ic-business-section table td{border-color:#dce3db}.ic-business-tasks li{border-color:#dce3db}.ic-business-section button{min-height:40px;border:1px solid #b7cbb0;border-radius:3px;padding:8px 14px;background:#f3f7ec;color:#234b31}.ic-visitor-table{background:#fff;border-color:#dce3db;border-radius:4px}.ic-visitor-filters input{border-color:#b7cbb0}.ic-reading,.ic-inbox{border-color:#dce3db!important;box-shadow:none!important}.ic-reading__message{background:#f0f4e9}.ic-traffic-panel{border-color:#dce3db!important}.ic-admin-logo__mark{background:#286450;border-radius:0}
+@media(max-width:800px){.ic-admin-topbar{height:60px;padding:0 16px;gap:12px}.ic-admin-topbar__section{display:none}.ic-admin-topbar nav{gap:0}.ic-admin-topbar nav a{padding:0 8px;font-size:11px}.ic-admin-topbar nav a[href='/admin/pipeline']{display:none}.ic-admin-topbar__brand{font-size:13px;gap:8px}.ic-admin-topbar__mark{width:29px;height:29px}.ic-business-section{padding:20px 16px}.ic-workspace__title{padding-bottom:18px}.template-default .table td{padding-block:14px}}
+
+/* Fix Payload drawers, modals and dialogs being obscured by admin topbar */
+.payload__modal-container,
+.payload__modal-container--enterDone,
+.payload__modal-item,
+[class*="payload__modal"],
+.drawer,
+dialog.drawer {
+  z-index: 2500 !important;
+}
+.drawer__header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fff;
+  border-bottom: 1px solid #dce3db;
+}
+.drawer__close {
+  z-index: 20;
+}
+
+/* Media Table Actions & Selection Toolbar */
+.ic-table-actions-th {
+  text-align: right !important;
+  padding-right: 24px !important;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: #3a5342;
+}
+.ic-table-actions-td {
+  text-align: right !important;
+  padding-right: 24px !important;
+  white-space: nowrap;
+}
+.ic-table-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #f0f6ec;
+  color: #286450;
+  border: 1px solid #b8d2b3;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.ic-table-edit-btn:hover {
+  background: #286450;
+  color: #fff;
+  border-color: #286450;
+  box-shadow: 0 2px 6px rgba(40, 100, 80, 0.2);
+}
+
+/* Top Selection Toolbar */
+.ic-selection-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: #286450;
+  color: #fff;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  animation: icSlideDown 0.25s ease-out;
+  box-shadow: 0 4px 14px rgba(40, 100, 80, 0.25);
+}
+@keyframes icSlideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Quick Edit Drawer */
+.ic-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 30, 24, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 2600;
+  animation: icFadeIn 0.2s ease-out;
+}
+@keyframes icFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.ic-quick-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 580px;
+  max-width: 95vw;
+  background: #fff;
+  z-index: 2610;
+  box-shadow: -8px 0 32px rgba(10, 25, 20, 0.18);
+  display: flex;
+  flex-direction: column;
+  animation: icSlideLeft 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes icSlideLeft {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+

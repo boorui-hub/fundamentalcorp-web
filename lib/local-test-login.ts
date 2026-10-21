@@ -1,0 +1,4 @@
+export function localTestLoginEnabled(host:string|null){return process.env.LOCAL_TEST_AUTO_LOGIN==='true'&&!process.env.SITE_URL&&['127.0.0.1:3100','localhost:3100'].includes(host||'')}
+// Next supplies forwarding metadata even for direct loopback requests.
+// The test service must remain bound to loopback and must not be exposed through a tunnel.
+export function localTestRequestAllowed(headers:Headers){const host=headers.get('host');if(!localTestLoginEnabled(host)||headers.get('origin')!==`http://${host}`||headers.has('forwarded'))return false;const ip=headers.get('x-forwarded-for');if(ip&&!['127.0.0.1','::1','::ffff:127.0.0.1'].includes(ip))return false;const forwardedHost=headers.get('x-forwarded-host'),proto=headers.get('x-forwarded-proto');return (!forwardedHost||forwardedHost===host)&&(!proto||proto==='http')}

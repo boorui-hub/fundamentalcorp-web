@@ -1,0 +1,48 @@
+# 完成的定义（Definition of Done）
+
+> 本文件是 L4 门禁的**唯一事实来源**。`npm run gate` 逐条机械校验，Agent 无法用"我觉得做完了"绕过。
+> 每条都必须能对应到一条真实执行的命令，不接受口头声明。
+
+```yaml
+checks:
+  - name: tests_pass
+    command: npm test
+    required: true
+    reason: 新增/修改的逻辑必须有通过的测试
+
+  - name: typecheck_pass
+    command: npm run typecheck
+    required: true
+    reason: TypeScript 不得有错误
+
+  - name: test_integrity
+    command: node scripts/check-test-integrity.mjs
+    required: true
+    reason: 防止删除或弱化断言让测试变绿
+
+  - name: invariants
+    command: node scripts/check-invariants.mjs
+    required: true
+    reason: 架构不变量未被违反
+
+  - name: scope
+    command: node scripts/check-scope.mjs
+    required: true
+    reason: 变更范围与声明任务一致
+```
+
+## 不可机械判定的部分（人工门禁）
+
+以下条目 `npm run gate` **不会**替你判断，必须由人确认后才算完成：
+
+- 页面表现改动是否附了 `scripts/verify-*.ts` 的真实运行记录（不接受"应该没问题"）。
+- schema 改动后是否执行了 `generate:types` / `generate:importmap` 并复跑 typecheck。
+- 涉及图片生成时是否使用了可验证的 gpt-image-2 高质量设置。
+- 是否编造了资质、业绩、认证或不存在的图片资源。
+- 迁移前是否已备份数据库。
+
+## 记录
+
+- 基线：12 个测试文件 / 30 个用例 / 109 个断言（见 `spec/test-baseline.json`）。
+- 门禁脚本：`scripts/check-test-integrity.mjs`、`scripts/check-invariants.mjs`、`scripts/check-scope.mjs`。
+- 一次性执行全部检查：`npm run gate`。

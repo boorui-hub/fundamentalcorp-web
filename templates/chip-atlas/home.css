@@ -1,0 +1,585 @@
+/* Thundersoft Visual System Clone - IC Embedded Memory */
+
+:root {
+  --ts-red: #E60012;
+  --ts-red-dark: #CC0010;
+  --ts-navy: #07182D;
+  --ts-navy-deep: #051120;
+  --ts-navy-light: #0D223D;
+  --ts-text: #07182D;
+  --ts-muted: #64748B;
+  --ts-border: #E2E8F0;
+}
+
+/* ==========================================================================
+   网站单页滚动整版切换系统 (Stage & Panel Fullscreen Architecture)
+   ========================================================================== */
+
+/* 仅在首页全屏模式时，彻底禁用 HTML & BODY 原生滚动 */
+html.stage-active,
+body.stage-active {
+  height: 100% !important;
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+
+/* 舞台容器：绝对占满视口 */
+.stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background-color: #060C18;
+}
+
+/* 每版 panel：绝对定位叠放，默认隐藏且不占视觉与交互空间 */
+.panel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 1;
+  transform: translateY(24px) scale(0.995);
+  transition: opacity 600ms cubic-bezier(0.25, 1, 0.5, 1),
+              transform 600ms cubic-bezier(0.25, 1, 0.5, 1),
+              visibility 600ms;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 针对需要全屏单屏绝对居中的版块，确保其弹性居中且顶部扣除导航高度 */
+.panel[data-panel-id="technology"],
+.panel[data-panel-id="products"],
+.panel[data-panel-id="solutions"],
+.panel[data-panel-id="applications"],
+.panel[data-panel-id="cta"] {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 64px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* 在垂直空间充足的高分屏上隐藏滚动条保持单屏锁定，但在矮屏或小分辨率上允许完整显示内容 */
+@media (min-height: 850px) {
+  .panel[data-panel-id="technology"],
+  .panel[data-panel-id="products"],
+  .panel[data-panel-id="solutions"],
+  .panel[data-panel-id="applications"],
+  .panel[data-panel-id="cta"] {
+    overflow: hidden;
+  }
+}
+
+/* FAQ 版块：采用顶部稳定定位，确保点击展开或折叠时上方的标题绝对静止不动 */
+.panel[data-panel-id="faq"] {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding-top: calc(64px + 3vh);
+  overflow: hidden;
+}
+
+/* 当前激活版：完全可见并置于顶层 */
+.panel.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 10;
+  transform: translateY(0) scale(1);
+}
+
+/* 隐藏 panel 的内部滚动条保持半导体科技感 */
+.panel::-webkit-scrollbar {
+  width: 4px;
+}
+.panel::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+/* 当首页 Stage 激活时，仅隐藏 Shell 外置的多余 Footer（已统一集成在最后一版 Panel 内） */
+body.stage-active > #main ~ footer,
+body.stage-active > footer,
+body.stage-active > #main + footer {
+  display: none !important;
+}
+
+/* 右侧指示器导航条 */
+.stage-nav-dots {
+  position: fixed;
+  right: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  pointer-events: auto;
+}
+
+@media (max-height: 680px) {
+  .stage-nav-dots {
+    gap: 0.35rem;
+    right: 0.75rem;
+  }
+  .stage-dot {
+    width: 7px !important;
+    height: 7px !important;
+  }
+  .stage-dot.active {
+    height: 16px !important;
+  }
+}
+
+.stage-dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  transition: all 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  outline: none;
+  padding: 0;
+}
+
+.stage-dot:hover {
+  background: rgba(255, 255, 255, 0.8);
+  transform: scale(1.25);
+}
+
+.stage-dot.active {
+  background: #E60012;
+  border-color: #E60012;
+  box-shadow: 0 0 12px rgba(230, 0, 18, 0.85);
+  height: 22px;
+  border-radius: 5px;
+}
+
+/* 气泡提示 (Tooltip) */
+.stage-dot .stage-tooltip {
+  position: absolute;
+  right: 1.35rem;
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(7, 24, 45, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.stage-dot:hover .stage-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* 顶部胶囊导航栏动画与样式 */
+.ts-header-wrap {
+  pointer-events: none;
+}
+
+.ts-header-wrap > div {
+  pointer-events: auto;
+}
+
+.ts-capsule-nav {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ts-header-scrolled .ts-capsule-nav {
+  background: rgba(255, 255, 255, 0.92) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+  border-color: rgba(226, 232, 240, 0.9) !important;
+}
+
+/* 3D 芯片发光环形轨道动画 */
+@keyframes ts-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: ts-spin-slow 24s linear infinite;
+}
+
+@keyframes ts-bounce-gentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-bounce-gentle {
+  animation: ts-bounce-gentle 3.5s ease-in-out infinite;
+}
+
+/* 移动端与平板端适配 */
+@media (max-width: 1024px) {
+  .ts-capsule-nav {
+    height: 3.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .ts-hero {
+    min-height: auto;
+    padding-bottom: 2rem;
+  }
+}
+
+/* 无障碍减少动画支持 */
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    transition: opacity 200ms ease !important;
+    transform: none !important;
+  }
+  .animate-spin-slow,
+  .animate-bounce-gentle,
+  .animate-pulse {
+    animation: none !important;
+  }
+  .ts-capsule-nav,
+  .transition-all,
+  .transition-colors,
+  .transition-transform {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   IC Storage - Blue Tech Edition Visual Engine
+   ========================================================================== */
+
+/* Ambient Glow & Grid */
+.bg-glow-cyan {
+  position: absolute;
+  top: 10%;
+  left: -10%;
+  width: 50vw;
+  height: 50vh;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-glow-blue {
+  position: absolute;
+  bottom: -10%;
+  right: -10%;
+  width: 60vw;
+  height: 60vh;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.12) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(14, 165, 233, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+.glass-card {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.5) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(56, 189, 248, 0.12);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, transparent, rgba(56, 189, 248, 0.12), transparent);
+  transform: skewX(-20deg);
+  transition: 0.5s;
+  pointer-events: none;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(56, 189, 248, 0.5);
+  box-shadow: 0 10px 30px rgba(14, 165, 233, 0.2), inset 0 0 20px rgba(14, 165, 233, 0.1);
+}
+
+.glass-card:hover::before {
+  left: 150%;
+}
+
+/* Animated Gradient Text for Titles */
+@keyframes textGradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animated-title {
+  background: linear-gradient(to right, #22d3ee, #0284c7, #e0f2fe, #06b6d4, #22d3ee);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: textGradientFlow 5s linear infinite;
+}
+
+.number-tag {
+  background: rgba(14, 165, 233, 0.15);
+  border: 1px solid rgba(14, 165, 233, 0.4);
+  color: #38bdf8;
+  box-shadow: 0 0 15px rgba(14, 165, 233, 0.2);
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+}
+
+.glass-card:hover .number-tag {
+  background: rgba(14, 165, 233, 0.25);
+  box-shadow: 0 0 20px rgba(14, 165, 233, 0.4);
+}
+
+/* 3D Chip Illustration CSS (Strictly Blue) */
+.chip-stage {
+  perspective: 1200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  position: relative;
+}
+
+.chip-assembly {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  transform-style: preserve-3d;
+  transform: rotateX(60deg) rotateZ(-45deg);
+  animation: chipFloat 6s ease-in-out infinite;
+}
+
+@keyframes chipFloat {
+  0%, 100% { transform: rotateX(60deg) rotateZ(-45deg) translateZ(0px); }
+  50% { transform: rotateX(60deg) rotateZ(-45deg) translateZ(20px); }
+}
+
+.layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  transform-style: preserve-3d;
+  transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Layer 1: Substrate */
+.layer-1 {
+  transform: translateZ(0px);
+  background: rgba(15, 23, 42, 0.85);
+  border: 2px solid #0284c7;
+  box-shadow: 0 0 20px rgba(2, 132, 199, 0.4), inset 0 0 20px rgba(2, 132, 199, 0.4);
+}
+.layer-1::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 2px dashed #0369a1;
+  border-radius: 16px;
+  opacity: 0.5;
+}
+
+/* Layer 2: Controller */
+.layer-2 {
+  transform: translateZ(35px);
+  background: rgba(8, 47, 73, 0.65);
+  border: 1px solid #0ea5e9;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  box-shadow: 0 0 15px rgba(14, 165, 233, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.layer-2-core {
+  width: 65%;
+  height: 65%;
+  border: 1px solid #38bdf8;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 12px,
+    rgba(56, 189, 248, 0.1) 12px,
+    rgba(56, 189, 248, 0.1) 24px
+  );
+  box-shadow: inset 0 0 15px rgba(56, 189, 248, 0.2);
+}
+
+/* Layer 3: NAND Array */
+.layer-3 {
+  transform: translateZ(70px);
+  background: rgba(12, 74, 110, 0.55);
+  border: 1px solid #22d3ee;
+  box-shadow: 0 0 25px rgba(34, 211, 238, 0.3) inset;
+}
+.nand-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 6px;
+  padding: 16px;
+  height: 100%;
+}
+.nand-cell {
+  background: rgba(6, 182, 212, 0.1);
+  border: 1px solid rgba(6, 182, 212, 0.4);
+  border-radius: 2px;
+  animation: pulse-cell 2s infinite alternate;
+}
+.nand-cell:nth-child(even) { animation-delay: 1s; }
+.nand-cell:nth-child(3n) { animation-delay: 0.5s; }
+
+@keyframes pulse-cell {
+  0% { background: rgba(6, 182, 212, 0.05); box-shadow: 0 0 0 transparent; }
+  100% { background: rgba(6, 182, 212, 0.4); box-shadow: 0 0 10px #22d3ee; border-color: #67e8f9; }
+}
+
+/* Layer 4: Molding/Top */
+.layer-4 {
+  transform: translateZ(105px);
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  border: 1px solid #38bdf8;
+  box-shadow: inset 2px 2px 5px rgba(255,255,255,0.1), inset -2px -2px 5px rgba(0,0,0,0.6), 0 20px 40px rgba(0,0,0,0.7), 0 0 20px rgba(56, 189, 248, 0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.layer-4 .logo-text {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #e0f2fe;
+  text-shadow: 0 0 15px rgba(56, 189, 248, 0.8), 0 0 30px rgba(14, 165, 233, 0.5);
+  letter-spacing: 0.1em;
+  transform: translateZ(1px); 
+}
+
+.layer-4 .sub-text {
+  font-size: 0.7rem;
+  color: #7dd3fc;
+  letter-spacing: 0.25em;
+  margin-top: 6px;
+  text-shadow: 0 0 5px rgba(125, 211, 252, 0.5);
+}
+
+/* Connection Lines */
+.tech-lines {
+  position: absolute;
+  inset: -150px;
+  pointer-events: none;
+  transform: translateZ(50px);
+}
+
+.line {
+  position: absolute;
+  background: linear-gradient(90deg, transparent, #38bdf8, transparent);
+  height: 1px;
+  width: 100%;
+  opacity: 0.4;
+}
+.line-1 { top: 25%; left: -50%; transform: rotate(45deg); width: 200%; animation: scanLine 3s linear infinite; }
+.line-2 { bottom: 35%; right: -50%; transform: rotate(-45deg); width: 200%; animation: scanLine 4s linear infinite reverse; }
+
+@keyframes scanLine {
+  0% { background-position: -300px 0; }
+  100% { background-position: calc(100% + 300px) 0; }
+}
+
+/* Hover interaction for Assembly */
+.chip-stage:hover .layer-1 { transform: translateZ(-30px); box-shadow: 0 0 40px rgba(2, 132, 199, 0.8); }
+.chip-stage:hover .layer-2 { transform: translateZ(50px); }
+.chip-stage:hover .layer-3 { transform: translateZ(130px); }
+.chip-stage:hover .layer-4 { transform: translateZ(210px); box-shadow: 0 50px 80px rgba(0,0,0,0.9), 0 0 30px rgba(56, 189, 248, 0.4); border-color: #7dd3fc; }
+
+/* News Card */
+.news-card {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.news-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(34, 211, 238, 0.6) !important;
+  box-shadow: 0 10px 30px rgba(34, 211, 238, 0.2), inset 0 0 15px rgba(34, 211, 238, 0.1);
+}
+
+/* FAQ Specific Styles */
+.faq-item {
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(14, 165, 233, 0.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
+  margin-bottom: 0.85rem;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+.faq-item.active {
+  border-color: rgba(34, 211, 238, 0.6);
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.15), inset 0 0 10px rgba(34, 211, 238, 0.05);
+  background: rgba(15, 23, 42, 0.7);
+}
+.faq-answer {
+  max-height: 0;
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 0 1.5rem;
+  overflow: hidden;
+}
+.faq-item.active .faq-answer {
+  max-height: 500px;
+  opacity: 1;
+  padding: 0 1.5rem 1.25rem 1.5rem;
+}
+.faq-icon {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  color: #22d3ee;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.faq-item.active .faq-icon {
+  transform: rotate(45deg);
+  color: #38bdf8;
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+}
+

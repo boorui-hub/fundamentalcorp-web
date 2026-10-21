@@ -1,0 +1,6 @@
+import Image from 'next/image'
+import Link from 'next/link'
+import type {ComponentProps} from 'react'
+import type {TemplatePages} from '../contracts'
+import VisualIntro from './VisualIntro'
+export default function News({docs}:ComponentProps<TemplatePages['News']>){return <><VisualIntro title="看见存储的另一面。" eyebrow="03 / JOURNAL" description="接口、可靠性与系统设计。让技术选择更清晰。" image="/images/industry/laboratory.jpg" alt="精密设备场景示意"/><section className="atlas-journal">{docs.map((d,i)=><article key={d.id}><Link href={'/blog/'+d.slug} className="atlas-journal-image"><Image src={(typeof d.image==='object'?d.image?.url:null)||'/images/industry/circuit.jpg'} alt={(typeof d.image==='object'?d.image?.alt:null)||'电路与芯片场景示意'} width={1600} height={900} sizes="(max-width:760px) 100vw, 50vw"/></Link><div><span className="eyebrow">0{i+1} / {d.category||'INSIGHTS'}</span><h2><Link href={'/blog/'+d.slug}>{d.title}</Link></h2><p>{d.summary}</p>{d.isSample&&<small>技术内容示例</small>}<Link className="text-link" href={'/blog/'+d.slug}>阅读全文 ↗</Link></div></article>)}{!docs.length&&<p className="empty-state">内容整理中，请稍后再来。</p>}</section></>}

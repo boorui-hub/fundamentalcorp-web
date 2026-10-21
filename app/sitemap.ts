@@ -1,0 +1,5 @@
+import type {MetadataRoute} from 'next'
+import {cms} from '@/lib/payload'
+import {publicOrigin} from '@/lib/seo'
+export const dynamic='force-dynamic'
+export default async function sitemap():Promise<MetadataRoute.Sitemap>{const base=publicOrigin();if(!base)return [];const p=await cms();const entries:MetadataRoute.Sitemap=['','/products','/applications','/about','/blog','/inquiry','/privacy'].map(path=>({url:base+path}));for(const collection of ['products','applications'] as const){let page=1,more=true;while(more){const result=await p.find({collection,overrideAccess:false,limit:100,page});for(const d of result.docs){if(('noIndex'in d&&d.noIndex)||('isSample'in d&&d.isSample))continue;entries.push({url:`${base}/${collection}/${encodeURIComponent(d.slug)}`,lastModified:new Date(d.updatedAt)})}more=result.hasNextPage;page++}}let page=1,more=true;while(more){const result=await p.find({collection:'posts',overrideAccess:false,limit:100,page});for(const d of result.docs){if(d.isSample)continue;entries.push({url:`${base}/blog/${encodeURIComponent(d.slug)}`,lastModified:new Date(d.updatedAt)})}more=result.hasNextPage;page++}return entries}

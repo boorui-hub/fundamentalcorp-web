@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>关于我们 | 芯存科技 ChipStore - 电子元器件分销与数字化供应链服务商</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans SC"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#F0F6FE',
+              100: '#DDEBFC',
+              500: '#0262E0',
+              600: '#0052C2',
+              700: '#003F99',
+              900: '#0A192F',
+            },
+            navy: {
+              800: '#112240',
+              900: '#0A192F',
+              950: '#060D1A',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #1E293B;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    
+    .shadow-soft {
+      box-shadow: 0 4px 24px -2px rgba(15, 23, 42, 0.05), 0 2px 8px -1px rgba(15, 23, 42, 0.03);
+    }
+    .shadow-lift {
+      box-shadow: 0 16px 36px -4px rgba(15, 23, 42, 0.08), 0 6px 14px -2px rgba(15, 23, 42, 0.04);
+    }
+
+    .img-zoom {
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .group:hover .img-zoom {
+      transform: scale(1.035);
+    }
+
+    /* ===== 滚动入场动画 ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .75s cubic-bezier(.16, 1, .3, 1), transform .75s cubic-bezier(.16, 1, .3, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ===== 移动端抽屉 ===== */
+    #mobileNav {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .38s cubic-bezier(.16, 1, .3, 1);
+    }
+    #mobileNav.is-open {
+      max-height: 520px;
+    }
+
+    /* ===== 导航当前项 ===== */
+    .nav-link.is-active {
+      color: #0262E0;
+    }
+
+    /* ===== 返回顶部 ===== */
+    #backTop {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity .3s ease, transform .3s ease;
+    }
+    #backTop.is-show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .img-zoom { transition: none !important; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-500 selection:text-white">
+
+
+
+  <!-- HERO SECTION: Authentic, Professional, Vibrant Grid -->
+  <section id="about" class="pt-14 pb-16 lg:pt-20 lg:pb-20 bg-white border-b border-slate-200/90 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Top Subhead & Headline -->
+      <div class="max-w-4xl mb-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 mb-4">
+          <span class="text-brand-600 font-bold uppercase tracking-wider">ABOUT CHIPSTORE</span>
+          <span class="text-slate-400">/</span>
+          <span>关于我们</span>
+        </div>
+        
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-[1.25] tracking-tight">
+          从元器件到解决方案，芯存科技<br class="hidden sm:inline" />
+          <span class="text-brand-600">全程以赴，不负每一次托付。</span>
+        </h1>
+        
+        <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed font-normal max-w-3xl">
+          深耕电子元器件分销，立足深圳，服务中国与亚太。<br class="hidden sm:inline" />
+          依托深圳保税区物流中心仓与香港神铭仓（香港神铭环球有限公司），以全流程数字化品控、全天候 FAE 方案支持与真实的现货储备，赋能中国智造稳健前行。
+        </p>
+      </div>
+
+      <!-- Real Workplace & Laboratory Photography Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+        
+        <!-- Large Main Photo: Team Collaboration & Energy -->
+        <div class="md:col-span-7 rounded-2xl overflow-hidden border border-slate-200 shadow-soft group relative min-h-[340px] sm:min-h-[420px]">
+          <img 
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80" 
+            alt="芯存科技工程团队研讨" 
+            class="w-full h-full object-cover img-zoom"
+            onerror="this.src='https://placehold.co/1000x700/0A192F/ffffff?text=ChipStore+Engineering+Team'"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/25 to-transparent"></div>
+          
+          <div class="absolute bottom-6 left-6 right-6 text-white">
+            <span class="inline-flex items-center px-2.5 py-1 rounded text-[11px] font-bold bg-white/20 backdrop-blur-md text-white mb-2 border border-white/30">
+              充满生机与活力的芯存团队
+            </span>
+            <h3 class="text-xl sm:text-2xl font-bold">不仅是供货商，更是研发工程师的坚实后盾</h3>
+            <p class="text-xs sm:text-sm text-slate-200 mt-1.5 max-w-xl leading-relaxed">
+              汇聚半导体原厂资深技术专家、资深 FAE 方案工程师与国际采购精英，以敏捷协同消除供应链断点，助推终端产品加速量产。
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Side Dual Stack: Logistics Hub + Quality Lab -->
+        <div class="md:col-span-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-5">
+          
+          <!-- Photo 1: Warehouse Logistics -->
+          <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-soft group relative h-52 md:h-[200px]">
+            <img 
+              src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" 
+              alt="深港双枢纽现代化仓储" 
+              class="w-full h-full object-cover img-zoom"
+              onerror="this.src='https://placehold.co/800x500/0A192F/ffffff?text=Shenzhen+HongKong+Hubs'"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/20 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4 text-white">
+              <div class="text-xs font-bold flex items-center gap-1.5 text-blue-300">
+                <i data-lucide="boxes" class="w-4 h-4"></i>
+                深港双仓无缝协同
+              </div>
+              <div class="text-sm font-semibold text-white mt-0.5">深圳保税区物流中心仓 · 香港神铭仓</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">50,000+ 原装现货 SKU · 支持美金与 13% 增票结算</div>
+            </div>
+          </div>
+
+          <!-- Photo 2: Lab Microscope Inspection -->
+          <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-soft group relative h-52 md:h-[200px]">
+            <img 
+              src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" 
+              alt="三级质量检验实验室" 
+              class="w-full h-full object-cover img-zoom"
+              onerror="this.src='https://placehold.co/800x500/0A192F/ffffff?text=Quality+Lab'"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/20 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4 text-white">
+              <div class="text-xs font-bold flex items-center gap-1.5 text-emerald-300">
+                <i data-lucide="microscope" class="w-4 h-4"></i>
+                工业级三级检测防线
+              </div>
+              <div class="text-sm font-semibold text-white mt-0.5">金相显微检测 + X-Ray 无损探伤 + 电性能验证</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">100% 正品保障 · 原厂批次溯源</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Trust Metrics Bar -->
+      <div class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-blue-100 text-brand-600 flex items-center justify-center flex-shrink-0">
+            <i data-lucide="layers" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="text-2xl font-black text-slate-900 font-mono">50,000+</div>
+            <div class="text-xs text-slate-500 font-medium">现货储备 SKU 种类</div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0">
+            <i data-lucide="zap" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="text-2xl font-black text-slate-900 font-mono">2 小时</div>
+            <div class="text-xs text-slate-500 font-medium">BOM 极速完整齐套报价</div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center flex-shrink-0">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="text-2xl font-black text-slate-900 font-mono">100%</div>
+            <div class="text-xs text-slate-500 font-medium">原厂批次可追溯承诺</div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center flex-shrink-0">
+            <i data-lucide="users-2" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="text-2xl font-black text-slate-900 font-mono">3,200+</div>
+            <div class="text-xs text-slate-500 font-medium">深度合作制造与研发客户</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 3 DEEP PILLARS SECTION (REWRITTEN & DEEPLY EXPANDED AS REQUESTED) -->
+  <section id="pillars" class="py-20 bg-slate-50/70 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Title -->
+      <div class="max-w-3xl mb-16">
+        <span class="text-xs font-mono font-bold text-brand-600 uppercase tracking-widest px-2.5 py-1 rounded bg-blue-50 border border-blue-200">
+          CORE CAPABILITIES
+        </span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mt-3 leading-tight">
+          三大核心价值支柱 · 诠释专业分销的硬核底蕴
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">
+          超越常规元器件买卖的传统贸易商界限。我们以真实深厚的基础设施、全链路技术创新赋能与工业级严苛质检，构筑高壁垒供应链护城河。
+        </p>
+      </div>
+
+      <!-- Pillar Cards -->
+      <div class="space-y-10">
+        
+        <!-- ================= PILLAR 01: 公司简介 ================= -->
+        <div class="bg-white rounded-3xl border border-slate-200 p-8 sm:p-12 shadow-soft hover:shadow-lift transition-all duration-300">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            
+            <div class="lg:col-span-4">
+              <div class="flex items-center gap-3">
+                <span class="text-4xl sm:text-5xl font-black font-mono text-brand-500">01</span>
+                <div>
+                  <span class="text-[11px] font-mono uppercase tracking-widest text-slate-400 block font-bold">COMPANY OVERVIEW & HERITAGE</span>
+                  <h3 class="text-2xl font-extrabold text-slate-900 mt-0.5">公司简介</h3>
+                </div>
+              </div>
+              <p class="text-xs text-slate-500 mt-4 leading-relaxed">
+                扎根深圳硬科技产业核心，辐射大湾区与亚太自由贸易港，构建兼具重资产现货实力与数字化调配能力的现代化元器件综合服务商。
+              </p>
+
+              <!-- Quick highlights -->
+              <div class="mt-6 space-y-2.5 pt-6 border-t border-slate-100 text-xs text-slate-700">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="badge-check" class="w-4 h-4 text-brand-500 flex-shrink-0"></i>
+                  <span>深港双枢纽仓储自主运营</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <i data-lucide="badge-check" class="w-4 h-4 text-brand-500 flex-shrink-0"></i>
+                  <span>全球顶级晶圆与原厂直连渠道</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <i data-lucide="badge-check" class="w-4 h-4 text-brand-500 flex-shrink-0"></i>
+                  <span>境内外双币种透明结汇体系</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Deep Content Body -->
+            <div class="lg:col-span-8 space-y-5 text-slate-700 text-sm sm:text-[15px] leading-relaxed">
+              <p>
+                <strong class="text-slate-900 font-semibold">芯存科技（ChipStore Tech）</strong>立足中国电子信息产业重镇深圳，是一家专注于高性能芯片与高端电子元器件分销的综合性数字化供应链服务商。我们依托全球半导体产业核心资源与长期沉淀的原厂渠道网络，构建了覆盖主控微处理器（MCU/MPU）、存储芯片（Flash/DRAM/SRAM）、电源管理（PMIC）、射频射频模组及车规级功率器件等数万种产品的强大现货储备体系。
+              </p>
+              
+              <div class="p-5 rounded-2xl bg-blue-50/70 border border-blue-100 text-slate-800">
+                <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2 mb-2">
+                  <i data-lucide="network" class="w-4 h-4 text-brand-600"></i>
+                  深港双核驱动的战略物流网络
+                </h4>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  为彻底解决跨国物流周期长与关税合规痛点，芯存科技战略布局并运营两大核心枢纽：<br />
+                  • <strong class="text-slate-900">深圳保税区物流中心仓</strong>：依托海关监管保税区政策，专注境内高端制造，实现极速清关、合法合规开具 13% 增值税发票、珠三角 2~4 小时快配与全国核心城市次日达。<br />
+                  • <strong class="text-slate-900">香港神铭仓（香港神铭环球有限公司 SHEN MING GLOBAL CO LIMITED）</strong>：立足国际自由贸易港与全球航空枢纽，承担海外原厂物料汇集、美金（USD/HKD/EUR）自由结算、全球空运中转及原厂包装保税暂存，实现全球现货物料 48 小时极速调拨。
+                </p>
+              </div>
+
+              <p>
+                从单一的元器件贸易，升级为集“授权分销、紧缺物料调配、技术方案赋能、现代仓配管理”于一体的综合平台，<span class="font-bold text-slate-900 bg-amber-50 px-1">正品保障是我们坚守的生命线，也是客户每一次托付的信任基石。</span>
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ================= PILLAR 02: 加速创新 ================= -->
+        <div class="bg-white rounded-3xl border border-slate-200 p-8 sm:p-12 shadow-soft hover:shadow-lift transition-all duration-300">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            
+            <div class="lg:col-span-4">
+              <div class="flex items-center gap-3">
+                <span class="text-4xl sm:text-5xl font-black font-mono text-brand-500">02</span>
+                <div>
+                  <span class="text-[11px] font-mono uppercase tracking-widest text-slate-400 block font-bold">ACCELERATE INNOVATION & DESIGN</span>
+                  <h3 class="text-2xl font-extrabold text-slate-900 mt-0.5">加速创新</h3>
+                </div>
+              </div>
+              <p class="text-xs text-slate-500 mt-4 leading-relaxed">
+                跳出常规买卖关系，深入研发前端。我们是设计工程师的同盟军，助力研发攻坚，缩短产品上市周期（Time-to-Market）。
+              </p>
+
+              <!-- Quick highlights -->
+              <div class="mt-6 space-y-2.5 pt-6 border-t border-slate-100 text-xs text-slate-700">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="cpu" class="w-4 h-4 text-brand-500 flex-shrink-0"></i>
+                  <span>全职资深 FAE 方案工程师团队</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <i data-lucide="git-merge" class="w-4 h-4 text-brand-500 flex-shrink-0"></i>
+                  <span>成熟 Pin-to-Pin 国产替代选型库</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <i data-lucide="zap" class="w-4 h-4 text-brand-500 flex-shrink-0"></i>
+                  <span>NPI 试产小批量样片绿色通道</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Deep Content Body -->
+            <div class="lg:col-span-8 space-y-5 text-slate-700 text-sm sm:text-[15px] leading-relaxed">
+              <p>
+                在硬科技竞争白热化的今天，硬件迭代的速度直接决定企业的生死存亡。无论您是初创研发团队的硬件工程师、大型制造基地的采购专家，还是行业龙头终端制造商，<strong class="text-slate-900 font-semibold">芯存科技都能深度同频，全力跟上并加速您的创新节奏。</strong>
+              </p>
+
+              <!-- Technical Capabilities Matrix -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <h5 class="text-xs font-bold text-slate-900 flex items-center gap-1.5 mb-1.5">
+                    <i data-lucide="file-check-2" class="w-4 h-4 text-brand-600"></i>
+                    Pin-to-Pin 国产化替代方案
+                  </h5>
+                  <p class="text-xs text-slate-600 leading-relaxed">
+                    面对欧美芯片交期不稳或成本压力，FAE 团队精准评估电气参数与时序匹配，提供无需改版 PCB 的软硬件无缝兼容替代方案，综合降本 20%~45%。
+                  </p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <h5 class="text-xs font-bold text-slate-900 flex items-center gap-1.5 mb-1.5">
+                    <i data-lucide="layout-template" class="w-4 h-4 text-brand-600"></i>
+                    软硬件参考设计与评估
+                  </h5>
+                  <p class="text-xs text-slate-600 leading-relaxed">
+                    提供经过验证的底层驱动 Demo、电源树参考拓扑及热阻仿真建议，规避设计阶段隐性缺陷，显著降低重板打样风险与测试成本。
+                  </p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <h5 class="text-xs font-bold text-slate-900 flex items-center gap-1.5 mb-1.5">
+                    <i data-lucide="box" class="w-4 h-4 text-brand-600"></i>
+                    NPI 新产品试产小批量快线
+                  </h5>
+                  <p class="text-xs text-slate-600 leading-relaxed">
+                    打破传统大厂“非大单不接、无样片排期”的壁垒，设立专享样片工程仓，满足 1~500 片样片拆零配料，24 小时内发出，让研发验证永不停摆。
+                  </p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <h5 class="text-xs font-bold text-slate-900 flex items-center gap-1.5 mb-1.5">
+                    <i data-lucide="trending-up" class="w-4 h-4 text-brand-600"></i>
+                    生命周期与供货预警 (EOL / PCN)
+                  </h5>
+                  <p class="text-xs text-slate-600 leading-relaxed">
+                    前瞻性监控器件停产公告（EOL）与设计变更通知（PCN），为客户提供关键物料安全库存（Buffer Stock）锁定与长线平滑过渡规划。
+                  </p>
+                </div>
+              </div>
+
+              <p class="text-xs text-slate-500">
+                我们不仅提供物料清单，更致力于为工业互联、智能座舱、新能源汽车、医疗电子等高精尖领域量身打造端到端的电子技术解决方案。
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ================= PILLAR 03: 品质与服务 ================= -->
+        <div class="bg-white rounded-3xl border border-slate-200 p-8 sm:p-12 shadow-soft hover:shadow-lift transition-all duration-300">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            
+            <div class="lg:col-span-4">
+              <div class="flex items-center gap-3">
+                <span class="text-4xl sm:text-5xl font-black font-mono text-brand-500">03</span>
+                <div>
+                  <span class="text-[11px] font-mono uppercase tracking-widest text-slate-400 block font-bold">QUALITY & DEDICATED SERVICE</span>
+                  <h3 class="text-2xl font-extrabold text-slate-900 mt-0.5">品质与服务</h3>
+                </div>
+              </div>
+              <p class="text-xs text-slate-500 mt-4 leading-relaxed">
+                视品质如生命，视信誉为基石。以不妥协的实验室品控与极致的响应效率，构筑起采购决策的确定性。
+              </p>
+
+              <!-- Quick highlights -->
+              <div class="mt-6 space-y-2.5 pt-6 border-t border-slate-100 text-xs text-slate-700">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="shield-alert" class="w-4 h-4 text-violet-600 flex-shrink-0"></i>
+                  <span>三级严苛防伪质检闭环</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <i data-lucide="file-check" class="w-4 h-4 text-violet-600 flex-shrink-0"></i>
+                  <span>出具原厂 COC 检验质保书</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <i data-lucide="headphones" class="w-4 h-4 text-violet-600 flex-shrink-0"></i>
+                  <span>1对1 资深客户经理 + FAE 极速响应</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Deep Content Body -->
+            <div class="lg:col-span-8 space-y-5 text-slate-700 text-sm sm:text-[15px] leading-relaxed">
+              <p>
+                芯存科技始终秉持<strong class="text-slate-900 font-semibold">“品质第一，客户至上”</strong>的立身原则。假冒、翻新或氧化次品一旦流入产线，将为客户带来难以承受的召回损失与信誉崩塌。为此，我们在深圳与香港两大仓储中心全面导入遵循国际 IDEA-STD-1010-B 标准的专业元器件检测实验室。
+              </p>
+
+              <!-- Inspection Pipeline Box -->
+              <div class="rounded-2xl border border-violet-100 bg-violet-50/40 p-5 space-y-3">
+                <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                  <i data-lucide="scan" class="w-4 h-4 text-violet-600"></i>
+                  三级全景质检拦截流程（Zero Defect Policy）
+                </h4>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-600">
+                  <div class="bg-white p-3 rounded-xl border border-violet-100">
+                    <span class="font-bold text-slate-900 block mb-1">Level 1 外观微距目检</span>
+                    高倍金相显微镜检测激光刻字深度、表面磨打痕迹、引脚氧化、管脚共面性与编带密封完整度。
+                  </div>
+                  <div class="bg-white p-3 rounded-xl border border-violet-100">
+                    <span class="font-bold text-slate-900 block mb-1">Level 2 X-Ray 无损探伤</span>
+                    穿透式透视内部晶圆尺寸（Die Size）、引线框架键合完整性、气孔率，杜绝空壳件与打磨翻新。
+                  </div>
+                  <div class="bg-white p-3 rounded-xl border border-violet-100">
+                    <span class="font-bold text-slate-900 block mb-1">Level 3 电性抽检验证</span>
+                    静态功耗测试、二极管压降导通曲线比对及关键引脚阻抗分析，确保物料性能符合原厂规格书标准。
+                  </div>
+                </div>
+              </div>
+
+              <!-- Service Agility -->
+              <div class="space-y-2">
+                <h4 class="font-bold text-slate-900 text-sm">极致敏捷的服务交付体系：</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600">
+                  <div class="flex items-start gap-2">
+                    <i data-lucide="check" class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5"></i>
+                    <span><strong>2小时极速 BOM 齐套核价</strong>：成熟算法匹配深港现货及全球一手渠道，迅速锁定最优批次与报价。</span>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <i data-lucide="check" class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5"></i>
+                    <span><strong>恒温恒湿与 ESD 防静电标准</strong>：全仓 20±3°C / 湿度 30%~60% 动态受控，严格执行 ANSI/ESD S20.20-2021。</span>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <i data-lucide="check" class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5"></i>
+                    <span><strong>专属铁三角服务制</strong>：每位签约客户配置“商务经理 + 采购买手 + 方案FAE”，实现需求即提即办。</span>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <i data-lucide="check" class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5"></i>
+                    <span><strong>全程追溯与保险承保</strong>：出库条码直联原厂批次，支持正品保险承保与长线品质追溯。</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DUAL WAREHOUSE HUBS COMPARISON (深圳保税区仓 + 香港神铭仓) -->
+  <section id="warehouses" class="py-20 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-xs font-mono font-bold text-brand-600 uppercase tracking-widest px-2.5 py-1 rounded bg-blue-50 border border-blue-200">
+          STRATEGIC DUAL-HUB
+        </span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mt-3">深港双核心自营枢纽仓 · 贯通亚太现货血脉</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2">
+          深圳保税区物流中心仓与香港神铭仓（香港神铭环球有限公司）数据同步互联，兼备国内增票合规与国际自由港自由转配双重优势。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        
+        <!-- HUB 1: 深圳保税区物流中心仓 -->
+        <div class="bg-slate-50/70 rounded-3xl border border-slate-200 p-8 flex flex-col justify-between hover:shadow-lift transition-all duration-300">
+          <div>
+            <div class="relative h-60 rounded-2xl overflow-hidden mb-6">
+              <img 
+                src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=80" 
+                alt="深圳保税区物流中心仓" 
+                class="w-full h-full object-cover img-zoom"
+                onerror="this.src='https://placehold.co/800x400/0A192F/ffffff?text=Shenzhen+Bonded+Warehouse'"
+              />
+              <div class="absolute top-4 left-4 bg-navy-900/85 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-700 flex items-center gap-1.5">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-blue-400"></i>
+                深圳保税区仓
+              </div>
+              <div class="absolute bottom-4 right-4 bg-brand-500 text-white text-xs font-bold px-3 py-1 rounded-md shadow">
+                支持 13% 增值税专票 · 极速清关
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xl font-bold text-slate-900">深圳保税区物流中心仓</h3>
+              <span class="text-xs font-mono font-bold text-brand-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">DOMESTIC HUB</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-5">运营主体：深圳市芯存科技有限公司 · 专注中国境内高科技智造</p>
+
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-6">
+              专为国内大型 EMS 制造企业、工业物联网厂商、汽车电子与医疗装备企业量身打造。依托海关特殊监管区域政策红利，境内出库全程阳光合规，可随时根据生产计划分批出库发运。
+            </p>
+
+            <!-- Specs Grid -->
+            <div class="grid grid-cols-2 gap-3 pt-4 border-t border-slate-200 text-xs text-slate-700 mb-6">
+              <div class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+                <span>大湾区专车 2~4 小时直达车间</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+                <span>全国 300+ 核心城市顺丰空运次日达</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+                <span>恒温 20±3°C / 恒湿防潮 MSL 管理</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+                <span>WMS 智能系统批次防混淆管理</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-200 flex items-center justify-between text-xs">
+            <span class="text-slate-500">主要覆盖：国内 OEM、ODM 及自主研发品牌工厂</span>
+            <button onclick="openModal()" class="text-brand-600 font-bold hover:underline flex items-center gap-1">
+              深圳仓现货排查 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- HUB 2: 香港神铭仓 -->
+        <div class="bg-slate-50/70 rounded-3xl border border-slate-200 p-8 flex flex-col justify-between hover:shadow-lift transition-all duration-300">
+          <div>
+            <div class="relative h-60 rounded-2xl overflow-hidden mb-6">
+              <img 
+                src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=900&q=80" 
+                alt="香港神铭仓" 
+                class="w-full h-full object-cover img-zoom"
+                onerror="this.src='https://placehold.co/800x400/0A192F/ffffff?text=Hong+Kong+Shen+Ming+Hub'"
+              />
+              <div class="absolute top-4 left-4 bg-navy-900/85 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-700 flex items-center gap-1.5">
+                <i data-lucide="globe" class="w-3.5 h-3.5 text-emerald-400"></i>
+                香港神铭仓
+              </div>
+              <div class="absolute bottom-4 right-4 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-md shadow">
+                美金结算 · 免税自由港中转
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xl font-bold text-slate-900">香港神铭仓</h3>
+              <span class="text-xs font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">GLOBAL TRANSIT HUB</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-5">运营主体：香港神铭环球有限公司（SHEN MING GLOBAL CO LIMITED）</p>
+
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-6">
+              香港神铭仓是芯存科技连接欧美半导体晶圆直发、原厂全球免税流转与跨国供应链协同的桥头堡。紧邻香港国际机场货运区，支持多种国际主流货币清算，免税中转直达全球主要电子制造基地。
+            </p>
+
+            <!-- Specs Grid -->
+            <div class="grid grid-cols-2 gap-3 pt-4 border-t border-slate-200 text-xs text-slate-700 mb-6">
+              <div class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+                <span>USD / HKD / EUR 国际原币种快捷直结</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+                <span>欧美原厂航运直达 · 48H 紧急调配</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+                <span>原厂无菌原包密封 · 严格静电防护</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+                <span>DHL / FedEx 国际航空直发直抵全球</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-200 flex items-center justify-between text-xs">
+            <span class="text-slate-500">主要覆盖：跨国制造集团、出海中资企业及海外采购商</span>
+            <button onclick="openModal()" class="text-emerald-700 font-bold hover:underline flex items-center gap-1">
+              香港神铭仓现货排查 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <section id="process" class="py-20 bg-slate-50/70 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-xs font-mono font-bold text-brand-600 uppercase tracking-widest px-2.5 py-1 rounded bg-blue-50 border border-blue-200">
+          SERVICE WORKFLOW
+        </span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mt-3 leading-snug">
+          四步闭环服务流程<br class="hidden sm:inline" />
+          从 BOM 到产线的确定性交付
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">
+          标准化流程配合“商务经理 + 采购买手 + 方案 FAE”铁三角，让每一次询价都有明确的时间刻度与责任归属。
+        </p>
+      </div>
+
+      <div class="relative">
+        <!-- 桌面端连接虚线 -->
+        <div class="hidden lg:block absolute top-[52px] left-[12%] right-[12%] border-t-2 border-dashed border-slate-300"></div>
+
+        <div class="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <!-- STEP 01 -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-soft hover:shadow-lift transition-all duration-300">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-brand-500 text-white flex items-center justify-center shadow-md shadow-brand-500/25">
+                <i data-lucide="upload" class="w-5 h-5"></i>
+              </div>
+              <span class="text-3xl font-black font-mono text-slate-200">01</span>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900 mb-1.5">需求提交 · BOM 与量产节奏</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              提交 BOM 清单、年用量与目标交期，专属客户经理 15 分钟内响应，确认封装、批次与结算方式。
+            </p>
+            <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] font-mono text-brand-600 font-bold">响应 &lt; 15 MIN</div>
+          </div>
+
+          <!-- STEP 02 -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-soft hover:shadow-lift transition-all duration-300">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-navy-900 text-white flex items-center justify-center shadow-md shadow-navy-900/20">
+                <i data-lucide="search-check" class="w-5 h-5"></i>
+              </div>
+              <span class="text-3xl font-black font-mono text-slate-200">02</span>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900 mb-1.5">双仓比对 · 现货与替代评估</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              WMS 同步比对深圳保税区仓与香港神铭仓在库批次，FAE 同步评估 Pin-to-Pin 国产替代可行性。
+            </p>
+            <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] font-mono text-slate-500 font-bold">2 HUBS SYNCED</div>
+          </div>
+
+          <!-- STEP 03 -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-soft hover:shadow-lift transition-all duration-300">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-md shadow-emerald-600/20">
+                <i data-lucide="receipt-text" class="w-5 h-5"></i>
+              </div>
+              <span class="text-3xl font-black font-mono text-slate-200">03</span>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900 mb-1.5">报价锁定 · 2 小时齐套核价</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              输出含批次、封装、交期与币种的齐套报价单，同时提供 13% 增值税专票与美金结汇两套方案。
+            </p>
+            <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] font-mono text-emerald-700 font-bold">QUOTE &lt; 2 HRS</div>
+          </div>
+
+          <!-- STEP 04 -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-soft hover:shadow-lift transition-all duration-300">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-violet-600 text-white flex items-center justify-center shadow-md shadow-violet-600/20">
+                <i data-lucide="package-check" class="w-5 h-5"></i>
+              </div>
+              <span class="text-3xl font-black font-mono text-slate-200">04</span>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900 mb-1.5">交付追溯 · 出库与批次留档</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              恒温恒湿仓按 ANSI/ESD S20.20 规范真空打包出库，随货附检验报告与唯一批次追溯码。
+            </p>
+            <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] font-mono text-violet-700 font-bold">100% TRACEABLE</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Industry Coverage -->
+      <div class="mt-10 bg-white rounded-2xl border border-slate-200 shadow-soft p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8">
+        <div class="flex items-center gap-2.5 flex-shrink-0">
+          <div class="w-9 h-9 rounded-lg bg-blue-50 text-brand-600 flex items-center justify-center">
+            <i data-lucide="factory" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <div class="text-sm font-bold text-slate-900">深度服务行业</div>
+            <div class="text-[11px] text-slate-500">INDUSTRIES WE SERVE</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700">工业互联与自动化</span>
+          <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700">智能座舱与车载电子</span>
+          <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700">新能源汽车三电</span>
+          <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700">医疗电子与仪器</span>
+          <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700">通信与算力设备</span>
+          <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700">储能与光伏逆变</span>
+          <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700">安防监控</span>
+          <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700">消费电子与可穿戴</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TEAM VITALITY SECTION (真实、充满生机与活力的日常画面) -->
+  <section id="team" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-xs font-mono font-bold text-brand-600 uppercase tracking-widest px-2.5 py-1 rounded bg-blue-50 border border-blue-200">
+          TEAM & CULTURE
+        </span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mt-3">生机勃勃的芯存人 · 用热情与专业服务客户</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2">
+          拒绝冰冷的空洞口号。在芯存科技，有一群年轻、敏锐、充满生机的工程师、采购买手与物流管家，在每一个忙碌的日夜为客户保驾护航。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Team Card 1 -->
+        <div class="rounded-2xl border border-slate-200 bg-white shadow-soft overflow-hidden group">
+          <div class="h-60 overflow-hidden relative">
+            <img 
+              src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80" 
+              alt="FAE 方案与替代选型讨论" 
+              class="w-full h-full object-cover img-zoom"
+              onerror="this.src='https://placehold.co/600x400/0A192F/ffffff?text=FAE+Engineers'"
+            />
+            <div class="absolute bottom-3 left-3 bg-navy-900/80 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-1 rounded">
+              硬件方案研讨室
+            </div>
+          </div>
+          <div class="p-6">
+            <h4 class="text-base font-bold text-slate-900 mb-2">资深 FAE 工程师团队</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              针对研发工程师提出的紧缺料与国产化诉求，快速提供引脚兼容、电性相符的替代选型方案，协助排查布线与驱动适配问题。
+            </p>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+              <span>技术深度介入</span>
+              <span class="text-brand-600 font-semibold">快速响应</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team Card 2 -->
+        <div class="rounded-2xl border border-slate-200 bg-white shadow-soft overflow-hidden group">
+          <div class="h-60 overflow-hidden relative">
+            <img 
+              src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80" 
+              alt="全球供应链商务中心" 
+              class="w-full h-full object-cover img-zoom"
+              onerror="this.src='https://placehold.co/600x400/0A192F/ffffff?text=Agile+Supply+Chain'"
+            />
+            <div class="absolute bottom-3 left-3 bg-navy-900/80 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-1 rounded">
+              全球供应链业务中心
+            </div>
+          </div>
+          <div class="p-6">
+            <h4 class="text-base font-bold text-slate-900 mb-2">敏捷高效的客户经理与买手</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              开放平等的办公环境激发团队无限活力，平均 15 分钟内完成物料意向确认，协同全球供应商网络锁定最具竞争力的优势货源。
+            </p>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+              <span>客户需求第一</span>
+              <span class="text-brand-600 font-semibold">高效敏捷</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team Card 3 -->
+        <div class="rounded-2xl border border-slate-200 bg-white shadow-soft overflow-hidden group">
+          <div class="h-60 overflow-hidden relative">
+            <img 
+              src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80" 
+              alt="深港双仓操作实拍" 
+              class="w-full h-full object-cover img-zoom"
+              onerror="this.src='https://placehold.co/600x400/0A192F/ffffff?text=Warehouse+Operations'"
+            />
+            <div class="absolute bottom-3 left-3 bg-navy-900/80 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-1 rounded">
+              深港仓配与分拨团队
+            </div>
+          </div>
+          <div class="p-6">
+            <h4 class="text-base font-bold text-slate-900 mb-2">严谨专注的仓配与质检专员</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              从静电手环佩戴到抽真空除湿包装，每一个动作都严格遵循半导体仓储作业规程，让每一颗芯片在最优良的状态下交付。
+            </p>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+              <span>零失误作业</span>
+              <span class="text-brand-600 font-semibold">品质坚守</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ORIGINAL CLOSING QUOTE & CONVERSION CTA (Full verbatim sentence with modern polish) -->
+  <section id="commitment" class="py-20 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      
+      <div class="w-16 h-16 rounded-2xl bg-blue-50 border border-blue-200 text-brand-600 flex items-center justify-center mx-auto mb-6 shadow-sm">
+        <i data-lucide="quote" class="w-8 h-8"></i>
+      </div>
+
+      <!-- Verbatim text from original document -->
+      <blockquote class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 leading-relaxed">
+        “这些承诺，让芯存科技一步步成长为值得信赖的电子元器件分销商。
+        <span class="text-brand-600 block sm:inline mt-1 sm:mt-0">
+          我们的目标清晰而坚定：始终以客户需求为先，努力超越期待，再进一步。
+        </span>”
+      </blockquote>
+
+      <!-- Verbatim call to action -->
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button onclick="openModal()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-brand-500 hover:bg-brand-600 active:scale-95 text-white font-bold text-sm shadow-md shadow-brand-500/25 transition flex items-center justify-center gap-2">
+          <span>与我们沟通</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </button>
+
+        <a href="tel:075586689888" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white hover:bg-slate-100 text-slate-800 font-bold text-sm border border-slate-300 shadow-sm transition flex items-center justify-center gap-2">
+          <i data-lucide="phone-call" class="w-4 h-4 text-emerald-600"></i>
+          <span>0755-8668-9888 (深港直通客服专线)</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MODAL: BOM Rapid Quote & Communication Drawer -->
+  <div id="inquiryModal" class="fixed inset-0 z-50 hidden bg-navy-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-lg p-6 sm:p-8 shadow-2xl border border-slate-200 relative animate-in fade-in duration-200">
+      <button onclick="closeModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 p-1.5 rounded-full hover:bg-slate-100 transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="flex items-center gap-3.5 mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-brand-600 flex items-center justify-center flex-shrink-0">
+          <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">与我们沟通 · 提交 BOM 现货询价</h3>
+          <p class="text-xs text-slate-500 mt-0.5">深圳保税区仓与香港神铭仓库存 2 小时极速比对</p>
+        </div>
+      </div>
+
+      <form id="inquiryForm" onsubmit="handleForm(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">联系人姓名 / 职务 *</label>
+          <input type="text" required placeholder="如：李工 / 采购部陈经理" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">联系电话 / 微信 *</label>
+            <input type="tel" required placeholder="138 0000 0000" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">结算与发货偏好</label>
+            <select class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-brand-500">
+              <option>深圳保税区仓 (13%专票/人民币)</option>
+              <option>香港神铭仓 (美金自由结汇/免税)</option>
+              <option>由商务经理协助方案匹配</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">器件型号 / 需求数量 / 替代要求 *</label>
+          <textarea rows="3" required placeholder="例如：STM32F407VET6 (3,000pcs) / 现货急需 / 可评估 Pin-to-Pin 国产兼容替代料" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 resize-none"></textarea>
+        </div>
+
+        <div class="pt-2">
+          <button type="submit" class="w-full py-3.5 bg-brand-500 hover:bg-brand-600 active:scale-95 text-white font-bold text-sm rounded-xl shadow-md shadow-brand-500/20 transition">
+            提交询价需求 · 专属经理 15 分钟内联系
+          </button>
+        </div>
+      </form>
+
+      <div id="formSuccess" class="hidden text-center py-8">
+        <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="check" class="w-7 h-7"></i>
+        </div>
+        <h4 class="text-base font-bold text-slate-900">需求已成功送达深港业务中心</h4>
+        <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">我们的 FAE 与采购专家已接收您的物料单，将迅速完成库存排查并致电提供最优现货与替代方案报价。</p>
+        <button onclick="closeModal()" class="mt-6 px-6 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold">关闭窗口</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FLOATING ACTION BUTTONS -->
+  <div class="fixed bottom-6 right-6 z-40 flex flex-col space-y-3">
+    <!-- WeChat QR -->
+    <div class="relative group">
+      <button class="w-12 h-12 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center shadow-lg transition active:scale-95" title="企业微信客服">
+        <i data-lucide="message-circle" class="w-5 h-5"></i>
+      </button>
+      <div class="absolute right-14 bottom-0 hidden group-hover:block w-48 p-3 bg-white border border-slate-200 rounded-2xl shadow-xl text-center">
+        <div class="text-xs font-bold text-slate-800 mb-1">企业微信直通顾问</div>
+        <div class="w-28 h-28 mx-auto bg-slate-50 p-1 rounded-lg border border-slate-200 flex items-center justify-center">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=ChipStoreShenzhenOfficial" alt="WeChat QR" class="w-full h-full" />
+        </div>
+        <div class="text-[10px] text-slate-400 mt-1">扫码对接深港现货经理</div>
+      </div>
+    </div>
+
+    <!-- Phone Direct -->
+    <a href="tel:075586689888" class="w-12 h-12 rounded-full bg-brand-500 hover:bg-brand-600 text-white flex items-center justify-center shadow-lg transition active:scale-95" title="致电我们">
+      <i data-lucide="phone" class="w-5 h-5"></i>
+    </a>
+
+    <!-- Back To Top -->
+    <button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="返回顶部"
+      class="w-12 h-12 rounded-full bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 flex items-center justify-center shadow-lg transition active:scale-95">
+      <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+  </div>
+
+
+
+  <!-- SCRIPT -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      initReveal();
+      initNavSpy();
+      initBackTop();
+      initModalDismiss();
+    });
+
+    /* ---------- 移动端导航 ---------- */
+    function toggleMobileNav() {
+      const panel = document.getElementById('mobileNav');
+      const toggle = document.getElementById('navToggle');
+      if (!panel || !toggle) return;
+      const open = panel.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.innerHTML = '<i data-lucide="' + (open ? 'x' : 'menu') + '" class="w-5 h-5"></i>';
+      lucide.createIcons();
+    }
+
+    function closeMobileNav() {
+      const panel = document.getElementById('mobileNav');
+      const toggle = document.getElementById('navToggle');
+      if (!panel || !toggle) return;
+      if (!panel.classList.contains('is-open')) return;
+      panel.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.innerHTML = '<i data-lucide="menu" class="w-5 h-5"></i>';
+      lucide.createIcons();
+    }
+
+    /* ---------- 滚动入场动画 ---------- */
+    function initReveal() {
+      const selectors = [
+        '#about h1',
+        '#about p.mt-5',
+        '#about .grid > div',
+        '#about .mt-8 > div',
+        '#pillars .max-w-3xl',
+        '#pillars .space-y-10 > div',
+        '#warehouses .text-center',
+        '#warehouses .grid > div',
+        '#process .text-center',
+        '#process .grid > div',
+        '#process .mt-10',
+        '#team .text-center',
+        '#team .grid > div',
+        '#commitment .max-w-4xl'
+      ];
+
+      const nodes = [];
+      selectors.forEach(sel => {
+        document.querySelectorAll(sel).forEach(el => {
+          if (!nodes.includes(el)) nodes.push(el);
+        });
+      });
+
+      // 同一父容器内的兄弟节点做错峰延迟
+      nodes.forEach(el => {
+        const idx = Array.prototype.indexOf.call(el.parentElement.children, el);
+        el.style.transitionDelay = Math.min(idx, 4) * 90 + 'ms';
+        el.classList.add('reveal');
+      });
+
+      let ticking = false;
+
+      function apply() {
+        ticking = false;
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        nodes.forEach(el => {
+          if (el.classList.contains('is-visible')) return;
+          const rect = el.getBoundingClientRect();
+          if (rect.top < vh * 0.9 && rect.bottom > -60) {
+            el.classList.add('is-visible');
+          }
+        });
+      }
+
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(apply);
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      window.addEventListener('load', apply);
+      apply();
+      // 图片/字体加载完成后补算一次，避免高度变化导致的判定偏差
+      setTimeout(apply, 500);
+    }
+
+    /* ---------- 导航高亮跟随滚动 ---------- */
+    function initNavSpy() {
+      const links = Array.from(document.querySelectorAll('.nav-link'));
+      const sections = links
+        .map(l => document.querySelector(l.getAttribute('href')))
+        .filter(Boolean);
+
+      if (!sections.length || !('IntersectionObserver' in window)) return;
+
+      const spy = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          links.forEach(l => l.classList.remove('is-active', 'text-brand-600'));
+          const active = links.find(l => l.getAttribute('href') === '#' + entry.target.id);
+          if (active) active.classList.add('is-active', 'text-brand-600');
+        });
+      }, { threshold: 0, rootMargin: '-45% 0px -50% 0px' });
+
+      sections.forEach(s => spy.observe(s));
+    }
+
+    /* ---------- 返回顶部 ---------- */
+    function initBackTop() {
+      const btn = document.getElementById('backTop');
+      if (!btn) return;
+      const onScroll = () => {
+        btn.classList.toggle('is-show', window.scrollY > 640);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+
+    /* ---------- 弹窗关闭（点击遮罩 / ESC） ---------- */
+    function initModalDismiss() {
+      const modal = document.getElementById('inquiryModal');
+      if (!modal) return;
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+      });
+    }
+
+    function openModal() {
+      const modal = document.getElementById('inquiryModal');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      closeMobileNav();
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('inquiryModal');
+      const form = document.getElementById('inquiryForm');
+      const success = document.getElementById('formSuccess');
+      
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+      setTimeout(() => {
+        form.classList.remove('hidden');
+        success.classList.add('hidden');
+        form.reset();
+      }, 250);
+    }
+
+    function handleForm(e) {
+      e.preventDefault();
+      document.getElementById('inquiryForm').classList.add('hidden');
+      document.getElementById('formSuccess').classList.remove('hidden');
+      lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

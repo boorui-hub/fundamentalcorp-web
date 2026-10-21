@@ -1,0 +1,4 @@
+'use client'
+import {useEffect,useState} from 'react'
+import {usePathname} from 'next/navigation'
+export default function Motion(){const [paused,setPaused]=useState(false),path=usePathname();useEffect(()=>{setPaused(localStorage.getItem('ic-atlas-motion')==='off')},[]);useEffect(()=>{document.documentElement.dataset.atlasMotion=paused?'off':'on';return()=>{delete document.documentElement.dataset.atlasMotion}},[paused]);useEffect(()=>{const targets=document.querySelectorAll('.atlas-signal,.atlas-reveal');const observer=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('is-visible',e.isIntersecting)),{threshold:.15});targets.forEach(el=>observer.observe(el));return()=>observer.disconnect()},[path]);return <button className="atlas-motion-control" aria-pressed={paused} onClick={()=>{localStorage.setItem('ic-atlas-motion',paused?'on':'off');setPaused(!paused)}}>{paused?'开启动效':'暂停动效'} <span aria-hidden="true">{paused?'▷':'Ⅱ'}</span></button>}

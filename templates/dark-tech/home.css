@@ -1,0 +1,442 @@
+/* Thundersoft Visual System Clone - IC Embedded Memory */
+
+:root {
+  --ts-red: #E60012;
+  --ts-red-dark: #CC0010;
+  --ts-navy: #07182D;
+  --ts-navy-deep: #051120;
+  --ts-navy-light: #0D223D;
+  --ts-text: #07182D;
+  --ts-muted: #64748B;
+  --ts-border: #E2E8F0;
+}
+
+/* ==========================================================================
+   首页版块纵向排布（普通文档流滚动，不再劫持滚轮整屏翻页）
+   ========================================================================== */
+
+/* 舞台容器：跟随内容自然变高，只在横向裁掉装饰性光晕的溢出 */
+.stage {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  background-color: #060C18;
+}
+
+/* 首页舞台用固定头栏高度作为滚动留白，避免与全局 65+24 留白叠加。 */
+html.stage-active {
+  scroll-padding-top: var(--header-height);
+}
+
+/* 版块高度由内容决定，首尾相接。
+   原先的 min-height:100vh + justify-content:center 会在内容不足一屏时
+   把舞台底色 (#060C18) 从版块上下两端漏出来，形成与内容无关的深色空档。 */
+.panel {
+  position: relative;
+  width: 100%;
+  z-index: 1;
+}
+
+/* 技术架构版块原本按 1.4 屏 + 内部滚动设计；整页改为原生滚动后，
+   固定高度会在标题上下留出一大段空档，这里让它随内容取高。 */
+.ts-home-theme .technology-section {
+  height: auto;
+  min-height: 0;
+  padding: 96px 0 104px;
+}
+
+/* 当首页 Stage 激活时，仅隐藏 Shell 外置的多余 Footer（已统一集成在最后一个版块内） */
+body.stage-active > #main ~ footer,
+body.stage-active > footer,
+body.stage-active > #main + footer {
+  display: none !important;
+}
+
+/* 顶部胶囊导航栏动画与样式 */
+.ts-header-wrap {
+  pointer-events: none;
+}
+
+.ts-header-wrap > div {
+  pointer-events: auto;
+}
+
+.ts-capsule-nav {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ts-header-scrolled .ts-capsule-nav {
+  background: rgba(255, 255, 255, 0.92) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+  border-color: rgba(226, 232, 240, 0.9) !important;
+}
+
+/* 3D 芯片发光环形轨道动画 */
+@keyframes ts-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: ts-spin-slow 24s linear infinite;
+}
+
+@keyframes ts-bounce-gentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-bounce-gentle {
+  animation: ts-bounce-gentle 3.5s ease-in-out infinite;
+}
+
+/* 移动端与平板端适配 */
+@media (max-width: 1024px) {
+  .ts-capsule-nav {
+    height: 3.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .ts-hero {
+    min-height: auto;
+    padding-bottom: 2rem;
+  }
+}
+
+/* 无障碍减少动画支持 */
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slow,
+  .animate-bounce-gentle,
+  .animate-pulse {
+    animation: none !important;
+  }
+  .ts-capsule-nav,
+  .transition-all,
+  .transition-colors,
+  .transition-transform {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   IC Storage - Blue Tech Edition Visual Engine
+   ========================================================================== */
+
+/* Ambient Glow & Grid */
+.bg-glow-cyan {
+  position: absolute;
+  top: 10%;
+  left: -10%;
+  width: 50vw;
+  height: 50vh;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-glow-blue {
+  position: absolute;
+  bottom: -10%;
+  right: -10%;
+  width: 60vw;
+  height: 60vh;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.12) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(14, 165, 233, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+.glass-card {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.5) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(56, 189, 248, 0.12);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, transparent, rgba(56, 189, 248, 0.12), transparent);
+  transform: skewX(-20deg);
+  transition: 0.5s;
+  pointer-events: none;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(56, 189, 248, 0.5);
+  box-shadow: 0 10px 30px rgba(14, 165, 233, 0.2), inset 0 0 20px rgba(14, 165, 233, 0.1);
+}
+
+.glass-card:hover::before {
+  left: 150%;
+}
+
+/* Animated Gradient Text for Titles */
+@keyframes textGradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animated-title {
+  background: linear-gradient(to right, #22d3ee, #0284c7, #e0f2fe, #06b6d4, #22d3ee);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: textGradientFlow 5s linear infinite;
+}
+
+.number-tag {
+  background: rgba(14, 165, 233, 0.15);
+  border: 1px solid rgba(14, 165, 233, 0.4);
+  color: #38bdf8;
+  box-shadow: 0 0 15px rgba(14, 165, 233, 0.2);
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+}
+
+.glass-card:hover .number-tag {
+  background: rgba(14, 165, 233, 0.25);
+  box-shadow: 0 0 20px rgba(14, 165, 233, 0.4);
+}
+
+/* 3D Chip Illustration CSS (Strictly Blue) */
+.chip-stage {
+  perspective: 1200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  position: relative;
+}
+
+.chip-assembly {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  transform-style: preserve-3d;
+  transform: rotateX(60deg) rotateZ(-45deg);
+  animation: chipFloat 6s ease-in-out infinite;
+}
+
+@keyframes chipFloat {
+  0%, 100% { transform: rotateX(60deg) rotateZ(-45deg) translateZ(0px); }
+  50% { transform: rotateX(60deg) rotateZ(-45deg) translateZ(20px); }
+}
+
+.layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  transform-style: preserve-3d;
+  transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Layer 1: Substrate */
+.layer-1 {
+  transform: translateZ(0px);
+  background: rgba(15, 23, 42, 0.85);
+  border: 2px solid #0284c7;
+  box-shadow: 0 0 20px rgba(2, 132, 199, 0.4), inset 0 0 20px rgba(2, 132, 199, 0.4);
+}
+.layer-1::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 2px dashed #0369a1;
+  border-radius: 16px;
+  opacity: 0.5;
+}
+
+/* Layer 2: Controller */
+.layer-2 {
+  transform: translateZ(35px);
+  background: rgba(8, 47, 73, 0.65);
+  border: 1px solid #0ea5e9;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  box-shadow: 0 0 15px rgba(14, 165, 233, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.layer-2-core {
+  width: 65%;
+  height: 65%;
+  border: 1px solid #38bdf8;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 12px,
+    rgba(56, 189, 248, 0.1) 12px,
+    rgba(56, 189, 248, 0.1) 24px
+  );
+  box-shadow: inset 0 0 15px rgba(56, 189, 248, 0.2);
+}
+
+/* Layer 3: NAND Array */
+.layer-3 {
+  transform: translateZ(70px);
+  background: rgba(12, 74, 110, 0.55);
+  border: 1px solid #22d3ee;
+  box-shadow: 0 0 25px rgba(34, 211, 238, 0.3) inset;
+}
+.nand-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 6px;
+  padding: 16px;
+  height: 100%;
+}
+.nand-cell {
+  background: rgba(6, 182, 212, 0.1);
+  border: 1px solid rgba(6, 182, 212, 0.4);
+  border-radius: 2px;
+  animation: pulse-cell 2s infinite alternate;
+}
+.nand-cell:nth-child(even) { animation-delay: 1s; }
+.nand-cell:nth-child(3n) { animation-delay: 0.5s; }
+
+@keyframes pulse-cell {
+  0% { background: rgba(6, 182, 212, 0.05); box-shadow: 0 0 0 transparent; }
+  100% { background: rgba(6, 182, 212, 0.4); box-shadow: 0 0 10px #22d3ee; border-color: #67e8f9; }
+}
+
+/* Layer 4: Molding/Top */
+.layer-4 {
+  transform: translateZ(105px);
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  border: 1px solid #38bdf8;
+  box-shadow: inset 2px 2px 5px rgba(255,255,255,0.1), inset -2px -2px 5px rgba(0,0,0,0.6), 0 20px 40px rgba(0,0,0,0.7), 0 0 20px rgba(56, 189, 248, 0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.layer-4 .logo-text {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #e0f2fe;
+  text-shadow: 0 0 15px rgba(56, 189, 248, 0.8), 0 0 30px rgba(14, 165, 233, 0.5);
+  letter-spacing: 0.1em;
+  transform: translateZ(1px); 
+}
+
+.layer-4 .sub-text {
+  font-size: 0.7rem;
+  color: #7dd3fc;
+  letter-spacing: 0.25em;
+  margin-top: 6px;
+  text-shadow: 0 0 5px rgba(125, 211, 252, 0.5);
+}
+
+/* Connection Lines */
+.tech-lines {
+  position: absolute;
+  inset: -150px;
+  pointer-events: none;
+  transform: translateZ(50px);
+}
+
+.line {
+  position: absolute;
+  background: linear-gradient(90deg, transparent, #38bdf8, transparent);
+  height: 1px;
+  width: 100%;
+  opacity: 0.4;
+}
+.line-1 { top: 25%; left: -50%; transform: rotate(45deg); width: 200%; animation: scanLine 3s linear infinite; }
+.line-2 { bottom: 35%; right: -50%; transform: rotate(-45deg); width: 200%; animation: scanLine 4s linear infinite reverse; }
+
+@keyframes scanLine {
+  0% { background-position: -300px 0; }
+  100% { background-position: calc(100% + 300px) 0; }
+}
+
+/* Hover interaction for Assembly */
+.chip-stage:hover .layer-1 { transform: translateZ(-30px); box-shadow: 0 0 40px rgba(2, 132, 199, 0.8); }
+.chip-stage:hover .layer-2 { transform: translateZ(50px); }
+.chip-stage:hover .layer-3 { transform: translateZ(130px); }
+.chip-stage:hover .layer-4 { transform: translateZ(210px); box-shadow: 0 50px 80px rgba(0,0,0,0.9), 0 0 30px rgba(56, 189, 248, 0.4); border-color: #7dd3fc; }
+
+/* News Card */
+.news-card {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.news-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(34, 211, 238, 0.6) !important;
+  box-shadow: 0 10px 30px rgba(34, 211, 238, 0.2), inset 0 0 15px rgba(34, 211, 238, 0.1);
+}
+
+/* FAQ Specific Styles */
+.faq-item {
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(14, 165, 233, 0.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
+  margin-bottom: 0.85rem;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+.faq-item.active {
+  border-color: rgba(34, 211, 238, 0.6);
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.15), inset 0 0 10px rgba(34, 211, 238, 0.05);
+  background: rgba(15, 23, 42, 0.7);
+}
+.faq-answer {
+  max-height: 0;
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 0 1.5rem;
+  overflow: hidden;
+}
+.faq-item.active .faq-answer {
+  max-height: 500px;
+  opacity: 1;
+  padding: 0 1.5rem 1.25rem 1.5rem;
+}
+.faq-icon {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  color: #22d3ee;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.faq-item.active .faq-icon {
+  transform: rotate(45deg);
+  color: #38bdf8;
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+}
+

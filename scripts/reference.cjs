@@ -1,0 +1,2 @@
+const {chromium}=require('C:/Users/Administrator/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+(async()=>{const b=await chromium.launch({headless:true,channel:'chrome'});const p=await b.newPage({viewport:{width:1440,height:1000}});await p.goto('https://www.tata.com/',{waitUntil:'domcontentloaded',timeout:60000});await p.waitForTimeout(4000);await p.screenshot({path:'docs/tata-desktop.png'});console.log(await p.locator('body').evaluate(e=>({font:getComputedStyle(e).fontFamily,text:e.innerText.slice(-5000)})));await b.close()})();

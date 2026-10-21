@@ -1,0 +1,4 @@
+import Image from 'next/image'
+import Link from 'next/link'
+import ChipSignal from './ChipSignal'
+export default function VisualIntro({title,eyebrow,description,image='/images/industry/circuit.jpg',alt='芯片与电路场景示意',back}:{title:string;eyebrow:string;description?:string;image?:string;alt?:string;back?:{href:string;label:string}}){return <section className="atlas-intro"><Image src={image} alt={alt} fill priority sizes="100vw"/><div className="atlas-intro-shade"/><div className="atlas-intro-copy">{back&&<Link className="detail-back" href={back.href}>← {back.label}</Link>}<span className="eyebrow">{eyebrow}</span><h1>{title}</h1>{description&&<p>{description}</p>}</div><ChipSignal/></section>}

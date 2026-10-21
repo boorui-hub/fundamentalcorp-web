@@ -1,0 +1,25 @@
+import type {Metadata} from 'next'
+import {getSiteTemplate} from '@/lib/site-template'
+import {siteArticle} from '@/lib/site-data'
+import {notFound} from 'next/navigation'
+import {pageMetadata} from '@/lib/seo'
+import {getServerLocale} from '@/lib/locale'
+import {notFoundTitle} from '@/lib/page-copy'
+import {trailForUrl} from '@/lib/category-chain'
+
+/* 详情页必须自带 title 与 canonical：不声明会继承 layout 的默认标题（首页标题），
+   造成全站详情页标题重复，且没有 canonical。 */
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{
+ const {slug}=await params
+ const locale=await getServerLocale()
+ const d=await siteArticle(slug,locale)
+ if(!d)return {title:notFoundTitle('article',locale),robots:{index:false,follow:false}}
+ const image=typeof d.image==='object'?d.image?.url:null
+ const sample=!!d.isSample
+ return {
+  ...pageMetadata({title:d.title,description:d.summary||'',path:`/blog/${encodeURIComponent(slug)}`,image,type:'article',locale}),
+  ...(sample?{robots:{index:false,follow:true}}:{}),
+ }
+}
+
+export default async function Page({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const locale=await getServerLocale();const [{template},d,crumbs]=await Promise.all([getSiteTemplate(locale),siteArticle(slug,locale),trailForUrl('/blog',locale)]);if(!d)notFound();const View=template.pages.Article;return <View d={d} crumbs={crumbs}/>}

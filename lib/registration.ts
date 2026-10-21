@@ -1,0 +1,2 @@
+import {z} from 'zod'
+export const registrationSchema=z.object({name:z.string().trim().min(2,'姓名至少两个字').max(80),email:z.email().max(180).transform(value=>value.trim().toLowerCase()),password:z.string().min(12,'密码至少 12 位').max(128).regex(/[a-zA-Z]/,'密码需包含字母').regex(/[0-9]/,'密码需包含数字'),confirmPassword:z.string(),consent:z.literal(true),website:z.string().max(0).optional()}).refine(data=>data.password===data.confirmPassword,{message:'两次密码不一致',path:['confirmPassword']})

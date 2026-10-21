@@ -1,0 +1,1130 @@
+{
+  "eMMC": {
+    "headers": [
+      "Product Series",
+      "NAND Flash",
+      "Capacity",
+      "Package",
+      "Operating Temperature",
+      "Protocol",
+      "Interface",
+      "Operating Voltage",
+      "Size"
+    ],
+    "rows": [
+      [
+        "eMMC",
+        "MLC",
+        "4GB​",
+        "153Ball",
+        "-25℃~85℃",
+        "eMMC 5.1",
+        "HS400",
+        "VCC 3.3V/ VCCQ 1.8V",
+        "11.5*13*1.0mm"
+      ],
+      [
+        "eMMC",
+        "MLC",
+        "8GB",
+        "153Ball",
+        "-25℃~85℃",
+        "eMMC 5.1",
+        "HS400",
+        "VCC 3.3V/ VCCQ 1.8V",
+        "11.5*13*0.8mm"
+      ],
+      [
+        "eMMC",
+        "TLC",
+        "16GB",
+        "153Ball",
+        "-25℃~85℃",
+        "eMMC 5.1",
+        "HS400",
+        "VCC 3.3V/ VCCQ 1.8V",
+        "11.5*13*1.0mm"
+      ],
+      [
+        "eMMC",
+        "TLC",
+        "32GB",
+        "153Ball",
+        "-25℃~85℃",
+        "eMMC 5.1",
+        "HS400",
+        "VCC 3.3V/ VCCQ 1.8V",
+        "11.5*13*0.8mm"
+      ],
+      [
+        "eMMC",
+        "TLC",
+        "64GB",
+        "153Ball",
+        "-25℃~85℃",
+        "eMMC 5.1",
+        "HS400",
+        "VCC 3.3V/ VCCQ 1.8V",
+        "11.5*13*0.8mm"
+      ],
+      [
+        "eMMC",
+        "TLC",
+        "128GB",
+        "153Ball",
+        "-25℃~85℃",
+        "eMMC 5.1",
+        "HS400",
+        "VCC 3.3V/ VCCQ 1.8V",
+        "11.5*13*1.0mm"
+      ],
+      [
+        "eMMC",
+        "TLC",
+        "256GB",
+        "153Ball",
+        "-25℃~85℃",
+        "eMMC 5.1",
+        "HS400",
+        "VCC 3.3V/ VCCQ 1.8V",
+        "11.5*13*1.0mm"
+      ],
+      [
+        "eMMC",
+        "TLC",
+        "512GB",
+        "153Ball",
+        "-25℃~85℃",
+        "eMMC 5.1",
+        "HS400",
+        "VCC 3.3V/ VCCQ 1.8V​",
+        "11.5*13*1.0mm"
+      ]
+    ]
+  },
+  "Automotive & Industrial eMMC": {
+    "headers": [
+      "Product Series",
+      "PN",
+      "NAND Flash",
+      "Capacity",
+      "Protocol",
+      "Interface",
+      "Package",
+      "Operating Temperature",
+      "Operating Voltage",
+      "Size"
+    ],
+    "rows": [
+      [
+        "Automotive eMMC Grade2",
+        "FEMDME004G-A8A39",
+        "pSLC",
+        "4GB",
+        "eMMC 5.1",
+        "HS400",
+        "FBGA153",
+        "-40°C~105°C",
+        "1.8V/3.3V",
+        "11.5*13*1.0 mm"
+      ],
+      [
+        "Automotive eMMC Grade2",
+        "FEMDME008G-A8A39",
+        "MLC",
+        "8GB",
+        "eMMC 5.1",
+        "HS400",
+        "FBGA153",
+        "-40°C~105°C",
+        "1.8V/3.3V",
+        "11.5*13*1.0 mm"
+      ],
+      [
+        "Automotive eMMC Grade2",
+        "FEMDME008G-A8A43",
+        "pSLC",
+        "8GB",
+        "eMMC 5.1",
+        "HS400",
+        "FBGA153",
+        "-40°C~105°C",
+        "1.8V/3.3V",
+        "11.5*13*1.0 mm"
+      ],
+      [
+        "Automotive eMMC Grade2",
+        "FEMDME016G-A8A43",
+        "MLC",
+        "16GB",
+        "eMMC 5.1",
+        "HS400",
+        "FBGA153",
+        "-40°C~105°C",
+        "1.8V/3.3V",
+        "11.5*13*1.0 mm"
+      ],
+      [
+        "Automotive eMMC Grade2",
+        "FEMDME032G-A8A58",
+        "MLC",
+        "32GB",
+        "eMMC 5.1",
+        "HS400",
+        "FBGA153",
+        "-40°C~105°C",
+        "1.8V/3.3V",
+        "11.5*13*1.0 mm"
+      ],
+      [
+        "Automotive eMMC Grade2",
+        "FEMDME064G-A8A58",
+        "MLC",
+        "64GB",
+        "eMMC 5.1",
+        "HS400",
+        "FBGA153",
+        "-40°C~105°C",
+        "1.8V/3.3V",
+        "11.5*13*1.2 mm"
+      ],
+      [
+        "Automotive eMMC Grade3",
+        "FEMDMW008G-88A39",
+        "MLC",
+        "8GB",
+        "eMMC 5.1",
+        "HS400",
+        "FBGA153",
+        "-40°C~85°C",
+        "1.8V/3.3V",
+        "11.5*13*1.0 mm"
+      ],
+      [
+        "Automotive eMMC Grade3",
+        "FEMDMW016G-88A43",
+        "MLC",
+        "16GB",
+        "eMMC 5.1",
+        "HS400",
+        "FBGA153",
+        "-40°C~85°C",
+        "1.8V/3.3V",
+        "11.5*13*1.0 mm"
+      ],
+      [
+        "Automotive eMMC Grade3",
+        "FEMDMW032G-88A19",
+        "3D NAND",
+        "32GB",
+        "eMMC 5.1",
+        "HS400",
+        "FBGA153",
+        "-40°C~85°C",
+        "1.8V/3.3V",
+        "11.5*13*1.0 mm"
+      ],
+      [
+        "Automotive eMMC Grade3",
+        "FEMDMW064G-88A19",
+        "3D NAND",
+        "64GB",
+        "eMMC 5.1",
+        "HS400",
+        "FBGA153",
+        "-40°C~85°C",
+        "1.8V/3.3V",
+        "11.5*13*1.0 mm"
+      ],
+      [
+        "Automotive eMMC Grade3",
+        "FEMDMW128G-88A19",
+        "3D NAND",
+        "128GB",
+        "eMMC 5.1",
+        "HS400",
+        "FBGA153",
+        "-40°C~85°C",
+        "1.8V/3.3V",
+        "11.5*13*1.2 mm"
+      ],
+      [
+        "Industrial Wide-Temperature eMMC",
+        "FEMDRW008G-88A39",
+        "MLC",
+        "8GB",
+        "eMMC 5.1",
+        "HS400",
+        "FBGA153",
+        "-40℃~85℃",
+        "1.8V/3.3V",
+        "11.5*13*1.0 mm"
+      ],
+      [
+        "Industrial Wide-Temperature eMMC",
+        "FEMDRW016G-88A43",
+        "MLC",
+        "16GB",
+        "eMMC 5.1",
+        "HS400",
+        "FBGA153",
+        "-40℃~85℃",
+        "1.8V/3.3V",
+        "11.5*13*1.0 mm"
+      ],
+      [
+        "Industrial Wide-Temperature eMMC",
+        "FEMDRW032G-88A19",
+        "3D NAND",
+        "32GB",
+        "eMMC 5.1",
+        "HS400",
+        "FBGA153",
+        "-40℃~85℃",
+        "1.8V/3.3V",
+        "11.5*13*1.0 mm"
+      ],
+      [
+        "Industrial Wide-Temperature eMMC",
+        "FEMDRW064G-88A19",
+        "3D NAND",
+        "64GB",
+        "eMMC 5.1",
+        "HS400",
+        "FBGA153",
+        "-40℃~85℃",
+        "1.8V/3.3V",
+        "11.5*13*1.0 mm"
+      ],
+      [
+        "Industrial Wide-Temperature eMMC",
+        "FEMDRW128G-88A19",
+        "3D NAND",
+        "128GB",
+        "eMMC 5.1",
+        "HS400",
+        "FBGA153",
+        "-40℃~85℃",
+        "1.8V/3.3V",
+        "11.5*13*1.2 mm"
+      ],
+      [
+        "Industrial eMMC",
+        "FEMDRM008G-58A39",
+        "MLC",
+        "8GB",
+        "eMMC 5.1",
+        "HS400",
+        "FBGA153",
+        "-25°C~85°C",
+        "1.8V/3.3V",
+        "11.5*13*1.0 mm"
+      ],
+      [
+        "Industrial eMMC",
+        "FEMDRM016G-58A43",
+        "MLC",
+        "16GB",
+        "eMMC 5.1",
+        "HS400",
+        "FBGA153",
+        "-25°C~85°C",
+        "1.8V/3.3V",
+        "11.5*13*1.0 mm"
+      ],
+      [
+        "Industrial eMMC",
+        "FEMDRM032G-A3A55",
+        "3D NAND",
+        "32GB",
+        "eMMC 5.1",
+        "HS400",
+        "FBGA153",
+        "-25°C~85°C",
+        "1.8V/3.3V",
+        "11.5*13*1.0 mm"
+      ],
+      [
+        "Industrial eMMC",
+        "FSEIASLD-32G",
+        "3D NAND",
+        "32GB",
+        "eMMC 5.1",
+        "HS400",
+        "FBGA153",
+        "-25°C~85°C",
+        "1.8V/3.3V",
+        "11.5*13*1.0 mm"
+      ],
+      [
+        "Industrial eMMC",
+        "FSEIASLD-64G",
+        "3D NAND",
+        "64GB",
+        "eMMC 5.1",
+        "HS400",
+        "FBGA153",
+        "-25°C~85°C",
+        "1.8V/3.3V",
+        "11.5*13*1.0 mm"
+      ],
+      [
+        "Industrial eMMC",
+        "FEMDRM064G-A3A56",
+        "3D NAND",
+        "64GB",
+        "eMMC 5.1",
+        "HS400",
+        "FBGA153",
+        "-25°C~85°C",
+        "1.8V/3.3V",
+        "11.5*13*1.0 mm"
+      ],
+      [
+        "Industrial eMMC",
+        "FEMDRM128G-A3A56",
+        "3D NAND",
+        "128GB",
+        "eMMC 5.1",
+        "HS400",
+        "FBGA153",
+        "-25°C~85°C",
+        "1.8V/3.3V",
+        "11.5*13*1.0 mm"
+      ],
+      [
+        "Industrial eMMC",
+        "FSEIASLD-128G",
+        "3D NAND",
+        "128GB",
+        "eMMC 5.1",
+        "HS400",
+        "FBGA153",
+        "-25°C~85°C",
+        "1.8V/3.3V",
+        "11.5*13*1.2 mm"
+      ]
+    ]
+  },
+  "Subsize eMMC": {
+    "headers": [
+      "Product Series",
+      "NAND Flash",
+      "Capacity",
+      "Package",
+      "Operating Temperature",
+      "Protocol",
+      "Interface",
+      "Operating Voltage",
+      "Size"
+    ],
+    "rows": [
+      [
+        "Subsize eMMC",
+        "MLC",
+        "4GB",
+        "153Ball",
+        "-25℃~85℃",
+        "eMMC 5.1",
+        "HS400",
+        "3.3V/1.8V",
+        "9*7.5*0.8mm"
+      ],
+      [
+        "Subsize eMMC",
+        "MLC",
+        "8GB",
+        "153Ball",
+        "-25℃~85℃",
+        "eMMC 5.1",
+        "HS400",
+        "3.3V/1.8V",
+        "9*7.5*0.8mm"
+      ],
+      [
+        "Subsize eMMC",
+        "TLC",
+        "32GB",
+        "153Ball",
+        "-25℃~85℃",
+        "eMMC 5.1",
+        "HS400",
+        "3.3V/1.8V",
+        "9*10*0.8mm"
+      ],
+      [
+        "Subsize eMMC",
+        "TLC",
+        "64GB",
+        "153Ball",
+        "-25℃~85℃",
+        "eMMC 5.1",
+        "HS400",
+        "3.3V/1.8V",
+        "7.2*7.2*0.8mm"
+      ],
+      [
+        "Subsize eMMC",
+        "TLC",
+        "128GB",
+        "153Ball",
+        "-25℃~85℃",
+        "eMMC 5.1",
+        "HS400",
+        "3.3V/1.8V",
+        "7.2*7.2*0.8mm"
+      ]
+    ]
+  },
+  "UFS": {
+    "headers": [
+      "Product Series",
+      "NAND Flash",
+      "Capacity",
+      "Package",
+      "Operating Temperature",
+      "Protocol and Interface",
+      "Operating Voltage",
+      "Size"
+    ],
+    "rows": [
+      [
+        "UFS",
+        "TLC",
+        "64GB",
+        "FBGA153",
+        "-25℃~85℃",
+        "UFS2.2",
+        "1.8V/3.3V",
+        "11.5*13*1.0mm"
+      ],
+      [
+        "UFS",
+        "TLC",
+        "128GB",
+        "FBGA153",
+        "-25℃~85℃",
+        "UFS2.2",
+        "1.8V/3.3V",
+        "11.5*13*1.0mm"
+      ],
+      [
+        "UFS",
+        "TLC",
+        "256GB",
+        "FBGA153",
+        "-25℃~85℃",
+        "UFS2.2",
+        "1.8V/3.3V",
+        "11.5*13*1.0mm"
+      ],
+      [
+        "UFS",
+        "TLC",
+        "512GB",
+        "FBGA153",
+        "-25℃~85℃",
+        "UFS2.2",
+        "1.8V/3.3V",
+        "11.5*13*1.0mm"
+      ]
+    ]
+  },
+  "Automotive UFS": {
+    "headers": [
+      "Product Series",
+      "PN",
+      "NAND Flash",
+      "Capacity",
+      "Protocol/Interface",
+      "Package",
+      "Operating Temperature",
+      "Operating Voltage",
+      "Size"
+    ],
+    "rows": [
+      [
+        "Automotive UFS",
+        "FEUDME064G-B8A19",
+        "3D NAND",
+        "64GB",
+        "UFS 2.1 Gear3 2L",
+        "FBGA153",
+        "-40℃ to105℃",
+        "1.8V/3.3V",
+        "11.5 x 13 x 1.2mm"
+      ],
+      [
+        "Automotive UFS",
+        "FEUDME128G-B8A19",
+        "3D NAND",
+        "128GB",
+        "UFS 2.1 Gear3 2L",
+        "FBGA153",
+        "-40℃ to105℃",
+        "1.8V/3.3V",
+        "11.5 x 13 x 1.2mm"
+      ],
+      [
+        "Automotive UFS",
+        "FEUDME128G-C8H09",
+        "3D NAND",
+        "128GB",
+        "UFS 3.1 Gear4 2L",
+        "FBGA153",
+        "-40℃ to105℃",
+        "1.2V/2.5V",
+        "11.5 x 13 x 1.2mm"
+      ],
+      [
+        "Automotive UFS",
+        "FEUDME256G-C8H09",
+        "3D NAND",
+        "256GB",
+        "UFS 3.1 Gear4 2L",
+        "FBGA153",
+        "-40℃ to105℃",
+        "1.2V/2.5V",
+        "11.5 x 13 x 1.2mm"
+      ]
+    ]
+  },
+  "SPI NAND Flash": {
+    "headers": [
+      "Product Series",
+      "NAND Flash",
+      "Capacity",
+      "Package",
+      "Interface mode",
+      "Voltage",
+      "Operating Temperature",
+      "Size",
+      "P/N"
+    ],
+    "rows": [
+      [
+        "SPI SLC NAND Flash",
+        "SLC NAND",
+        "512Mbit",
+        "WSON",
+        "SPI",
+        "2.7~3.6V",
+        "-40~85℃",
+        "8*6mm",
+        "F35SQA512M-WWT (R)"
+      ],
+      [
+        "SPI SLC NAND Flash",
+        "SLC NAND",
+        "512Mbit",
+        "WSON",
+        "SPI",
+        "2.7~3.6V",
+        "-40~85℃",
+        "6*5mm",
+        "F35SQA512M-VWT (R)"
+      ],
+      [
+        "SPI SLC NAND Flash",
+        "SLC NAND",
+        "512Mbit",
+        "WSON",
+        "SPI",
+        "1.7~1.95V",
+        "-40~85℃",
+        "8*6mm",
+        "F35UQA512M-WWR"
+      ],
+      [
+        "SPI SLC NAND Flash",
+        "SLC NAND",
+        "512Mbit",
+        "WSON",
+        "SPI",
+        "1.7~1.95V",
+        "-40~85℃",
+        "6*5mm",
+        "F35UQA512M-VWR"
+      ],
+      [
+        "SPI SLC NAND Flash",
+        "SLC NAND",
+        "1Gbit",
+        "WSON",
+        "SPI",
+        "2.7~3.6V",
+        "-40~85℃",
+        "8*6mm",
+        "F35SQA001G-WWT (R)"
+      ],
+      [
+        "SPI SLC NAND Flash",
+        "SLC NAND",
+        "1Gbit",
+        "WSON",
+        "SPI",
+        "2.7~3.6V",
+        "-40~85℃",
+        "6*5mm",
+        "F35SQA001G-VWT (R)"
+      ],
+      [
+        "SPI SLC NAND Flash",
+        "SLC NAND",
+        "1Gbit",
+        "WSON",
+        "SPI",
+        "1.7~1.95V",
+        "-40~85℃",
+        "8*6mm",
+        "F35UQA001G-WWR"
+      ],
+      [
+        "SPI SLC NAND Flash",
+        "SLC NAND",
+        "1Gbit",
+        "WSON",
+        "SPI",
+        "1.7~1.95V",
+        "-40~85℃",
+        "6*5mm",
+        "F35UQA001G-VWR"
+      ],
+      [
+        "SPI SLC NAND Flash",
+        "SLC NAND",
+        "1Gbit",
+        "WSON",
+        "SPI",
+        "1.7~1.95V",
+        "-40~105℃(Automotive Grade2)",
+        "8*6mm",
+        "F35UQA001G-W2R"
+      ],
+      [
+        "SPI SLC NAND Flash",
+        "SLC NAND",
+        "2Gbit",
+        "WSON",
+        "SPI",
+        "2.7~3.6V",
+        "-40~85℃",
+        "8*6mm",
+        "F35SQA002G-WWT"
+      ],
+      [
+        "SPI SLC NAND Flash",
+        "SLC NAND",
+        "2Gbit",
+        "WSON",
+        "SPI",
+        "1.7~1.95V",
+        "-40~85℃",
+        "8*6mm",
+        "F35UQA002G-WWR"
+      ],
+      [
+        "SPI SLC NAND Flash",
+        "SLC NAND",
+        "4Gbit",
+        "WSON",
+        "SPI",
+        "2.7~3.6V",
+        "-40~85℃",
+        "8*6mm",
+        "F35SQB004G-WWT"
+      ],
+      [
+        "SPI SLC NAND Flash",
+        "SLC NAND",
+        "4Gbit",
+        "WSON",
+        "SPI",
+        "1.7~1.95V",
+        "-40~85℃",
+        "8*6mm",
+        "F35UQB004G-WWT"
+      ],
+      [
+        "SPI SLC NAND Flash",
+        "SLC NAND",
+        "4Gbit",
+        "WSON",
+        "SPI",
+        "1.7~1.95V",
+        "-40~105℃(Automotive Grade2)",
+        "8*6mm",
+        "F35UQB004G-W2R"
+      ]
+    ]
+  },
+  "Parallel NAND Flash": {
+    "headers": [
+      "Product Series",
+      "NAND Flash",
+      "Capacity",
+      "Package",
+      "Operating Temperature",
+      "Voltage",
+      "Bit Width",
+      "Size",
+      "P/N"
+    ],
+    "rows": [
+      [
+        "PPI SLC NAND Flash",
+        "SLC NAND",
+        "1Gbit",
+        "TSOP48",
+        "-40~85℃",
+        "2.7~3.6V",
+        "x8",
+        "12*20mm",
+        "FSNS8A001G-TWT"
+      ],
+      [
+        "PPI SLC NAND Flash",
+        "SLC NAND",
+        "1Gbit",
+        "TFBGA48",
+        "-40~85℃",
+        "2.7~3.6V",
+        "x8",
+        "8*6mm",
+        "FSNS8A001G-EWT"
+      ],
+      [
+        "PPI SLC NAND Flash",
+        "SLC NAND",
+        "1Gbit",
+        "TSOP48",
+        "-40~85℃",
+        "1.7~1.95V",
+        "x8",
+        "12*20mm",
+        "FSNU8A001G-TWT"
+      ],
+      [
+        "PPI SLC NAND Flash",
+        "SLC NAND",
+        "1Gbit",
+        "TFBGA48",
+        "-40~85℃",
+        "1.7~1.95V",
+        "x8",
+        "8*6mm",
+        "FSNU8A001G-EWT"
+      ],
+      [
+        "PPI SLC NAND Flash",
+        "SLC NAND",
+        "2Gbit",
+        "TSOP48",
+        "-40~85℃",
+        "2.7~3.6V",
+        "x8",
+        "12*20mm",
+        "FSNS8A002G-TWT"
+      ],
+      [
+        "PPI SLC NAND Flash",
+        "SLC NAND",
+        "2Gbit",
+        "TFBGA48",
+        "-40~85℃",
+        "2.7~3.6V",
+        "x8",
+        "8*6mm",
+        "FSNS8A002G-EWT"
+      ],
+      [
+        "PPI SLC NAND Flash",
+        "SLC NAND",
+        "2Gbit",
+        "TSOP48",
+        "-40~85℃",
+        "1.7~1.95V",
+        "x8",
+        "12*20mm",
+        "FSNU8A002G-TWT"
+      ],
+      [
+        "PPI SLC NAND Flash",
+        "SLC NAND",
+        "2Gbit",
+        "TFBGA48",
+        "-40~85℃",
+        "1.7~1.95V",
+        "x8",
+        "8*6mm",
+        "FSNU8A002G-EWT"
+      ],
+      [
+        "PPI SLC NAND Flash",
+        "SLC NAND",
+        "4Gbit",
+        "TSOP48",
+        "-40~85℃",
+        "2.7~3.6V",
+        "x8",
+        "12*20mm",
+        "FSNS8B004G-TWT"
+      ],
+      [
+        "PPI SLC NAND Flash",
+        "SLC NAND",
+        "4Gbit",
+        "BGA63",
+        "-40~85℃",
+        "2.7~3.6V",
+        "x8",
+        "9*11mm",
+        "FSNS8B004G-BWT"
+      ],
+      [
+        "PPI SLC NAND Flash",
+        "SLC NAND",
+        "4Gbit",
+        "TSOP48",
+        "-40~85℃",
+        "1.7~1.95V",
+        "x8",
+        "12*20mm",
+        "FSNU8B004G-TWT"
+      ],
+      [
+        "PPI SLC NAND Flash",
+        "SLC NAND",
+        "4Gbit",
+        "BGA63",
+        "-40~85℃",
+        "1.7~1.95V",
+        "x8",
+        "9*11mm",
+        "FSNU8B004G-BWT"
+      ],
+      [
+        "PPI SLC NAND Flash",
+        "SLC NAND",
+        "8Gbit",
+        "TSOP48",
+        "-40~85℃",
+        "2.7~3.6V",
+        "x8",
+        "12*20mm",
+        "FSNS8B008G-TWT"
+      ],
+      [
+        "PPI SLC NAND Flash",
+        "SLC NAND",
+        "8Gbit",
+        "BGA63",
+        "-40~85℃",
+        "2.7~3.6V",
+        "x8",
+        "9*11mm",
+        "FSNS8B008G-BWT"
+      ],
+      [
+        "PPI SLC NAND Flash",
+        "SLC NAND",
+        "8Gbit",
+        "TSOP48",
+        "-40~85℃",
+        "1.7~1.95V",
+        "x8",
+        "12*20mm",
+        "FSNU8B008G-TWT"
+      ],
+      [
+        "PPI SLC NAND Flash",
+        "SLC NAND",
+        "8Gbit",
+        "BGA63",
+        "-40~85℃",
+        "1.7~1.95V",
+        "x8",
+        "9*11mm",
+        "FSNU8B008G-BWT"
+      ]
+    ]
+  },
+  "LPDDR": {
+    "headers": [
+      "Product Series",
+      "Capacity",
+      "Package",
+      "Operating Temperature",
+      "Protocal/Interface",
+      "Bit Width",
+      "Operating Voltage",
+      "Data Rate",
+      "Size"
+    ],
+    "rows": [
+      [
+        "LPDDR",
+        "16Gbit",
+        "200Ball",
+        "-25℃~85℃",
+        "LPDDR4/4X",
+        "x32",
+        "1.1V/0.6V",
+        "3733Mbps",
+        "10*14.5*1.0mm"
+      ],
+      [
+        "LPDDR",
+        "24Gbit",
+        "200Ball",
+        "-25℃~85℃",
+        "LPDDR4/4X",
+        "x32",
+        "1.1V/0.6V",
+        "3733Mbps",
+        "10*14.5*1.0mm"
+      ],
+      [
+        "LPDDR",
+        "32Gbit",
+        "200Ball",
+        "-25℃~85℃",
+        "LPDDR4/4X",
+        "x32",
+        "1.1V/0.6V",
+        "3733Mbps",
+        "10*14.5*1.0mm"
+      ],
+      [
+        "LPDDR",
+        "48Gbit",
+        "200Ball",
+        "-25℃~85℃",
+        "LPDDR4/4X",
+        "x32",
+        "1.1V/0.6V",
+        "3733Mbps",
+        "10*14.5*1.0mm"
+      ],
+      [
+        "LPDDR",
+        "64Gbit",
+        "200Ball",
+        "-25℃~85℃",
+        "LPDDR4/4X",
+        "x32",
+        "1.1V/0.6V",
+        "4266Mbps",
+        "10*14.5*1.0mm"
+      ],
+      [
+        "LPDDR",
+        "64Gbit",
+        "200Ball",
+        "-25℃~85℃",
+        "LPDDR4X",
+        "x32",
+        "0.6V",
+        "4266Mbps",
+        "10*14.5*1.0mm"
+      ],
+      [
+        "LPDDR",
+        "32Gbit",
+        "315Ball",
+        "-25℃~85℃",
+        "LPDDR5",
+        "x32",
+        "0.5V/0.3V",
+        "6400Mbps",
+        "12.4*15*1.0mm"
+      ],
+      [
+        "LPDDR",
+        "48Gbit",
+        "315Ball",
+        "-25℃~85℃",
+        "LPDDR5",
+        "x32",
+        "0.5V/0.3V",
+        "6400Mbps",
+        "12.4*15*1.1mm"
+      ],
+      [
+        "LPDDR",
+        "64Gbit",
+        "315Ball",
+        "-25℃~85℃",
+        "LPDDR5",
+        "x32",
+        "0.5V/0.3V",
+        "6400Mbps",
+        "12.4*15*1.1mm"
+      ]
+    ]
+  },
+  "ePOP": {
+    "headers": [
+      "Product Series",
+      "Protocol",
+      "Capacity",
+      "DRAM Frequency",
+      "Package",
+      "Operating Temperature",
+      "Size",
+      "Operating Voltage"
+    ],
+    "rows": [
+      [
+        "ePOP3",
+        "eMMC5.1+LPDDR3",
+        "8GB+8Gb",
+        "800MHz",
+        "136ball",
+        "-25℃~85℃",
+        "10*10*0.9 mm",
+        "DRAM:VDD1=VDD2=1.8V;VDDQ=1.2VeMMC: VCC:2.7~3.6V;VCCQ:1.7~1.95V/2.7~3.6V"
+      ],
+      [
+        "ePOP3",
+        "eMMC5.1+LPDDR3",
+        "32GB+8Gb",
+        "800MHz",
+        "136ball",
+        "-25℃~85℃",
+        "10*10*0.9 mm",
+        "DRAM:VDD1=VDD2=1.8V;VDDQ=1.2VeMMC:VCC:2.7~3.6V;VCCQ:1.7~1.95V/2.7~3.6V"
+      ],
+      [
+        "ePOP3",
+        "eMMC5.1+LPDDR3",
+        "64GB+8Gb",
+        "800MHz",
+        "136ball",
+        "-25℃~85℃",
+        "10*10*0.9 mm",
+        "DRAM:VDD1=VDD2=1.8V;VDDQ=1.2VeMMC:VCC:2.7~3.6V;VCCQ:1.7~1.95V/2.7~3.6V"
+      ],
+      [
+        "ePOP4x",
+        "eMMC5.1+LPDDR4x",
+        "32GB+16Gb",
+        "2133MHz",
+        "144ball",
+        "-25℃~85℃",
+        "8*9.5*0.8 mm",
+        "DRAM:VDD1=1.8V;VDD2=1.1V;VDDQ=0.6VeMMC:VCC:2.7~3.6V;VCCQ:1.7~1.95V/2.7~3.6V"
+      ],
+      [
+        "ePOP4x",
+        "eMMC5.1+LPDDR4x",
+        "64GB+16Gb",
+        "2133MHz",
+        "144ball",
+        "-25℃~85℃",
+        "8*9.5*0.6 mm",
+        "DRAM:VDD1=1.8V;VDD2=1.1V;VDDQ=0.6VeMMC:VCC:2.7~3.6V;VCCQ:1.7~1.95V/2.7~3.6V"
+      ]
+    ]
+  }
+}

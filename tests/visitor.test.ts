@@ -1,0 +1,6 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {trustedClientIP,cleanReferrer,visitorMetadata} from '../lib/visitor'
+test('visitor IP only comes from explicitly trusted, valid proxy headers',()=>{const h=new Headers({'x-forwarded-for':'203.0.113.8, 10.0.0.1'});assert.equal(trustedClientIP(h,''),null);assert.equal(trustedClientIP(h,'x-forwarded-for'),'203.0.113.8');assert.equal(trustedClientIP(new Headers({'x-forwarded-for':'spoofed'}),'x-forwarded-for'),null);assert.equal(trustedClientIP(new Headers({'x-forwarded-for':'2001:db8::1'}),'x-forwarded-for'),'2001:db8::1')})
+test('referrer strips credentials, query strings and fragments',()=>{assert.equal(cleanReferrer('https://user:secret@example.com/path?email=a#b'),'https://example.com/path');assert.equal(cleanReferrer('javascript:alert(1)'),null);assert.equal(cleanReferrer('invalid'),null)})
+test('browser header is bounded and current API referer is not a source page',()=>{const result=visitorMetadata(new Request('https://example.com/api/analytics',{headers:{'user-agent':'x'.repeat(1000),referer:'https://example.com/inquiry'}}));assert.equal(result.userAgent?.length,512);assert.equal(result.referrer,null)})
