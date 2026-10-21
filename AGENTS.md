@@ -83,11 +83,27 @@
 
 ## 7. 机械门禁
 
-`npm run gate` 在模型外部执行，检查不可绕过。规则来源：`spec/DONE.yaml`；架构不变量：`spec/INVARIANTS.md`。
+规范不靠更长的提示词，而靠模型外部的确定性约束：
+
+| 层 | 时机 | 机制 |
+|---|---|---|
+| L1 | 行动之前 | 本文件（不可协商的规则） |
+| L2 | 开发过程中 | 阶段门禁 `npm run phase`，跳步被拒 |
+| L3 | 实现前 / 提交前 | `spec/INVARIANTS.md` |
+| L4 | commit 前 | `npm run gate` + pre-commit 钩子 |
+
+阶段门禁定义在 `spec/PHASES.yaml`：`spec → tests → implementation → verification → human`。
+每个阶段有必须存在的证据文件与必须真实执行的命令；`human` 阶段不可自动跳过，需人确认后执行
+`npm run phase -- approve-human`。
 
 | 命令 | 作用 |
 |---|---|
 | `npm run gate` | 执行全部 required 检查，任一失败即拒绝放行 |
+| `npm run phase -- status` | 查看当前阶段与待满足证据 |
+| `npm run phase -- start` | 开始一个任务，进入 spec 阶段 |
+| `npm run phase -- advance` | 校验证据并执行绑定命令，通过才推进 |
 | `npm run check:test-integrity` | 用例数/断言数不得低于 `spec/test-baseline.json`；拦截 skip/only |
 | `npm run check:invariants` | 校验 22 个 Collection 的 access、前台不得直连数据库、验证脚本须带本地断言 |
 | `npm run check:scope` | 变更范围与受保护路径检查 |
+
+`.git/hooks/pre-commit` 已接入门禁，`git commit` 时自动执行。规则来源：`spec/DONE.yaml`。

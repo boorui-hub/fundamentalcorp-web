@@ -10,12 +10,28 @@ Next.js 15、Payload CMS 3、PostgreSQL。需求来自 `IC.docx`，视觉依据�
 
 `AGENTS.md` 是本项目的硬规则文件（改代码前必读）。规范不靠更长的提示词，而靠模型外部的确定性约束：
 
-| 文件 | 作用 |
-|---|---|
-| `AGENTS.md` | 不可协商的规则 + 完成的定义 |
-| `spec/INVARIANTS.md` | 架构不变量，标注哪些可自动校验、哪些需人工确认 |
-| `spec/DONE.yaml` | 门禁的唯一定义来源 |
-| `spec/test-baseline.json` | 测试完整性基线 |
+| 层 | 文件 / 命令 | 作用时机 |
+|---|---|---|
+| L1 | `AGENTS.md` | Agent 行动之前 |
+| L2 | `spec/PHASES.yaml` + `npm run phase` | 开发过程中，跳步被拒 |
+| L3 | `spec/INVARIANTS.md` | 实现前 / 提交前 |
+| L4 | `spec/DONE.yaml` + `npm run gate` | commit 前，已接 pre-commit |
+
+支持文件：`spec/test-baseline.json`（测试完整性基线）、`.phase-state.json`（阶段状态，不入库）。
+
+阶段门禁流程：
+
+```bash
+npm run phase -- start        # 进入 spec 阶段
+# 在 docs/tasks/TASK.md 写清需求与验收标准
+npm run phase -- advance# 校验证据 → 执行绑定命令 → 推进
+npm run phase -- status       # 查看当前阶段
+npm run phase -- reset        # 任务结束或重来
+```
+
+`human` 阶段必须由人确认，执行 `npm run phase -- approve-human` 才能推进。
+
+`git commit` 会自动执行 `npm run gate`，不通过则拒绝提交。
 
 ## 本地运行
 

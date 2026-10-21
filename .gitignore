@@ -19,3 +19,6 @@ docs/verification/
 # 根目录的临时 HTML 稿
 /ic_storage_blue_edition*.html
 /ic_single_page_showcase.html
+
+# 阶段门禁的本地状态（每个任务重新开始，不入库）
+.phase-state.json
