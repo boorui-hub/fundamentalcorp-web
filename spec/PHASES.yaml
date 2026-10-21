@@ -1,0 +1,38 @@
+# PHASES — 阶段门禁定义
+#
+# 目的：阻止"不写测试直接写实现""未验证就交付"这类跳步行为。
+# 机制：每阶段有必须存在的证据文件；跳步会被 npm run phase 拒绝。
+# 校验完全在本仓库内执行，不依赖任何外部服务或模型调用。
+
+phases:
+  - name: spec
+    title: 需求已澄清
+    description: 动手前先把需求、影响面、验收标准写清楚。
+    required_evidence:
+      - docs/tasks/TASK.md
+
+  - name: tests
+    title: 测试已先行
+    description: 先写会失败的测试，再写实现。
+    required_evidence:
+      - tests/
+
+  - name: implementation
+    title: 实现已完成
+    description: 代码写完，且改动落在声明范围内。
+    required_evidence:
+      - lib/
+    commands:
+      - npm test
+      - npm run typecheck
+
+  - name: verification
+    title: 已通过终点门禁
+    description: 全部 required 检查通过。
+    commands:
+      - npm run gate
+
+  - name: human
+    title: 人工确认
+    description: 需人确认的高影响决策点，不可自动跳过。
+    human_only: true
