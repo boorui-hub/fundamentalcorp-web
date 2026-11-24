@@ -1,13 +1,31 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
+import { pathToFileURL } from 'node:url'
 import postcss from 'postcss'
 import tailwindcss from '@tailwindcss/postcss'
-// Compile each stylesheet independently; admin never loads them.
-for(const id of ['default','minimal','dark-tech','chip-atlas']){
- const from=path.resolve(`templates/${id}/styles.css`),to=path.resolve(`public/templates/${id}/style.css`)
- const css=await fs.readFile(from,'utf8')+(['dark-tech','chip-atlas'].includes(id)?'\n'+await fs.readFile(`templates/${id}/industry.css`,'utf8'):'')
- const extra=id==='chip-atlas'?'\n'+await fs.readFile('templates/chip-atlas/atlas.css','utf8'):(id==='dark-tech'?'\n'+await fs.readFile('templates/dark-tech/about-page.css','utf8'):'')
- const result=await postcss([tailwindcss({base:process.cwd()})]).process(css+extra,{from,to})
- await fs.mkdir(path.dirname(to),{recursive:true});await fs.writeFile(to,result.css)
- console.log(`Built ${id} stylesheet (${Buffer.byteLength(result.css)} bytes)`)
+
+const TEMPLATE_IDS = ['default', 'minimal', 'dark-tech', 'chip-atlas']
+
+export async function compileTemplateStylesheet(id, root = process.cwd()) {
+  const from = path.resolve(root, `templates/${id}/styles.css`)
+  const to = path.resolve(root, `public/templates/${id}/style.css`)
+  let css = await fs.readFile(from, 'utf8')
+  if (['dark-tech', 'chip-atlas'].includes(id)) css += `\n${await fs.readFile(path.resolve(root, `templates/${id}/industry.css`), 'utf8')}`
+  if (id === 'chip-atlas') css += `\n${await fs.readFile(path.resolve(root, 'templates/chip-atlas/atlas.css'), 'utf8')}`
+  if (id === 'dark-tech') css += `\n${await fs.readFile(path.resolve(root, 'templates/dark-tech/about-page.css'), 'utf8')}`
+  const result = await postcss([tailwindcss({ base: root })]).process(css, { from, to })
+  return { file: to, css: result.css, bytes: Buffer.byteLength(result.css) }
+}
+
+export async function buildTemplateStylesheets(root = process.cwd()) {
+  for (const id of TEMPLATE_IDS) {
+    const result = await compileTemplateStylesheet(id, root)
+    await fs.mkdir(path.dirname(result.file), { recursive: true })
+    await fs.writeFile(result.file, result.css)
+    console.log(`Built ${id} stylesheet (${result.bytes} bytes)`)
+  }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  await buildTemplateStylesheets()
 }

@@ -11,6 +11,7 @@ import nodeFs from 'node:fs'
 import path from 'node:path'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
+import { compileTemplateStylesheet } from './build-templates.mjs'
 
 const run = promisify(execFile)
 const root = process.cwd()
@@ -117,7 +118,24 @@ if (!available) {
     const n = file.replace(/\\/g, '/')
     if (forbiddenExact.includes(n)) violations.push(`${n} 属于禁止手工修改范围`)
     if (protectedPrefixes.some((p) => n.startsWith(p))) violations.push(`${n} 位于受保护目录，不应出现在变更中`)
-    if (generatedPrefixes.some((p) => n.startsWith(p))) violations.push(`${n} 是构建产物，不得手工编辑；请改 templates/*/styles.css 后运行 npm run templates:build`)
+    if (generatedPrefixes.some((p) => n.startsWith(p))) {
+      const match = n.match(/^public\/templates\/(default|minimal|dark-tech|chip-atlas)\/style\.css$/)
+      if (!match) {
+        violations.push(`${n} 是构建产物，不得手工编辑；请改 templates/*/styles.css 后运行 npm run templates:build`)
+        continue
+      }
+      try {
+        const expected = await compileTemplateStylesheet(match[1], root)
+        const actual = await fs.readFile(path.join(root, n), 'utf8')
+        if (actual !== expected.css) {
+          violations.push(`${n} 与 templates:build 的输出不一致，疑似手工编辑；请重新运行 npm run templates:build`)
+        } else {
+          notes.push(`${n} 与当前模板源码的重建结果逐字节一致`)
+        }
+      } catch (error) {
+        violations.push(`${n} 无法验证构建来源：${error.message}`)
+      }
+    }
     // 生成物：应通过 generate:types 产生，手工改动会让契约与 schema脱节
     if (n === 'payload-types.ts') warnings.push(`${n} 由 generate:types 生成，请确认改动来自该命令而非手工编辑`)
   }
