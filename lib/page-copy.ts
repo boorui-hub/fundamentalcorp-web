@@ -1,6 +1,6 @@
 import type {SiteLocale} from './locale'
 
-export type StaticPageKey = 'about' | 'applications' | 'inquiry' | 'blog' | 'privacy' | 'products' | 'catalog' | 'selection' | 'search'
+export type StaticPageKey = 'about' | 'applications' | 'inquiry' | 'blog' | 'privacy' | 'cookie-policy' | 'products' | 'catalog' | 'selection' | 'search' | 'documents'
 
 type Copy = {title: string; description: string}
 
@@ -26,6 +26,11 @@ const COPY: Record<StaticPageKey, {zh: Copy; en: Copy; vi?: Copy}> = {
     zh: {title: '隐私说明', description: 'IC 芯存科技隐私说明：说明本站收集的信息范围、用途与存储方式，以及 Cookie 与分析数据的使用情况和您的相关权利。'},
     en: {title: 'Privacy Notice', description: 'IC Storage privacy notice: what information this site collects, how it is used and stored, how cookies and analytics data are handled, and your related rights.'},
   },
+  'cookie-policy': {
+    zh: {title: 'Cookie 政策', description: 'IC 芯存科技 Cookie 政策：本站在浏览器里存了哪两条记录、什么时候才会加载 Google 的脚本、四项同意开关分别控制什么，以及如何随时改回你的选择。'},
+    en: {title: 'Cookie Policy', description: 'IC Storage cookie policy: the two records this site keeps in your browser, when Google scripts are allowed to load, what each of the four consent switches controls, and how to change your choice.'},
+    vi: {title: 'Chính sách cookie', description: 'Chính sách cookie của IC Storage: hai bản ghi website lưu trong trình duyệt, khi nào script của Google được tải, bốn công tắc đồng ý kiểm soát điều gì và cách đổi lựa chọn.'},
+  },
   products: {
     zh: {title: '产品中心', description: '浏览 FORESEE eMMC、UFS、LPDDR 与 ePOP 产品系列，按系列查看官方参数、应用领域与兼容平台，并进入完整参数选型表。'},
     en: {title: 'Products', description: 'Explore FORESEE eMMC, UFS, LPDDR and ePOP product series; review official specifications, applications and compatible platforms by series, then open the full selection table.'},
@@ -42,6 +47,11 @@ const COPY: Record<StaticPageKey, {zh: Copy; en: Copy; vi?: Copy}> = {
   search: {
     zh: {title: '站内搜索', description: '在芯存科技站内搜索存储型号、产品系列、应用场景与技术文章：按接口、容量、温度等级或设备场景检索参数与资料。'},
     en: {title: 'Site Search', description: 'Search IC Storage for memory models, product series, application scenarios and technical articles by interface, capacity, temperature grade or device use case.'},
+  },
+  documents: {
+    zh: {title: '技术资料与规格书下载', description: '下载 FORESEE 官方公开的产品总览、选型指南与系列单页 PDF：按 eMMC、UFS、SPI NAND、LPDDR 等产品线归类，并可向 FAE 索取完整电气参数书。'},
+    en: {title: 'Datasheets & Technical Documents', description: 'Download officially published FORESEE catalogues, selection guides and product flyers as PDF, grouped by eMMC, UFS, SPI NAND and LPDDR product lines, with FAE support for full electrical datasheets.'},
+    vi: {title: 'Tải Datasheet & Tài liệu kỹ thuật', description: 'Tải về catalogue, hướng dẫn lựa chọn và tài liệu giới thiệu FORESEE do hãng công bố dưới dạng PDF, phân nhóm theo eMMC, UFS, SPI NAND và LPDDR; liên hệ FAE để nhận datasheet đầy đủ.'},
   },
 }
 
@@ -66,4 +76,16 @@ export function notFoundTitle(kind: keyof typeof NOT_FOUND, locale: SiteLocale):
 
 export function seriesTitle(name: string, locale: SiteLocale): string {
   return locale === 'zh' ? `${name} 产品系列` : `${name} Series`
+}
+
+/* 面包屑一级文案：复用各列表页标题，避免导航改名后结构化数据与页面文字对不上。 */
+const HOME_LABEL: Record<SiteLocale, string> = {zh: '首页', en: 'Home', vi: 'Trang chủ'}
+
+export function breadcrumbLabels(locale: SiteLocale) {
+  return {
+    home: HOME_LABEL[locale],
+    products: pageCopy('products', locale).title,
+    applications: pageCopy('applications', locale).title,
+    blog: pageCopy('blog', locale).title,
+  }
 }

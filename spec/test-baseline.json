@@ -1,44 +1,112 @@
 {
-  "_note": "测试完整性基线，由 scripts/check-test-integrity.mjs 强制（统计前已剥离注释）。任何数值下降都会被 gate 拦截。新增测试时请同步上调数值。",
-  "files": 12,
-  "cases": 30,
-  "asserts": 107,
+  "_note": "测试完整性基线，由 scripts/check-test-integrity.mjs 强制（统计前已剥离注释）。任何数值下降都会被 gate 拦截。用 `npm run baseline` 重算，不要手工编辑。",
+  "files": 29,
+  "cases": 184,
+  "asserts": 558,
   "perFile": {
+    "admin-badges.test.ts": {
+      "cases": 2,
+      "asserts": 5
+    },
+    "admin-bulk.test.ts": {
+      "cases": 5,
+      "asserts": 12
+    },
     "attribution.test.ts": {
       "cases": 2,
       "asserts": 7
     },
     "builder.test.ts": {
-      "cases": 1,
-      "asserts": 1
+      "cases": 4,
+      "asserts": 23
+    },
+    "compliance-copy.test.ts": {
+      "cases": 16,
+      "asserts": 23
     },
     "config.test.ts": {
       "cases": 1,
       "asserts": 3
     },
-    "lead.test.ts": {
+    "consent.test.ts": {
+      "cases": 16,
+      "asserts": 59
+    },
+    "datasheet-specs.test.ts": {
+      "cases": 13,
+      "asserts": 54
+    },
+    "document-library.test.ts": {
+      "cases": 12,
+      "asserts": 27
+    },
+    "faq-schema.test.ts": {
       "cases": 5,
       "asserts": 11
+    },
+    "foresee-pn.test.ts": {
+      "cases": 15,
+      "asserts": 38
+    },
+    "image-optimizer.test.ts": {
+      "cases": 6,
+      "asserts": 29
+    },
+    "lead.test.ts": {
+      "cases": 6,
+      "asserts": 15
+    },
+    "llms.test.ts": {
+      "cases": 7,
+      "asserts": 18
     },
     "local-test-login.test.ts": {
       "cases": 1,
       "asserts": 4
     },
+    "media-optimization.test.ts": {
+      "cases": 8,
+      "asserts": 21
+    },
+    "media-specs.test.ts": {
+      "cases": 6,
+      "asserts": 15
+    },
     "metrics.test.ts": {
+      "cases": 6,
+      "asserts": 19
+    },
+    "open-data.test.ts": {
       "cases": 5,
-      "asserts": 17
+      "asserts": 10
     },
     "parametric-seo.test.ts": {
       "cases": 2,
-      "asserts": 16
+      "asserts": 17
+    },
+    "part-registry.test.ts": {
+      "cases": 13,
+      "asserts": 35
     },
     "product-catalog.test.ts": {
-      "cases": 3,
-      "asserts": 11
+      "cases": 5,
+      "asserts": 17
     },
     "registration.test.ts": {
       "cases": 1,
       "asserts": 6
+    },
+    "search-shared.test.ts": {
+      "cases": 3,
+      "asserts": 6
+    },
+    "seo-schema.test.ts": {
+      "cases": 9,
+      "asserts": 40
+    },
+    "sitemap-entries.test.ts": {
+      "cases": 6,
+      "asserts": 13
     },
     "templates.test.ts": {
       "cases": 2,

@@ -2,7 +2,7 @@ import type {Where} from 'payload'
 import {cms} from './payload'
 import {getServerLocale,type SiteLocale} from './locale'
 import type {Product, Series, Application, Post} from '@/payload-types'
-import {GROUP_LIMIT} from './search-shared'
+import {GROUP_LIMIT, productRowMeta, productRowTitle} from './search-shared'
 
 /* 站内搜索：跨产品型号、产品系列、应用场景与技术文章四组聚合。
    只 like 顶层 text 字段——category / industry 是 select 枚举，
@@ -96,8 +96,7 @@ export async function siteSearch(q: string, locale?: SiteLocale): Promise<Search
   }
 
   for (const d of products.docs as Product[]) {
-    const meta = [d.category, d.capacity, d.interface, d.temperature].filter(Boolean).join(' · ')
-    push('products', d.id, String(d.name ?? ''), `/products/${d.slug}`, scoreOf(terms, String(d.name ?? ''), d.modelNumber, d.tagline, d.description, d.interface, d.capacity, d.package), meta, snippetOf(terms, [d.modelNumber, d.tagline, d.description].filter(Boolean).join(' — ')))
+    push('products', d.id, productRowTitle(d), `/products/${d.slug}`, scoreOf(terms, String(d.name ?? ''), d.modelNumber, d.tagline, d.description, d.interface, d.capacity, d.package), productRowMeta(d), snippetOf(terms, [d.tagline, d.description].filter(Boolean).join(' — ')))
   }
   for (const d of series.docs as Series[]) {
     push('series', d.id, String(d.name ?? ''), `/products/series/${d.slug}`, scoreOf(terms, String(d.name ?? ''), d.summary, d.description, d.category), d.category, snippetOf(terms, [d.summary, d.description].filter(Boolean).join(' — ')))

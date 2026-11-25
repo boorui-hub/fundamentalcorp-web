@@ -1,6 +1,9 @@
 import type {Metadata} from 'next'
 import type {Product} from '@/payload-types'
 import {ogLocale,siteMeta,type SiteLocale} from './locale'
+/* 通用 schema 构建器在 lib/schema.ts（零依赖），这里只做转出，保持既有引用路径可用。 */
+export {jsonLD, breadcrumbSchema, articleSchema, itemListSchema, faqPageSchema} from './schema'
+export type {BreadcrumbItem, ArticleInput} from './schema'
 /* Open Graph / Twitter 的站点级默认值。
    实测：Next 对 openGraph 是「子级整体替换父级」而非逐字段合并，
    因此每个页面都必须自带完整字段，不能依赖 layout 继承。 */
@@ -74,21 +77,10 @@ export function productSchema(d: Product) {
         '@type': 'PropertyValue',
         name: 'Package / Pinout',
         value: packageType
-      },
-      {
-        '@type': 'PropertyValue',
-        name: 'Quality Certification',
-        value: 'IATF 16949 / ISO 9001 / AEC-Q100 Qualified'
-      },
-      {
-        '@type': 'PropertyValue',
-        name: 'Environmental Compliance',
-        value: 'RoHS & REACH Compliant'
       }
     ]
   }
 }
-export function jsonLD(value: unknown) { return JSON.stringify(value).replace(/</g, '\\u003c') }
 /** 绝对地址；publicOrigin() 为空（未配置 SITE_URL 或本地地址）时返回 undefined。 */
 export function absoluteUrl(path:string='/'){const base=publicOrigin();if(!base)return undefined;return base+(path.startsWith('/')?path:'/'+path)}
 /**
@@ -115,10 +107,10 @@ export function pageMetadata({title,description,path,image,type='website',locale
  }
 }
 /** 全站 Organization + WebSite 结构化数据（Google 站点名称与品牌识别）。 */
-export function siteSchemaGraph({name,description,logo,locale}:{name:string;description?:string|null;logo?:string|null;locale:SiteLocale}){
+export function siteSchemaGraph({name,description,logo,email,locale}:{name:string;description?:string|null;logo?:string|null;email?:string|null;locale:SiteLocale}){
  const base=publicOrigin();if(!base)return null
  return {'@context':'https://schema.org','@graph':[
-  {'@type':'Organization','@id':base+'/#organization',name,url:base+'/',...(description?{description}:{}),...(logo?{logo}:{})},
+  {'@type':'Organization','@id':base+'/#organization',name,url:base+'/',...(description?{description}:{}),...(logo?{logo}:{}),...(email?{email}:{})},
   {'@type':'WebSite','@id':base+'/#website',url:base+'/',name,inLanguage:locale==='zh'?'zh-CN':locale==='vi'?'vi-VN':'en-US',publisher:{'@id':base+'/#organization'}},
  ]}
 }

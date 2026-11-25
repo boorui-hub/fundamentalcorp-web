@@ -37,8 +37,15 @@ test('productSchema generates comprehensive Schema.org/Product markup for Google
   const properties = Object.fromEntries(schema.additionalProperty.map((p: any) => [p.name, p.value]))
   assert.ok(properties['Interface / Protocol'].includes('eMMC 5.1'))
   assert.ok(properties['Operating Temperature'].includes('-40°C'))
-  assert.ok(properties['Quality Certification'].includes('IATF 16949'))
-  assert.ok(properties['Environmental Compliance'].includes('RoHS & REACH'))
+  /* 契约变更（2026-11-24）：JSON-LD 会直接进 Google 抓取，站内没有证书原件时
+     「Quality Certification / Environmental Compliance」两条等于替运营主体作虚假陈述
+     （AGENTS.md 第 4 节），因此 schema 只允许输出可按型号核对的参数。
+     原来断言这两条存在，现在断言它们不存在且任何属性值都不写成认证结论。 */
+  assert.equal(properties['Quality Certification'], undefined)
+  assert.equal(properties['Environmental Compliance'], undefined)
+  for (const [name, value] of Object.entries(properties)) {
+    assert.doesNotMatch(String(value), /IATF 16949|ISO 9001|AEC-Q100|RoHS|REACH|Qualified|Certified/i, `${name} 不得写认证结论`)
+  }
 })
 
 test('jsonLD safely encodes XSS injection vectors in schema markup', () => {
