@@ -2,7 +2,9 @@
 
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import {usePathname} from 'next/navigation'
+import {useAuth,useConfig} from '@payloadcms/ui'
+import {formatAdminURL} from 'payload/shared'
 import {
   LayoutDashboard,
   Layers,
@@ -30,6 +32,7 @@ import {
   FileCheck2,
   ShoppingBag,
   TrendingUp,
+  LogOut,
   Image as ImageIcon
 } from 'lucide-react'
 
@@ -51,8 +54,13 @@ interface NavGroup {
 
 export function AdminLinks() {
   const pathname = usePathname()
+  const {user} = useAuth()
+  const {config} = useConfig()
   const [collapsed, setCollapsed] = useState(false)
   const [activeGroup, setActiveGroup] = useState<string>('content')
+  const logoutHref = formatAdminURL({adminRoute: config.routes.admin, path: config.admin.routes.logout ?? '/logout'})
+  const email = user?.email || '未登录'
+  const displayName = (user as {name?: string | null} | null)?.name || email.split('@')[0]
 
   const groups: NavGroup[] = [
     {
@@ -63,6 +71,7 @@ export function AdminLinks() {
       items: [
         { href: '/admin', label: '业务总览仪表盘', Icon: BarChart3 },
         { href: '/admin/visitors', label: '访客与流量统计', Icon: Globe2 },
+        { href: '/admin/collections/analytics', label: '页面性能与访问明细', Icon: BarChart3 },
         { href: '/admin/business', label: '销售业务与回款 ROI', Icon: TrendingUp }
       ]
     },
@@ -76,8 +85,15 @@ export function AdminLinks() {
         { href: '/admin/globals/site-builder', label: '页面设计与导航配置', Icon: Palette },
         { href: '/admin/collections/posts', label: '博客与技术文章', Icon: FileText },
         { href: '/admin/collections/products', label: '芯片产品数据中心', Icon: Cpu },
+        { href: '/admin/collections/series', label: '产品系列与参数列定义', Icon: Layers },
+        { href: '/admin/collections/cross-brand-parts', label: '跨品牌料号库', Icon: Cpu },
+        { href: '/admin/collections/part-records', label: '料号登记档案', Icon: HardDrive },
+        { href: '/admin/collections/part-queries', label: '料号核验请求', Icon: FileText },
         { href: '/admin/collections/applications', label: '行业解决方案库', Icon: Workflow },
-        { href: '/admin/collections/media', label: '媒体资产库', Icon: ImageIcon }
+        { href: '/admin/collections/media', label: '媒体资产库', Icon: ImageIcon },
+        { href: '/admin/collections/videos', label: '视频资产', Icon: FileText },
+        { href: '/admin/collections/documents', label: '技术资料库', Icon: FileText },
+        { href: '/admin/collections/document-requests', label: '资料申请审批', Icon: CheckCircle2 }
       ]
     },
     {
@@ -90,7 +106,12 @@ export function AdminLinks() {
         { href: '/admin/collections/leads', label: '用户询盘提交', Icon: Inbox },
         { href: '/admin/collections/quotes', label: '报价单管理', Icon: FileCheck2 },
         { href: '/admin/collections/samples', label: '样品申请审批', Icon: CheckCircle2 },
-        { href: '/admin/collections/orders', label: '订单合同管理', Icon: ShoppingBag }
+        { href: '/admin/collections/orders', label: '订单合同管理', Icon: ShoppingBag },
+        { href: '/admin/collections/payments', label: '回款记录', Icon: DollarSign },
+        { href: '/admin/collections/follow-ups', label: '客户跟进记录', Icon: Inbox },
+        { href: '/admin/collections/campaigns', label: '市场活动管理', Icon: TrendingUp },
+        { href: '/admin/collections/expenses', label: '费用支出', Icon: DollarSign },
+        { href: '/admin/collections/business-files', label: '合同与业务文件', Icon: FileCheck2 }
       ]
     },
     {
@@ -140,13 +161,15 @@ export function AdminLinks() {
           className="ic-sidebar-toggle-btn"
           title={collapsed ? '展开侧边栏 [|>]' : '收起至极窄模式 [<|]'}
           aria-label={collapsed ? '展开菜单' : '收起菜单'}
+          aria-expanded={!collapsed}
+          aria-controls="ic-admin-navigation"
         >
           {collapsed ? <PanelLeftOpen size={17} /> : <PanelLeftClose size={17} />}
         </button>
       </div>
 
       {/* 四大模块化手风琴导航 */}
-      <div className="ic-nav-groups-container">
+      <div id="ic-admin-navigation" className="ic-nav-groups-container">
         {groups.map(group => {
           const isOpen = activeGroup === group.id
           const GroupIcon = group.Icon
@@ -162,6 +185,9 @@ export function AdminLinks() {
                 }}
                 className={`ic-nav-group-header ${isOpen ? 'active' : ''}`}
                 title={group.title}
+                id={`ic-nav-group-${group.id}-trigger`}
+                aria-expanded={isOpen}
+                aria-controls={`ic-nav-group-${group.id}`}
               >
                 <div className="ic-nav-group-header__left">
                   <GroupIcon size={17} className="ic-nav-group-icon" />
@@ -181,7 +207,7 @@ export function AdminLinks() {
 
               {/* 手风琴展开项 */}
               {isOpen && (
-                <div className="ic-nav-subitems">
+                <div id={`ic-nav-group-${group.id}`} className="ic-nav-subitems" role="region" aria-labelledby={`ic-nav-group-${group.id}-trigger`}>
                   {group.items.map(item => {
                     const isCurrent = pathname === item.href || (item.href !== '/admin' && pathname.startsWith(item.href))
                     const ItemIcon = item.Icon
@@ -192,6 +218,7 @@ export function AdminLinks() {
                         href={item.href}
                         className={`ic-nav-sublink ${isCurrent ? 'active' : ''} ${item.isNew ? 'ic-nav-sublink--highlight' : ''}`}
                         title={item.label}
+                        aria-current={isCurrent ? 'page' : undefined}
                       >
                         <ItemIcon size={16} className="ic-nav-subicon" />
                         {!collapsed && (
@@ -215,7 +242,7 @@ export function AdminLinks() {
         })}
       </div>
 
-      {/* 极窄模式快速官网访问 */}
+      {/* 极窄模式快速官网访问 + 底部用户卡 */}
       <div className="ic-nav-footer">
         <a
           href="/"
@@ -227,6 +254,22 @@ export function AdminLinks() {
           <Globe2 size={16} />
           {!collapsed && <span>独立站前台 ↗</span>}
         </a>
+        {collapsed ? (
+          <Link className="ic-nav-user ic-nav-user--collapsed" href={logoutHref} title={`退出登录（${email}）`} aria-label="退出登录">
+            <LogOut size={16} />
+          </Link>
+        ) : (
+          <div className="ic-nav-user">
+            <span className="ic-nav-user__avatar" aria-hidden>{displayName.slice(0, 1).toUpperCase()}</span>
+            <span className="ic-nav-user__text">
+              <strong>{displayName}</strong>
+              <small>{email}</small>
+            </span>
+            <Link className="ic-nav-user__out" href={logoutHref} title="退出登录" aria-label="退出登录">
+              <LogOut size={15} />
+            </Link>
+          </div>
+        )}
       </div>
     </div>
   )

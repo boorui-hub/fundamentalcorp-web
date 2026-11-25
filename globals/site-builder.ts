@@ -30,7 +30,7 @@ const blocks:Block[]=Object.entries(presetNames).map(([slug,name])=>({slug,label
  {name:'anchor',label:'锚点名称（选填）',type:'text',maxLength:60,validate:(v:unknown)=>!v||/^[a-z][a-z0-9-]*$/.test(String(v))||'以小写字母开头，仅使用字母、数字和短横线。',admin:{description:'用于菜单链接，如填写 quality 后可链接到 /#quality；同一页面不能重复。'}},
  {name:'title',label:slug==='hero'?'首屏大标第 1 行':'标题（留空沿用原内容）',type:'text',maxLength:slug==='hero'?50:100,defaultValue:slug==='hero'?'面向工业现场的':undefined},
  {name:'subtitle',label:slug==='hero'?'首屏大标第 2 行':'眉题 / 小标题',type:'text',maxLength:slug==='hero'?50:80,defaultValue:slug==='hero'?'稳定存储基石':undefined},
- ...(slug==='hero'?[{name:'titleHighlight',label:'首屏第 3 行高亮标语',type:'text' as const,maxLength:50,defaultValue:'为严苛环境而生'}]:[]),
+ ...(slug==='hero'?[{name:'titleHighlight',label:'首屏第 3 行高亮标语',type:'text' as const,maxLength:80,defaultValue:'为严苛环境而生'}]:[]),
  {name:'text',label:'说明正文',type:'textarea',maxLength:4000,defaultValue:slug==='hero'?'为工控机、电力终端、轨道交通及边缘计算服务器打造，提供固件级掉电保护算法与超长擦写寿命。':undefined},
  ...(['hero','imageText','image'].includes(slug)?[imageField('image','图片',slug==='hero'?'heroDesktop':'sceneCard')]:[]),
  {name:'buttonLabel',label:slug==='hero'?'主按钮文字':'附加按钮文字（选填）',type:'text',maxLength:30,defaultValue:slug==='hero'?'了解工业方案':undefined},

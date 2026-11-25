@@ -239,16 +239,17 @@ export function BuilderInspector() {
           actualContent,
           actualHref
         },
-        '*'
+        window.location.origin
       )
     }
 
     // Listen to parent instructions
     const onMessage = (e: MessageEvent) => {
-      if (e.data?.type === 'IC_BUILDER_NAVIGATE_TO_INDEX') {
-        const targetIndex = typeof e.data.index === 'number' ? e.data.index : 0
-        window.dispatchEvent(new CustomEvent('stage:goto', { detail: { index: targetIndex } }))
-      }
+      if (e.origin !== window.location.origin || e.source !== window.parent || e.data?.type !== 'IC_BUILDER_NAVIGATE_TO_INDEX') return
+      const targetIndex = Number(e.data.index)
+      const panelCount = document.querySelectorAll('.stage .panel').length
+      if (!Number.isInteger(targetIndex) || targetIndex < 0 || targetIndex >= panelCount) return
+      window.dispatchEvent(new CustomEvent('stage:goto', { detail: { index: targetIndex } }))
     }
 
     document.addEventListener('mouseover', onMouseOver, true)

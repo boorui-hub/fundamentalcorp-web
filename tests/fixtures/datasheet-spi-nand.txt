@@ -1,0 +1,58 @@
+1 General Description
+
+The F35SQB002G is a 2G-bit (256Mx8bit) Serial NAND Flash Memory, operates on a single 3.3V VCC.
+The device supports the standard Serial Peripheral Interface (SPI), Dual/Quad SPI: Serial Clock, Chip
+Select, Serial Data SIO0 (DI), SIO1 (DO), SIO2 (WP#) and SIO3 (HOLD#).
+
+The F35SQB002G supports JEDEC standard manufacturer and device ID, Unique ID, one parameter
+page and 62 OTP pages. An internal 8-bit ECC logic is available in the chip, which is enabled by default.
+The internal ECC can be disabled or enabled by command.
+
+2 Features
+
+Voltage Supply                                Low Power
+- VCC: 2.7V ~ 3.6V                            - Standby: 10µA (Typ.)
+                                              - Page Read: 10mA (Typ.)
+Organization                                  - Program/Erase: 15mA (Typ.)
+ Internal ECC Off:
+- Memory Cell Array: (256M + 16M) Byte        Advanced Features
+- Page Size: (2k + 128) Byte                  - On chip 8-Bit ECC for memory array
+- Block Size: 64 pages, (128k + 8k) Byte      - Software and Hardware write protect
+ Internal ECC On:                             - Unique ID
+- Memory Cell Array: (256M + 8M) Byte         - One 2kB parameter page
+- Page Size: (2k + 64) Byte                   - Sixty-two 2kB OTP Pages
+- Block Size: 64 pages, (128k + 4k) Byte      - Promised golden block0
+
+Serial Interface                              High Reliability
+- Standard SPI: CLK, CS#, DI, DO, WP#, HOLD#  - Endurance: up to 100k cycles (1)
+- Dual SPI: CLK, CS#, SIO0-SIO1, WP#, HOLD#   - Data Retention: 10 years (1)
+- Quad SPI: CLK, CS#, SIO0-SIO3
+                                              Package
+High Performance                              - 8-WSON (8x6mm)
+- 166 MHz Standard/Dual/Quad SPI clocks
+- 83 MHz DTR Read SPI clock                   Note:
+- Page Program Time: 400µs (Typ.)             (1) Endurance and Data Retention specification is based on
+- Block Erase Time: 3ms (Typ.)
+                                                    8bit / 544Byte ECC
+
+Everything for Memory                         6 / 51  Longsys Copyright
+                                                                           2Gbit SPI NAND Flash
+                                                                                        F35SQB002G
+                                                                                             Datasheet
+
+3 Product List
+
+                                            Table 1 Product List
+
+    Part Number        Density  I/O Type    Voltage Range         Package  Temp. Range       Packing
+F35SQB002G-WWT           2Gb    x1, x2, x4                                 -40°C ~ 85°C        Tray
+F35SQB002G-WAT           2Gb    x1, x2, x4  2.7V ~ 3.6V    8-WSON (8x6mm)  -40°C ~ 105°C       Tray
+
+                                            2.7V ~ 3.6V    8-WSON (8x6mm)
+
+                                Figure 1 Marketing Part Numbering Chart
+
+F 35 S Q B 002G - W W T
+
+                                                                  Packing
+                                                                  T = Tray

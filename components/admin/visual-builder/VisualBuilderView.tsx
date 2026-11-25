@@ -43,7 +43,7 @@ import {
   Upload,
   X
 } from 'lucide-react'
-import { defaultNavigation } from '@/lib/builder'
+import { defaultNavigation, isTrustedBuilderMessage } from '@/lib/builder'
 import './visual-builder.css'
 
 interface BlockItem {
@@ -111,7 +111,7 @@ const PRESET_CATALOG = [
       enabled: true,
       title: '选型产品库与实时芯片规格',
       subtitle: 'DATA-DRIVEN PRODUCTS · 动态产品数据',
-      text: '原厂直供高性能嵌入式存储芯片，全流程 AEC-Q100 车规与工规宽温验证。',
+      text: '原厂直供嵌入式存储芯片，覆盖工规与车规宽温型号，参数按料号确认。',
       dataSourceCollection: 'products',
       dataSourceCategory: 'all',
       dataSourceLimit: 6
@@ -131,7 +131,7 @@ const PRESET_CATALOG = [
       subtitle: 'FEATURE MATRIX · 核心能力',
       text: '从芯片物理层封装到自研固件容错架构，多重技术突破为严苛工况保驾护航。',
       features: [
-        { icon: 'Cpu', badge: '车规级标准', title: 'AEC-Q100 Grade 2 严苛可靠性', description: '-40°C~+105°C 工业极端宽温测试，抗震与电气浪涌双重保障。' },
+        { icon: 'Cpu', badge: '宽温等级', title: '-40°C~+105°C 车规宽温型号', description: '按型号标注工作温度区间，抗震与浪涌等应力项可在参数表逐项核对。' },
         { icon: 'ShieldCheck', badge: '断电保护', title: '自研固件与硬件级 PLP 算法', description: '瞬时掉电保护机制，确保关键寄存器与用户数据零丢失。' },
         { icon: 'Zap', badge: '极速吞吐', title: 'UFS 3.1 顺序读取 2100MB/s', description: '高带宽低时延，专为边缘 AI 推理与智能座舱多屏并发优化。' },
         { icon: 'Award', badge: '长期供货', title: '10~15年长生命周期原厂支持', description: '锁定 BOM 管理与晶圆战略储备，消除产品中途改型风险。' }
@@ -143,12 +143,12 @@ const PRESET_CATALOG = [
     name: '资质与合规跑马灯 (Marquee)',
     category: '品牌信赖',
     icon: Layers,
-    desc: '无限平滑滚动的认证标准横幅：AEC-Q100 / ISO 26262 / 工业宽温等',
+    desc: '无限平滑滚动的要点横幅：宽温区间 / 接口标准 / 供货保障等',
     defaultData: {
       blockType: 'marquee',
       blockName: '权威合规跑马灯',
       enabled: true,
-      marqueeText: 'AEC-Q100 Grade 2 认证 · ISO 26262 ASIL-D 流程 · -40°C~+105°C 工业宽温 · 100% 高低温全检出厂 · 10~15年长期供货保障 · 固件级异常掉电保护 PLP · 8D 客诉闭环响应'
+      marqueeText: '-40°C~+105°C 宽温等级 · JEDEC eMMC 5.1 / UFS 2.2 接口 · 按型号提供已确认参数 · 10~15年长期供货保障 · 固件级异常掉电保护 PLP · 8D 客诉闭环响应'
     }
   },
   {
@@ -335,7 +335,7 @@ export const MATERIAL_PRESETS = [
     desc: '家庭网关与 OTT 流媒体解码主板'
   },
   {
-    name: 'AEC-Q100 车规可靠性实车路测',
+    name: '车规宽温可靠性实车路测',
     url: '/images/industry/automotive.jpg',
     aspect: '16:9',
     spec: '1920 × 1080 px',
@@ -429,9 +429,13 @@ export function VisualBuilderView() {
   const [categories, setCategories] = useState<string[]>([])
   const [activeLeftTab, setActiveLeftTab] = useState<'library' | 'outline'>('library')
   const [activeRightTab, setActiveRightTab] = useState<'props' | 'nav' | 'seo'>('props')
+  const [mobilePane, setMobilePane] = useState<'canvas' | 'blocks' | 'props'>('canvas')
   const [customNavigation, setCustomNavigation] = useState<boolean>(true)
   const [navigation, setNavigation] = useState<any[]>(defaultNavigation)
-  const [expandedNavIndex, setExpandedNavIndex] = useState<number | null>(0)
+  /* 展开状态用数组而不是单个 index：改一个菜单时不该把其它已展开的卡收起来。 */
+  const [openNavIndexes, setOpenNavIndexes] = useState<number[]>([0])
+  const toggleNavOpen = (index: number) =>
+    setOpenNavIndexes((prev) => (prev.includes(index) ? prev.filter((i) => i !== index) : [...prev, index]))
   const [viewport, setViewport] = useState<'desktop' | 'tablet' | 'mobile'>('desktop')
   const [zoom, setZoom] = useState<number>(100)
   const [searchQuery, setSearchQuery] = useState('')
@@ -497,6 +501,8 @@ export function VisualBuilderView() {
   }
 
   const iframeRef = useRef<HTMLIFrameElement>(null)
+  const layoutLengthRef = useRef(layout.length)
+  layoutLengthRef.current = layout.length
 
   // Sync iframe Stage position
   const navigateIframeTo = (index: number) => {
@@ -506,7 +512,7 @@ export function VisualBuilderView() {
           type: 'IC_BUILDER_NAVIGATE_TO_INDEX',
           index
         },
-        '*'
+        window.location.origin
       )
     }
   }
@@ -514,8 +520,8 @@ export function VisualBuilderView() {
   // Listen for element clicks from inside the iframe canvas
   useEffect(() => {
     const handleMessage = (e: MessageEvent) => {
-      if (e.data?.type === 'IC_BUILDER_SELECT_ELEMENT') {
-        const { blockIndex, fieldKey, actualContent, actualHref } = e.data
+      if (!isTrustedBuilderMessage(e, window.location.origin, iframeRef.current?.contentWindow, layoutLengthRef.current)) return
+      const { blockIndex, fieldKey, actualContent, actualHref } = e.data as {blockIndex:number;fieldKey?:string;actualContent?:string;actualHref?:string}
         if (typeof blockIndex === 'number' && blockIndex >= 0) {
           setSelectedIndex(blockIndex)
 
@@ -554,10 +560,10 @@ export function VisualBuilderView() {
           }
         }
         setActiveRightTab('props')
+        setMobilePane('props')
         if (fieldKey) {
           setFocusedFieldKey(fieldKey)
         }
-      }
     }
     window.addEventListener('message', handleMessage)
     return () => window.removeEventListener('message', handleMessage)
@@ -710,7 +716,7 @@ export function VisualBuilderView() {
       }
     ]
     setNavigation(next)
-    setExpandedNavIndex(next.length - 1)
+    setOpenNavIndexes((prev) => [...prev, next.length - 1])
     setIsDirty(true)
   }
 
@@ -721,7 +727,8 @@ export function VisualBuilderView() {
     }
     const next = navigation.filter((_, i) => i !== index)
     setNavigation(next)
-    setExpandedNavIndex(null)
+    /* 删一行后后面的序号都会前移，展开状态直接清空，避免「展开的是哪一张」错位。 */
+    setOpenNavIndexes([])
     setIsDirty(true)
   }
 
@@ -734,7 +741,7 @@ export function VisualBuilderView() {
     next[index] = next[targetIndex]
     next[targetIndex] = temp
     setNavigation(next)
-    setExpandedNavIndex(targetIndex)
+    setOpenNavIndexes([targetIndex])
     setIsDirty(true)
   }
 
@@ -770,9 +777,10 @@ export function VisualBuilderView() {
   }
 
   const resetDefaultNav = () => {
-    if (confirm('确定将导航菜单恢复为官网默认的 5 大分类及对应子项目？')) {
+    if (confirm('确定将导航菜单恢复为官网默认的 4 大分类及对应子项目？')) {
       setNavigation(defaultNavigation)
       setCustomNavigation(true)
+      setOpenNavIndexes([0])
       setIsDirty(true)
     }
   }
@@ -950,8 +958,13 @@ export function VisualBuilderView() {
 
       {/* 三栏式核心工作流 */}
       <div className="ic-builder-main">
+        <nav className="ic-builder-mobile-tabs" aria-label="搭建器面板">
+          <button type="button" className={mobilePane==='canvas'?'active':''} onClick={()=>setMobilePane('canvas')}><Monitor size={15}/>预览</button>
+          <button type="button" className={mobilePane==='blocks'?'active':''} onClick={()=>setMobilePane('blocks')}><Layers size={15}/>区块</button>
+          <button type="button" className={mobilePane==='props'?'active':''} onClick={()=>setMobilePane('props')}><Sliders size={15}/>属性</button>
+        </nav>
         {/* 左栏：开源组件库与页面图层结构树 */}
-        <aside className="ic-builder-left">
+        <aside className={`ic-builder-left ${mobilePane==='blocks'?'is-mobile-open':''}`}>
           <div className="ic-pane-tabs">
             <button
               type="button"
@@ -1096,7 +1109,7 @@ export function VisualBuilderView() {
         </aside>
 
         {/* 中栏：实时渲染画布沙箱 */}
-        <section className="ic-builder-canvas">
+        <section className={`ic-builder-canvas ${mobilePane==='canvas'?'is-mobile-open':''}`}>
           <div className={`ic-canvas-frame ic-canvas-frame--${viewport}`}>
             <div className="ic-canvas-top-indicator">
               <span className="ic-device-pill">
@@ -1109,13 +1122,14 @@ export function VisualBuilderView() {
               ref={iframeRef}
               src="/?preview=1"
               title="独立站真实前端沙箱画布"
+              sandbox="allow-scripts allow-same-origin allow-modals allow-downloads"
               className="ic-canvas-iframe"
             />
           </div>
         </section>
 
         {/* 右栏：动态属性面板与页面 SEO (TDK) */}
-        <aside className="ic-builder-right">
+        <aside className={`ic-builder-right ${mobilePane==='props'?'is-mobile-open':''} ${activeRightTab === 'nav' ? 'ic-builder-right--nav' : ''}`}>
           <div className="ic-pane-tabs">
             <button
               type="button"
@@ -1172,7 +1186,7 @@ export function VisualBuilderView() {
                         <span>动态数据源深度绑定</span>
                       </div>
                       <p className="ic-prop-tip">
-                        直接连通系统数据库芯片库，前台自动拉取最新规格书与 AEC-Q100 参数。
+                        直接连通系统数据库芯片库，前台自动拉取最新规格书与已确认参数。
                       </p>
 
                       <div data-field-id="dataSourceCollection" className={`ic-field-row ${focusedFieldKey === 'dataSourceCollection' ? 'is-focused' : ''}`}>
@@ -1698,14 +1712,14 @@ export function VisualBuilderView() {
                 </div>
               )
             ) : activeRightTab === 'nav' ? (
-              /* 主导航菜单管理面板 */
-              <div className="ic-props-form">
-                <div className="ic-prop-section ic-prop-section--highlight">
-                  <div className="ic-prop-header" style={{ marginBottom: 8 }}>
-                    <div className="ic-prop-section-title">
-                      <Workflow size={15} className="text-[#00dc82]" />
-                      <span>全站顶部导航菜单与多级联动</span>
-                    </div>
+              /* 主导航菜单面板：工具条 + 三段式卡片（基本信息 / 下拉子项 / 操作） */
+              <div className="ic-nav-panel">
+                <div className="ic-nav-toolbar">
+                  <div className="ic-nav-toolbar__head">
+                    <span className="ic-nav-toolbar__title">
+                      <Workflow size={14} />
+                      <span>一级菜单 {navigation.length} 个</span>
+                    </span>
                     <button
                       type="button"
                       onClick={() => {
@@ -1713,112 +1727,57 @@ export function VisualBuilderView() {
                         setIsDirty(true)
                       }}
                       className={`ic-switch-btn ${customNavigation ? 'active' : ''}`}
+                      title="关闭后前台沿用系统默认导航"
                     >
-                      {customNavigation ? '自定义导航已开启' : '使用系统默认'}
+                      {customNavigation ? '自定义' : '系统默认'}
                     </button>
                   </div>
-                  <p className="ic-prop-tip">
-                    在此可视化配置顶部导航的 5 大一级菜单与下拉 Mega Menu 矩阵。保存或发布后，独立站前台与移动端汉堡菜单即刻同频生效。
-                  </p>
-
-                  <div style={{ display: 'flex', gap: 8, marginTop: 4 }}>
-                    <button
-                      type="button"
-                      onClick={addNavItem}
-                      className="ic-btn ic-btn--secondary"
-                      style={{ flex: 1, padding: '6px 10px', fontSize: 12, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 5 }}
+                  <p className="ic-nav-toolbar__tip">
+                    <span>保存或发布后，顶栏与移动端汉堡菜单同步生效</span>
+                    <span
+                      className="ic-nav-tip-flag"
+                      title="每张卡片分三段：基本信息写标题与跳转链接；下拉子项是该菜单展开后的 Mega Menu 链接，可增删；操作段用鼠标移到卡片右上出现，负责排序与删除。菜单标题留空时前台对应位置会是空白，保存前请检查。"
                     >
+                      i
+                    </span>
+                  </p>
+                  <div className="ic-nav-toolbar__actions">
+                    <button type="button" className="ic-nav-add-root" onClick={addNavItem}>
                       <Plus size={13} />
                       <span>添加一级菜单</span>
                     </button>
                     <button
                       type="button"
+                      className="ic-nav-reset"
                       onClick={resetDefaultNav}
-                      className="ic-btn ic-btn--ghost"
-                      style={{ padding: '6px 10px', fontSize: 12, display: 'inline-flex', alignItems: 'center', gap: 5 }}
-                      title="恢复官网完整的 5 大菜单（产品中心、行业方案、技术支持、技术资源、关于我们）"
+                      title="恢复官网默认的 4 大菜单（产品中心、行业解决方案、技术支持、关于我们）"
                     >
                       <RotateCw size={13} />
-                      <span>恢复官网默认菜单</span>
+                      <span>恢复默认</span>
                     </button>
                   </div>
                 </div>
 
-                {/* 一级菜单列表与折叠卡片 */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <div className="ic-nav-list">
                   {navigation.map((item: any, idx: number) => {
-                    const isExpanded = expandedNavIndex === idx
+                    const isOpen = openNavIndexes.includes(idx)
                     const childCount = item.children?.length || 0
 
                     return (
-                      <div
-                        key={idx}
-                        style={{
-                          background: '#f8fafc',
-                          border: '1px solid var(--vb-border)',
-                          borderRadius: 8,
-                          overflow: 'hidden'
-                        }}
-                      >
-                        {/* 卡片头部 */}
-                        <div
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'space-between',
-                            padding: '10px 12px',
-                            background: isExpanded ? '#f1f5f9' : '#ffffff',
-                            borderBottom: isExpanded ? '1px solid var(--vb-border)' : 'none',
-                            cursor: 'pointer'
-                          }}
-                          onClick={() => setExpandedNavIndex(isExpanded ? null : idx)}
-                        >
-                          <div style={{ display: 'flex', alignItems: 'center', gap: 8, overflow: 'hidden' }}>
-                            <span
-                              style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                width: 20,
-                                height: 20,
-                                borderRadius: 4,
-                                background: '#e2e8f0',
-                                fontSize: 11,
-                                fontWeight: 700,
-                                color: '#475569',
-                                flexShrink: 0
-                              }}
-                            >
-                              {idx + 1}
-                            </span>
-                            <span style={{ fontSize: 13, fontWeight: 600, color: '#0f172a', whiteSpace: 'nowrap' }}>
-                              {item.label || '未命名菜单'}
-                            </span>
-                            <span style={{ fontSize: 11, color: '#94a3b8', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: 120 }}>
-                              {item.url}
-                            </span>
-                            {childCount > 0 && (
-                              <span
-                                style={{
-                                  fontSize: 10,
-                                  padding: '1px 6px',
-                                  borderRadius: 10,
-                                  background: 'rgba(0, 220, 130, 0.15)',
-                                  color: '#059669',
-                                  fontWeight: 600,
-                                  flexShrink: 0
-                                }}
-                              >
-                                {childCount} 子项
-                              </span>
-                            )}
-                          </div>
-
-                          <div style={{ display: 'flex', alignItems: 'center', gap: 4 }} onClick={(e) => e.stopPropagation()}>
+                      <div key={idx} className={`ic-nav-card ${isOpen ? 'ic-nav-card--open' : ''}`}>
+                        {/* 第一段入口：卡片头，点击展开/收起，可同时展开多张 */}
+                        <div className="ic-nav-card__head" onClick={() => toggleNavOpen(idx)}>
+                          <span className="ic-nav-card__index">{idx + 1}</span>
+                          <span className="ic-nav-card__label">{item.label || '未命名菜单'}</span>
+                          <span className="ic-nav-card__count">{childCount} 子项</span>
+                          <span className="ic-nav-card__ops">
                             <button
                               type="button"
                               disabled={idx === 0}
-                              onClick={() => moveNavItem(idx, 'up')}
+                              onClick={(e) => {
+                                e.stopPropagation()
+                                moveNavItem(idx, 'up')
+                              }}
                               className="ic-outline-tool"
                               title="上移"
                             >
@@ -1827,7 +1786,10 @@ export function VisualBuilderView() {
                             <button
                               type="button"
                               disabled={idx === navigation.length - 1}
-                              onClick={() => moveNavItem(idx, 'down')}
+                              onClick={(e) => {
+                                e.stopPropagation()
+                                moveNavItem(idx, 'down')
+                              }}
                               className="ic-outline-tool"
                               title="下移"
                             >
@@ -1835,131 +1797,86 @@ export function VisualBuilderView() {
                             </button>
                             <button
                               type="button"
-                              onClick={() => removeNavItem(idx)}
+                              onClick={(e) => {
+                                e.stopPropagation()
+                                removeNavItem(idx)
+                              }}
                               className="ic-outline-tool ic-outline-tool--danger"
-                              title="删除"
+                              title="删除该一级菜单"
                             >
                               <Trash2 size={13} />
                             </button>
-                            <button
-                              type="button"
-                              onClick={() => setExpandedNavIndex(isExpanded ? null : idx)}
-                              className="ic-outline-tool"
-                            >
-                              <ChevronDown
-                                size={14}
-                                style={{
-                                  transform: isExpanded ? 'rotate(180deg)' : 'none',
-                                  transition: 'transform 0.2s'
-                                }}
-                              />
-                            </button>
-                          </div>
+                          </span>
+                          <ChevronDown size={14} className={`ic-nav-card__chevron ${isOpen ? 'open' : ''}`} />
                         </div>
 
-                        {/* 展开的编辑区域 */}
-                        {isExpanded && (
-                          <div style={{ padding: 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
-                            <div className="ic-field-row">
-                              <label>一级菜单标题</label>
-                              <input
-                                type="text"
-                                value={item.label || ''}
-                                onChange={(e) => updateNavItem(idx, { label: e.target.value })}
-                                placeholder="如：产品中心、行业解决方案"
-                              />
-                            </div>
+                        {isOpen && (
+                          <div className="ic-nav-card__body">
+                            {/* 段一：基本信息 */}
+                            <section className="ic-nav-seg">
+                              <h4 className="ic-nav-seg__title">基本信息</h4>
+                              <div className="ic-nav-seg__fields">
+                                <div className="ic-field-row">
+                                  <label>菜单名称</label>
+                                  <input
+                                    type="text"
+                                    value={item.label || ''}
+                                    onChange={(e) => updateNavItem(idx, { label: e.target.value })}
+                                    placeholder="如：产品中心、行业解决方案"
+                                  />
+                                </div>
+                                <div className="ic-field-row">
+                                  <label>跳转链接</label>
+                                  <input
+                                    type="text"
+                                    value={item.url || ''}
+                                    onChange={(e) => updateNavItem(idx, { url: e.target.value })}
+                                    placeholder="如 /products 或 /#technology"
+                                  />
+                                </div>
+                              </div>
+                            </section>
 
-                            <div className="ic-field-row">
-                              <label>跳转链接 (URL / Anchor)</label>
-                              <input
-                                type="text"
-                                value={item.url || ''}
-                                onChange={(e) => updateNavItem(idx, { url: e.target.value })}
-                                placeholder="如 /products 或 /#technology"
-                              />
-                            </div>
-
-                            {/* 下拉子项列表 */}
-                            <div style={{ marginTop: 6, paddingTop: 10, borderTop: '1px dashed #cbd5e1' }}>
-                              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-                                <span style={{ fontSize: 12, fontWeight: 700, color: '#334155' }}>
-                                  下拉子菜单项 (Mega Menu Links)
-                                </span>
-                                <button
-                                  type="button"
-                                  onClick={() => addNavChild(idx)}
-                                  style={{
-                                    display: 'inline-flex',
-                                    alignItems: 'center',
-                                    gap: 4,
-                                    fontSize: 11,
-                                    color: '#0284c7',
-                                    background: 'none',
-                                    border: 'none',
-                                    cursor: 'pointer',
-                                    fontWeight: 600
-                                  }}
-                                >
+                            {/* 段二：下拉子项 */}
+                            <section className="ic-nav-seg">
+                              <div className="ic-nav-seg__title-row">
+                                <h4 className="ic-nav-seg__title">下拉子项 {childCount} 条</h4>
+                                <button type="button" className="ic-nav-add-child" onClick={() => addNavChild(idx)}>
                                   <Plus size={12} />
-                                  添加子项
+                                  <span>添加子项</span>
                                 </button>
                               </div>
 
-                              {(!item.children || item.children.length === 0) ? (
-                                <p style={{ fontSize: 11, color: '#94a3b8', margin: '4px 0' }}>
-                                  暂无子菜单项（点击上方“添加子项”增加下拉链接）
-                                </p>
+                              {childCount === 0 ? (
+                                <p className="ic-nav-empty">该菜单暂无下拉子项，点右上「添加子项」增加。</p>
                               ) : (
-                                <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                                <div className="ic-nav-children">
+                                  <div className="ic-nav-children__head">
+                                    <span className="ic-nav-children__no" />
+                                    <span>名称</span>
+                                    <span>链接地址</span>
+                                    <span className="ic-nav-children__act" />
+                                  </div>
                                   {item.children.map((child: any, childIdx: number) => (
-                                    <div
-                                      key={childIdx}
-                                      style={{
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        gap: 6,
-                                        background: '#ffffff',
-                                        padding: '6px 8px',
-                                        borderRadius: 6,
-                                        border: '1px solid #e2e8f0'
-                                      }}
-                                    >
-                                      <span style={{ fontSize: 10, color: '#94a3b8', width: 14 }}>
-                                        {childIdx + 1}.
-                                      </span>
+                                    <div key={childIdx} className="ic-nav-child">
+                                      <span className="ic-nav-child__index">{`${idx + 1}.${childIdx + 1}`}</span>
                                       <input
                                         type="text"
                                         value={child.label || ''}
                                         onChange={(e) => updateNavChild(idx, childIdx, { label: e.target.value })}
                                         placeholder="子项名称"
-                                        style={{
-                                          flex: 1,
-                                          fontSize: 12,
-                                          padding: '4px 6px',
-                                          borderRadius: 4,
-                                          border: '1px solid #cbd5e1'
-                                        }}
                                       />
                                       <input
                                         type="text"
                                         value={child.url || ''}
                                         onChange={(e) => updateNavChild(idx, childIdx, { url: e.target.value })}
-                                        placeholder="链接 /products?cat=..."
-                                        style={{
-                                          flex: 1,
-                                          fontSize: 12,
-                                          padding: '4px 6px',
-                                          borderRadius: 4,
-                                          border: '1px solid #cbd5e1'
-                                        }}
+                                        placeholder="/products?cat=emmc"
                                       />
                                       <button
                                         type="button"
                                         onClick={() => removeNavChild(idx, childIdx)}
-                                        className="ic-outline-tool ic-outline-tool--danger"
+                                        className="ic-nav-child__remove"
                                         title="删除子项"
-                                        style={{ width: 22, height: 22 }}
                                       >
                                         <Trash2 size={12} />
                                       </button>
@@ -1967,7 +1884,7 @@ export function VisualBuilderView() {
                                   ))}
                                 </div>
                               )}
-                            </div>
+                            </section>
                           </div>
                         )}
                       </div>
@@ -2001,7 +1918,7 @@ export function VisualBuilderView() {
                     <label>页面描述 (Meta Description)</label>
                     <textarea
                       rows={4}
-                      value={doc?.seoDescription || 'IC 芯存科技专注高可靠嵌入式存储芯片，提供 eMMC、UFS、LPDDR 与 SPI NAND 选型指导、工程样品申请与 AEC-Q100 车规级验证。'}
+                      value={doc?.seoDescription || 'IC 芯存科技提供 eMMC、UFS、LPDDR 与 SPI NAND 选型指导、工程样品申请与按料号确认的参数资料。'}
                       onChange={(e) => updateDocField('seoDescription', e.target.value)}
                       placeholder="建议 120~160 字符，简明阐述业务优势与客户价值"
                     />
@@ -2114,7 +2031,7 @@ export function VisualBuilderView() {
                       {doc?.seoTitle || 'IC 芯存科技 · eMMC / UFS / SPI NAND 嵌入式存储方案'}
                     </div>
                     <div className="ic-serp-desc">
-                      {doc?.seoDescription || 'IC 芯存科技专注高可靠嵌入式存储芯片，提供 eMMC、UFS、LPDDR 与 SPI NAND 选型指导、工程样品申请与 AEC-Q100 车规级验证。'}
+                      {doc?.seoDescription || 'IC 芯存科技提供 eMMC、UFS、LPDDR 与 SPI NAND 选型指导、工程样品申请与按料号确认的参数资料。'}
                     </div>
                   </div>
                 </div>

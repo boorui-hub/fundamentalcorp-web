@@ -1,6 +1,7 @@
 import type {Application, Product, Series} from '@/payload-types'
 import type {CatalogDoc} from '@/templates/contracts'
 import {cache} from 'react'
+import {modelNumbersOf} from './document-library'
 import {cms} from './payload'
 import {getServerLocale,type SiteLocale} from './locale'
 
@@ -24,17 +25,22 @@ export const catalogBundle = cache(async (locale?: SiteLocale): Promise<CatalogB
     more = result.hasNextPage
     page++
   }
-  const documents: CatalogDoc[] = documentsRes.docs.map((doc) => ({
-    id: doc.id,
-    title: doc.title,
-    version: doc.version,
-    releasedAt: doc.releasedAt,
-    distribution: doc.distribution,
-    summary: doc.summary,
-    url: doc.distribution === 'public' ? doc.url : null,
-    products: (doc.products ?? []).map(idOf).filter((value): value is number => typeof value === 'number'),
-    series: (doc.series ?? []).map(idOf).filter((value): value is number => typeof value === 'number')
-  }))
+  const documents: CatalogDoc[] = documentsRes.docs.map((doc) => {
+    const productIds = (doc.products ?? []).map(idOf).filter((value): value is number => typeof value === 'number')
+    const seriesIds = (doc.series ?? []).map(idOf).filter((value): value is number => typeof value === 'number')
+    return {
+      id: doc.id,
+      title: doc.title,
+      version: doc.version,
+      releasedAt: doc.releasedAt,
+      distribution: doc.distribution,
+      summary: doc.summary,
+      url: doc.distribution === 'public' ? doc.url : null,
+      products: productIds,
+      series: seriesIds,
+      modelNumbers: modelNumbersOf({products: productIds, series: seriesIds}, products)
+    }
+  })
   return {series: seriesRes.docs, products, documents}
 })
 

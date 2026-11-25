@@ -26,6 +26,7 @@ import {
   VolumeX,
   AlertCircle
 } from 'lucide-react'
+import { describeOptimization } from '../../lib/media-optimization'
 
 interface CategoryDef {
   key: string
@@ -213,23 +214,43 @@ export function MediaCategoryFilter() {
   const handleReplaceFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (!file || !drawerDoc?.id) return
+    const before = {
+      width: drawerDoc.width,
+      height: drawerDoc.height,
+      filesize: drawerDoc.filesize,
+      mimeType: drawerDoc.mimeType || drawerDoc.mime_type
+    }
     setIsReplacing(true)
     try {
       const formPayload = new FormData()
       formPayload.append('file', file)
-      // Also preserve alt text
-      formPayload.append('alt', formData.alt || drawerDoc.alt || file.name)
+      // Payload 的 multipart 只从 _payload 读取文档字段，普通表单字段会被忽略。
+      // 服务端按 purpose 决定缩放目标；抽屉里刚改过还没保存时也要生效。
+      formPayload.append('_payload', JSON.stringify({
+        alt: formData.alt || drawerDoc.alt || file.name,
+        purpose: formData.purpose || drawerDoc.purpose || 'legacy'
+      }))
       const res = await fetch(`/api/media/${drawerDoc.id}`, {
         method: 'PATCH',
         credentials: 'include',
         body: formPayload
       })
-      if (!res.ok) throw new Error('替换失败')
-      const updated = await res.json()
-      setDrawerDoc(prev => ({ ...prev, ...updated.doc }))
-      setToast({ msg: `✅ 文件已替换为 ${file.name}，参数自动更新！`, type: 'success' })
+      const updated = await res.json().catch(() => null)
+      if (!res.ok) throw new Error(updated?.errors?.[0]?.message || `替换失败（HTTP ${res.status}）`)
+      const doc = updated.doc
+      setDrawerDoc(prev => (prev ? { ...prev, ...doc } : doc))
+      setFormData(prev => ({ ...prev, alt: doc.alt ?? prev.alt }))
+      setToast({
+        msg: `✅ 已优化并替换：${describeOptimization(before, {
+          width: doc.width,
+          height: doc.height,
+          filesize: doc.filesize,
+          mimeType: doc.mimeType
+        })}`,
+        type: 'success'
+      })
       setTimeout(() => { router.refresh() }, 500)
-      setTimeout(() => setToast(null), 3500)
+      setTimeout(() => setToast(null), 5000)
     } catch (err: any) {
       setToast({ msg: err.message || '替换失败', type: 'error' })
     } finally {
@@ -272,6 +293,8 @@ export function MediaCategoryFilter() {
           const btn = document.createElement('button')
           btn.type = 'button'
           btn.className = 'ic-table-edit-btn'
+          btn.title = '编辑参数'
+          btn.setAttribute('aria-label', '编辑参数')
           btn.innerHTML = '<span>✏️</span> <span>编辑参数</span>'
           btn.onclick = (e) => {
             e.stopPropagation()
@@ -770,7 +793,7 @@ export function MediaCategoryFilter() {
                     <div>
                       <p style={{ margin: 0, fontSize: '12px', fontWeight: 700, color: '#18312a' }}>🔄 替换文件</p>
                       <p style={{ margin: '2px 0 0', fontSize: '11px', color: '#687e72' }}>
-                        上传新文件将自动更新分辨率、体积等所有参数
+                        图片按使用位置等比缩放并转 WebP（不放大），完成后显示尺寸与体积变化
                       </p>
                     </div>
                     <div style={{ display: 'flex', gap: '8px' }}>

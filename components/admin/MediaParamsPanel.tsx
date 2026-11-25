@@ -1,7 +1,7 @@
 'use client'
 
-import React from 'react'
-import { useFormFields } from '@payloadcms/ui'
+import React, { useRef, useState } from 'react'
+import { useDocumentInfo, useFormFields, useFormModified } from '@payloadcms/ui'
 import {
   Film,
   FileImage,
@@ -11,14 +11,21 @@ import {
   Clock,
   VolumeX,
   CheckCircle2,
-  Sliders
+  Sliders,
+  Upload
 } from 'lucide-react'
+import { describeOptimization } from '../../lib/media-optimization'
 
 export function MediaParamsPanel() {
   const fields = useFormFields(([fields]) => fields)
+  const { id } = useDocumentInfo()
+  const formModified = useFormModified()
+  const fileInputRef = useRef<HTMLInputElement>(null)
+  const [isReplacing, setIsReplacing] = useState(false)
+  const [notice, setNotice] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null)
 
   const filename = fields?.filename?.value as string
-  const mimeType = fields?.mime_type?.value as string
+  const mimeType = (fields?.mimeType?.value || fields?.mime_type?.value) as string
   const width = fields?.width?.value as number
   const height = fields?.height?.value as number
   const filesize = fields?.filesize?.value as number
@@ -50,6 +57,51 @@ export function MediaParamsPanel() {
     brand: '06 · 品牌与企业通用'
   }
   const projectCategory = fields?.projectCategory?.value as string
+  const purposeValue = fields?.purpose?.value as string | undefined
+  const altValue = fields?.alt?.value as string | undefined
+
+  async function handleReplaceFile(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+    if (!file || !id) return
+    if (formModified && !window.confirm('当前表单有未保存的修改，替换文件后会刷新页面并丢弃这些修改。继续吗？')) return
+
+    const before = { width, height, filesize, mimeType }
+    const body = new FormData()
+    body.append('file', file)
+    // Payload 的 multipart 只从 _payload 读取文档字段，普通表单字段会被忽略。
+    const data: Record<string, string> = {}
+    if (purposeValue) data.purpose = purposeValue
+    if (altValue) data.alt = altValue
+    body.append('_payload', JSON.stringify(data))
+
+    setIsReplacing(true)
+    setNotice(null)
+    try {
+      const response = await fetch(`/api/media/${id}`, { method: 'PATCH', body, credentials: 'include' })
+      const json = await response.json().catch(() => null)
+      if (!response.ok) {
+        const message = json?.errors?.[0]?.message || json?.message || `上传失败（HTTP ${response.status}）`
+        setNotice({ kind: 'error', text: message })
+        setIsReplacing(false)
+        return
+      }
+      const doc = json?.doc || {}
+      setNotice({
+        kind: 'ok',
+        text: `已按使用位置压缩并替换：${describeOptimization(before, {
+          width: doc.width,
+          height: doc.height,
+          filesize: doc.filesize,
+          mimeType: doc.mimeType
+        })}`
+      })
+      window.setTimeout(() => window.location.reload(), 1600)
+    } catch (error) {
+      setNotice({ kind: 'error', text: error instanceof Error ? error.message : '网络错误，请重试' })
+      setIsReplacing(false)
+    }
+  }
 
   return (
     <div style={{
@@ -181,6 +233,73 @@ export function MediaParamsPanel() {
           </div>
         </div>
       )}
+
+      {!isVideo && id ? (
+        <div style={{
+          marginTop: '12px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '12px',
+          background: '#fff',
+          border: '1px dashed #b9d2c3',
+          borderRadius: '6px',
+          padding: '10px 14px'
+        }}>
+          <div>
+            <p style={{ margin: 0, fontSize: '12px', fontWeight: 700, color: '#18312a' }}>🖼️ 更换图片</p>
+            <p style={{ margin: '2px 0 0', fontSize: '11px', color: '#687e72' }}>
+              按当前使用位置等比缩放到够用尺寸并转 WebP，不放大、不拉伸；透明与图形类自动保留更高画质。
+            </p>
+          </div>
+          <div>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              style={{ display: 'none' }}
+              onChange={handleReplaceFile}
+            />
+            <button
+              type="button"
+              disabled={isReplacing}
+              onClick={() => fileInputRef.current?.click()}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                background: isReplacing ? '#9db3a7' : '#286450',
+                border: 'none',
+                color: '#fff',
+                padding: '7px 14px',
+                borderRadius: '4px',
+                fontSize: '12px',
+                fontWeight: 700,
+                cursor: isReplacing ? 'not-allowed' : 'pointer',
+                whiteSpace: 'nowrap'
+              }}
+            >
+              <Upload size={14} /> {isReplacing ? '正在压缩上传…' : '选择新图片'}
+            </button>
+          </div>
+        </div>
+      ) : null}
+
+      {notice ? (
+        <div role="status" style={{
+          marginTop: '8px',
+          padding: '8px 12px',
+          borderRadius: '6px',
+          fontSize: '12px',
+          lineHeight: 1.5,
+          background: notice.kind === 'ok' ? '#e8f6ee' : '#fef2f2',
+          border: `1px solid ${notice.kind === 'ok' ? '#b7e0c8' : '#fca5a5'}`,
+          color: notice.kind === 'ok' ? '#14563a' : '#991b1b'
+        }}>
+          {notice.text}
+        </div>
+      ) : null}
 
       {/* 底部关联项目说明 */}
       <div style={{

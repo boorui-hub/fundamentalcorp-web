@@ -3,6 +3,7 @@
 import React, { useState } from 'react'
 import { Download, FileText, Lock, X, CheckCircle2, ArrowRight, ShieldCheck, AlertCircle } from 'lucide-react'
 import { useI18n } from '@/templates/dark-tech/i18n'
+import { useModalDialog } from '@/lib/use-modal-dialog'
 import type { Product } from '@/payload-types'
 
 interface DatasheetGateModalProps {
@@ -35,6 +36,8 @@ export function DatasheetGateModal({
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
+  const [consent, setConsent] = useState(false)
+  const dialogRef = useModalDialog(isOpen, onClose, isSubmitting)
 
   if (!isOpen) return null
 
@@ -59,7 +62,7 @@ export function DatasheetGateModal({
         requirement: requirement.trim().length >= 10
           ? requirement.trim()
           : `${requirement.trim()} - Project evaluation for ${product.name}`,
-        consent: true,
+        consent,
         productId: String(product.id),
         submissionId
       }
@@ -94,7 +97,14 @@ export function DatasheetGateModal({
   }
 
   return (
-    <div className="fixed inset-0 z-[3000] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
+    <dialog
+      ref={dialogRef}
+      className="datasheet-gate-dialog fixed inset-0 z-[3000] flex h-dvh w-screen max-h-none max-w-none items-center justify-center overflow-y-auto m-0 border-0 bg-transparent p-4 text-inherit [&::backdrop]:bg-black/80 [&::backdrop]:backdrop-blur-md"
+      aria-labelledby="datasheet-gate-title"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget && !isSubmitting) onClose()
+      }}
+    >
       <div
         className="relative w-full max-w-lg bg-[#0B132B] border border-[#1E293B] rounded-2xl p-6 sm:p-8 shadow-2xl text-slate-200"
         onClick={(e) => e.stopPropagation()}
@@ -103,6 +113,8 @@ export function DatasheetGateModal({
         <button
           type="button"
           onClick={onClose}
+          data-modal-autofocus
+          disabled={isSubmitting}
           className="absolute top-4 right-4 p-2 text-slate-400 hover:text-white rounded-full hover:bg-slate-800/60 transition-colors"
           aria-label="Close"
         >
@@ -119,7 +131,7 @@ export function DatasheetGateModal({
                 <span className="text-xs font-bold text-sky-400 tracking-wider uppercase">
                   {isEn ? 'Confidential Engineering Asset' : '保密工程技术资料'}
                 </span>
-                <h3 className="text-lg font-bold text-white leading-tight">
+                <h3 id="datasheet-gate-title" className="text-lg font-bold text-white leading-tight">
                   {isEn ? 'Download Full Technical Datasheet' : '获取完整技术规格书与引脚规范'}
                 </h3>
               </div>
@@ -212,10 +224,25 @@ export function DatasheetGateModal({
                 />
               </div>
 
+              <label className="flex items-start gap-2 text-[11px] leading-5 text-slate-400">
+                <input
+                  type="checkbox"
+                  checked={consent}
+                  onChange={(event) => setConsent(event.target.checked)}
+                  className="mt-1 accent-sky-500"
+                />
+                <span>
+                  {isEn ? 'I agree that the submitted information may be used to respond to this request, as described in the ' : '我同意所提交信息用于处理本次资料申请，详见'}
+                  <a href="/privacy" target="_blank" rel="noreferrer" className="text-sky-400 underline">
+                    {isEn ? 'Privacy Policy' : '隐私政策'}
+                  </a>。
+                </span>
+              </label>
+
               <div className="pt-2">
                 <button
                   type="submit"
-                  disabled={isSubmitting}
+                  disabled={isSubmitting || !consent}
                   className="w-full py-3 px-4 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-semibold text-sm rounded-xl shadow-lg shadow-sky-500/25 flex items-center justify-center gap-2 transition-all disabled:opacity-50 cursor-pointer"
                 >
                   {isSubmitting ? (
@@ -272,6 +299,6 @@ export function DatasheetGateModal({
           </div>
         )}
       </div>
-    </div>
+    </dialog>
   )
 }

@@ -2,6 +2,7 @@ import {APIError,type CollectionConfig,type Field,type Where} from 'payload'
 import {admin,contentAccess,isEditor,relatedLeadAccess,salesAccess} from '../lib/access'
 import {applications,applicationLabels} from '../lib/lead'
 import {inlineSpecText,storageCategories} from '../lib/product-catalog'
+import {canPublishRecord,registryBrand,registryKey,registryVerdict,verdictLabels} from '../lib/part-registry'
 import {publicationField} from './content-fields'
 
 export const crossBrandOptions = [
@@ -75,6 +76,81 @@ export const CrossBrandParts:CollectionConfig={
     {name:'verifiedAt',label:'核验时间',type:'date',admin:{readOnly:true}},
     {name:'notes',label:'核验说明 / 适用边界',type:'textarea',admin:{description:'记录版本、来源与仍需实机确认的事项。'}},
     {name:'sortOrder',label:'显示顺序',type:'number',defaultValue:0}
+  ] as Field[]
+}
+
+const registryBrandOptions=[{label:'FORESEE / 江波龙（自有品牌）',value:'FORESEE'},...crossBrandOptions]
+const registryVerdictOptions=(['own-series','other-brand','unmapped','not-found'] as const).map((value)=>({label:verdictLabels[value],value}))
+
+/* 一行一个原厂料号：登记品牌、归属系列、判定依据与规格书。
+   系列判定仍然只在 lib/foresee-pn.ts 的代码规则里发生，这张表不参与选型中心的匹配；
+   「官方查无此料号」是人工比对官方目录后的结论，代码给不出，因此保存时不覆盖它。 */
+export const PartRecords:CollectionConfig={
+  slug:'part-records',
+  labels:{singular:'料号档案',plural:'料号档案'},
+  admin:{
+    group:'网站内容',
+    useAsTitle:'modelNumber',
+    defaultColumns:['modelNumber','brand','verdict','series','publicationStatus','updatedAt'],
+    description:'已发布且已核验的行才对前台公开；「查无归类依据 / 查无此料号」属于内部判定，不对外。'
+  },
+  access:{
+    read:({req})=>isEditor(req.user)?true:({and:[{publicationStatus:{equals:'published'}},{verified:{equals:true}}]} as Where),
+    create:contentAccess,
+    update:contentAccess,
+    delete:admin
+  },
+  hooks:{
+    beforeValidate:[({data})=>{
+      if(!data)return data
+      for(const key of ['modelNumber','notes','evidence','sourceUrl'])if(key in data)data[key]=clean(data[key])
+      const modelNumber=typeof data.modelNumber==='string'?data.modelNumber.trim().toUpperCase()||null:data.modelNumber
+      data.modelNumber=modelNumber
+      data.brand=registryBrand(modelNumber,data.brand??null)
+      data.normalizedKey=registryKey(data.brand,modelNumber)
+      if(modelNumber&&!data.normalizedKey)throw new APIError('料号里没有可用的字母数字，无法生成去重键。',400)
+      return data
+    }],
+    beforeChange:[({data,originalDoc})=>{
+      const merged={...originalDoc,...data}
+      const code=registryVerdict({modelNumber:merged.modelNumber,category:merged.category,brand:merged.brand})
+      data.modelNumber=code.modelNumber||merged.modelNumber
+      data.brand=code.brand
+      if(merged.verdict!=='not-found')data.verdict=code.verdict
+      data.evidence=code.evidence
+      /* 其他原厂与查无依据的行挂不上站内系列，清掉误填值。 */
+      if(code.seriesSlug===null)data.series=null
+
+      if((data.verdict??merged.verdict)==='not-found'&&!String(merged.notes??'').trim()){
+        throw new APIError('登记为「官方查无此料号」必须在处置说明里写清比对来源。',400)
+      }
+      const gate=canPublishRecord({
+        verdict:data.verdict??merged.verdict,
+        modelNumber:data.modelNumber??merged.modelNumber,
+        evidence:data.evidence??merged.evidence,
+        verified:data.verified??merged.verified,
+        series:data.series??merged.series
+      })
+      if((data.publicationStatus??merged.publicationStatus)==='published'&&!gate.ok)throw new APIError(gate.reason,400)
+      data.verifiedAt=(data.verified??merged.verified)?(merged.verifiedAt||new Date().toISOString()):null
+      return data
+    }]
+  },
+  fields:[
+    publicationField,
+    {name:'brand',label:'品牌',type:'select',options:registryBrandOptions,required:true,index:true},
+    {name:'modelNumber',label:'原厂料号 / 型号',type:'text',required:true,index:true},
+    {name:'normalizedKey',label:'归一化键（自动）',type:'text',unique:true,index:true,admin:{hidden:true}},
+    {name:'category',label:'产品类型',type:'select',options:storageCategories,index:true},
+    {name:'verdict',label:'判定结论',type:'select',options:registryVerdictOptions,defaultValue:'unmapped',required:true,index:true},
+    {name:'series',label:'归属系列',type:'relationship',relationTo:'series',admin:{description:'由订货码规则判定；其他原厂与查无依据的行留空。'}},
+    {name:'product',label:'站内型号记录',type:'relationship',relationTo:'products',admin:{description:'该料号在产品表里对应的行；官方查无此料号时留空。'}},
+    {name:'documents',label:'关联规格书',type:'relationship',relationTo:'documents',hasMany:true},
+    {name:'evidence',label:'判定依据（自动）',type:'textarea',admin:{readOnly:true,description:'来自 lib/foresee-pn.ts 的订货码规则，随保存刷新，不可手工改写。'}},
+    {name:'sourceUrl',label:'官方 / 分销商来源链接',type:'text',validate:(value:unknown)=>!value||/^https?:\/\//i.test(String(value))||'请填写 http(s) 链接。'},
+    {name:'verified',label:'已人工核验',type:'checkbox',defaultValue:false,index:true,admin:{description:'核验=逐项对照官方文档，不是凭型号相似度推断。'}},
+    {name:'verifiedAt',label:'核验时间',type:'date',admin:{readOnly:true}},
+    {name:'notes',label:'处置说明',type:'textarea',admin:{description:'写清人工结论的出处、待办与是否已反馈厂商。'}}
   ] as Field[]
 }
 

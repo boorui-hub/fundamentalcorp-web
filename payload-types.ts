@@ -72,6 +72,7 @@ export interface Config {
     leads: Lead;
     products: Product;
     'cross-brand-parts': CrossBrandPart;
+    'part-records': PartRecord;
     'part-queries': PartQuery;
     series: Series;
     media: Media;
@@ -101,6 +102,7 @@ export interface Config {
     leads: LeadsSelect<false> | LeadsSelect<true>;
     products: ProductsSelect<false> | ProductsSelect<true>;
     'cross-brand-parts': CrossBrandPartsSelect<false> | CrossBrandPartsSelect<true>;
+    'part-records': PartRecordsSelect<false> | PartRecordsSelect<true>;
     'part-queries': PartQueriesSelect<false> | PartQueriesSelect<true>;
     series: SeriesSelect<false> | SeriesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -230,13 +232,13 @@ export interface Lead {
   attributionEvidence?: string | null;
   landingPath?: string | null;
   acquisitionReferrer?: string | null;
-  companyName: string;
+  companyName?: string | null;
   contactName: string;
   email: string;
   phone?: string | null;
   source?: ('website_inquiry' | 'trade_show' | 'referral' | 'outbound') | null;
   utmSource?: string | null;
-  application: 'automotive' | 'industrial' | 'security' | 'medical' | 'consumer';
+  application?: ('automotive' | 'industrial' | 'security' | 'medical' | 'consumer') | null;
   requirement?: {
     root: {
       type: string;
@@ -298,7 +300,7 @@ export interface Application {
   slug: string;
   description?: string | null;
   /**
-   * 应用列表卡片：1200 × 900 px。可上传更大同等比例图片，比例误差不超过 2%；JPG / PNG / WebP，最大 10 MB。
+   * 应用列表卡片：1200 × 900 px。可上传更大同等比例图片，比例误差不超过 2%；JPG / PNG / WebP，最大 10 MB。 或 应用卡片宽幅横幅 (3.6:1)：3840 × 1080 px。可上传更大同等比例图片，比例误差不超过 2%；JPG / PNG / WebP，最大 10 MB。
    */
   image?: (number | null) | Media;
   /**
@@ -330,10 +332,13 @@ export interface Media {
     | (
         | 'legacy'
         | 'heroDesktop'
+        | 'heroDesktopWide'
         | 'heroMobile'
         | 'product'
         | 'technology'
+        | 'technologyWide'
         | 'sceneCard'
+        | 'sceneCardWide'
         | 'sceneHero'
         | 'news'
         | 'company'
@@ -552,6 +557,88 @@ export interface CrossBrandPart {
   createdAt: string;
 }
 /**
+ * 已发布且已核验的行才对前台公开；「查无归类依据 / 查无此料号」属于内部判定，不对外。
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "part-records".
+ */
+export interface PartRecord {
+  id: number;
+  publicationStatus: 'draft' | 'published';
+  brand:
+    | 'FORESEE'
+    | 'Samsung'
+    | 'Kioxia'
+    | 'Micron'
+    | 'SK hynix'
+    | 'SanDisk / WD'
+    | 'YMTC'
+    | 'Winbond'
+    | 'Macronix'
+    | 'Other';
+  modelNumber: string;
+  normalizedKey?: string | null;
+  category?: ('eMMC' | 'UFS' | 'SPI NAND' | 'Parallel NAND' | 'LPDDR' | 'ePOP') | null;
+  verdict: 'own-series' | 'other-brand' | 'unmapped' | 'not-found';
+  /**
+   * 由订货码规则判定；其他原厂与查无依据的行留空。
+   */
+  series?: (number | null) | Series;
+  /**
+   * 该料号在产品表里对应的行；官方查无此料号时留空。
+   */
+  product?: (number | null) | Product;
+  documents?: (number | Document)[] | null;
+  /**
+   * 来自 lib/foresee-pn.ts 的订货码规则，随保存刷新，不可手工改写。
+   */
+  evidence?: string | null;
+  sourceUrl?: string | null;
+  /**
+   * 核验=逐项对照官方文档，不是凭型号相似度推断。
+   */
+  verified?: boolean | null;
+  verifiedAt?: string | null;
+  /**
+   * 写清人工结论的出处、待办与是否已反馈厂商。
+   */
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * 公开资料可直接下载；申请资料仅在审核通过后使用带有效期的下载链接。
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documents".
+ */
+export interface Document {
+  id: number;
+  publicationStatus: 'draft' | 'published';
+  title: string;
+  version: string;
+  releasedAt: string;
+  distribution: 'public' | 'request';
+  products?: (number | Product)[] | null;
+  /**
+   * 挂系列后，该规格书对系列下所有型号可见；只挂个别型号时留空。
+   */
+  series?: (number | Series)[] | null;
+  summary?: string | null;
+  changeLog?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
  * 工程师选型中心提交的型号查询、FAE 支持与客户上传的 Datasheet PDF。文件存于私有目录，仅销售与管理员可访问。
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -603,38 +690,6 @@ export interface Video {
    * 可填完整 WEBVTT 文本，首页会挂载字幕轨。
    */
   captions?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-}
-/**
- * 公开资料可直接下载；申请资料仅在审核通过后使用带有效期的下载链接。
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "documents".
- */
-export interface Document {
-  id: number;
-  publicationStatus: 'draft' | 'published';
-  title: string;
-  version: string;
-  releasedAt: string;
-  distribution: 'public' | 'request';
-  products?: (number | Product)[] | null;
-  /**
-   * 挂系列后，该规格书对系列下所有型号可见；只挂个别型号时留空。
-   */
-  series?: (number | Series)[] | null;
-  summary?: string | null;
-  changeLog?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -887,6 +942,10 @@ export interface Expense {
 export interface Post {
   id: number;
   _order?: string | null;
+  /**
+   * 文章封面 / 正文配图：1600 × 900 px。可上传更大同等比例图片，比例误差不超过 2%；JPG / PNG / WebP，最大 10 MB。
+   */
+  image?: (number | null) | Media;
   publicationStatus: 'draft' | 'published';
   title: string;
   slug: string;
@@ -910,10 +969,6 @@ export interface Post {
     };
     [k: string]: unknown;
   } | null;
-  /**
-   * 文章封面 / 正文配图：1600 × 900 px。可上传更大同等比例图片，比例误差不超过 2%；JPG / PNG / WebP，最大 10 MB。
-   */
-  image?: (number | null) | Media;
   publishedAt?: string | null;
   isSample?: boolean | null;
   updatedAt: string;
@@ -962,6 +1017,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'cross-brand-parts';
         value: number | CrossBrandPart;
+      } | null)
+    | ({
+        relationTo: 'part-records';
+        value: number | PartRecord;
       } | null)
     | ({
         relationTo: 'part-queries';
@@ -1215,6 +1274,28 @@ export interface CrossBrandPartsSelect<T extends boolean = true> {
   verifiedAt?: T;
   notes?: T;
   sortOrder?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "part-records_select".
+ */
+export interface PartRecordsSelect<T extends boolean = true> {
+  publicationStatus?: T;
+  brand?: T;
+  modelNumber?: T;
+  normalizedKey?: T;
+  category?: T;
+  verdict?: T;
+  series?: T;
+  product?: T;
+  documents?: T;
+  evidence?: T;
+  sourceUrl?: T;
+  verified?: T;
+  verifiedAt?: T;
+  notes?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1602,13 +1683,13 @@ export interface BusinessFilesSelect<T extends boolean = true> {
  */
 export interface PostsSelect<T extends boolean = true> {
   _order?: T;
+  image?: T;
   publicationStatus?: T;
   title?: T;
   slug?: T;
   category?: T;
   summary?: T;
   content?: T;
-  image?: T;
   publishedAt?: T;
   isSample?: T;
   updatedAt?: T;
@@ -1672,7 +1753,7 @@ export interface SiteSetting {
   processBody3?: string | null;
   insightsHeading?: string | null;
   /**
-   * 3D 展示静态替代图：1200 × 1200 px。可上传更大同等比例图片，比例误差不超过 2%；JPG / PNG / WebP，最大 10 MB。
+   * 3D 展示静态替代图：1200 × 1200 px。可上传更大同等比例图片，比例误差不超过 2%；JPG / PNG / WebP，最大 10 MB。 或 3D 展示静态替代图 (4:3 横幅)：1600 × 1200 px。可上传更大同等比例图片，比例误差不超过 2%；JPG / PNG / WebP，最大 10 MB。
    */
   technologyPoster?: (number | null) | Media;
   heroTitleLine1?: string | null;
@@ -1721,6 +1802,14 @@ export interface SiteSetting {
   contactEmail?: string | null;
   phone?: string | null;
   address?: string | null;
+  /**
+   * 留空即不加载、不弹 Cookie 横幅。形如 GTM-ABCD1234
+   */
+  gtmId?: string | null;
+  /**
+   * 留空即不加载、不弹 Cookie 横幅。形如 G-ABC1234567
+   */
+  ga4Id?: string | null;
   /**
    * 工业影像版使用。填写已获授权的 MP4 地址；留空显示静态封面。建议静音循环 8–12 秒。
    */
@@ -2202,6 +2291,8 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   contactEmail?: T;
   phone?: T;
   address?: T;
+  gtmId?: T;
+  ga4Id?: T;
   heroVideoURL?: T;
   heroPoster?: T;
   updatedAt?: T;

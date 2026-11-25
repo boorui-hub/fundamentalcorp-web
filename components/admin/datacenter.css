@@ -1,0 +1,501 @@
+/* 后台两界面改版的样式层：芯片产品数据中心 + 页面设计与导航。
+   只作用于 .collection-list--products / .collection-edit--products / .global-edit--site-builder
+   三个根节点，其它列表（文章、应用、媒体）继续用 content-studio.css 的现状。
+   令牌 --ic-studio-* 已由 content-studio.css 在 :root 声明，这里直接复用。 */
+
+/* ========== 一、芯片产品数据中心：列表 ========== */
+
+/* 状态药丸：已发布 / 草稿 / 示例数据。
+   content-studio.css 的 `.cell-publicationStatus span` 会命中这里的每个 span，
+   因此下面的选择器都比它多一层类，保证药丸自己的底色与文字生效。 */
+.template-default .collection-list--products .table .cell-publicationStatus .ic-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  line-height: 1.2;
+}
+
+.template-default .collection-list--products .table .cell-publicationStatus .ic-pills::before {
+  content: none;
+}
+
+.template-default .collection-list--products .table .cell-publicationStatus .ic-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f1f4f2;
+  color: #5e6f65;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.template-default .collection-list--products .table .cell-publicationStatus .ic-pill::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.75;
+}
+
+.template-default .collection-list--products .table .cell-publicationStatus .ic-pill--green {
+  background: #e6f6ec;
+  color: var(--ic-studio-green);
+}
+
+.template-default .collection-list--products .table .cell-publicationStatus .ic-pill--grey {
+  background: #f1f4f2;
+  color: #68796f;
+}
+
+.template-default .collection-list--products .table .cell-publicationStatus .ic-pill--blue {
+  background: #e8f1fb;
+  color: #2f6cae;
+}
+
+/* 行操作：设计稿是三个描边方形图标钮，这里只给产品列表补边框。 */
+.template-default .collection-list--products .ic-row-actions__btn {
+  width: 32px;
+  height: 32px;
+  border-color: #e2ebe5;
+  background: #fff;
+}
+
+.template-default .collection-list--products .ic-row-actions__btn:hover {
+  border-color: #bfe0cd;
+  background: var(--ic-studio-soft);
+}
+
+.template-default .collection-list--products .ic-row-actions__btn--danger:hover {
+  border-color: #f3c9c9;
+  background: #fdecec;
+}
+
+/* 列宽：固定表头比例，长型号名不会把日期列挤出卡片。 */
+@media (min-width: 801px) {
+  .template-default .collection-list--products .table table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  .template-default .collection-list--products .table th:nth-child(2) { width: 84px; }
+  .template-default .collection-list--products .table th:nth-child(3) { width: 21%; }
+  .template-default .collection-list--products .table th:nth-child(4) { width: 10%; }
+  .template-default .collection-list--products .table th:nth-child(5) { width: 17%; }
+  .template-default .collection-list--products .table th:nth-child(6) { width: 16%; }
+  .template-default .collection-list--products .table :is(th, td).cell-rowActions {
+    width: 132px;
+    min-width: 132px;
+  }
+
+  .template-default .collection-list--products .table td.cell-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* 中文长日期在固定列宽下会顶破卡片，允许它折成两行而不是裁掉。 */
+  .template-default .collection-list--products .table td.cell-updatedAt {
+    font-size: 12px;
+    line-height: 1.45;
+    white-space: normal;
+  }
+}
+
+/* 搜索框收成胶囊形，与设计稿的圆角搜索条一致。
+   content-studio.css 用 `.template-default :is(…products…) .search-bar` 声明 10px，
+   与本文件同权重且排在后面，所以这里多带一层 .list-controls 才能压住。 */
+.template-default .collection-list--products .list-controls .search-bar {
+  border-radius: 999px;
+}
+
+/* 新建按钮：绿色实心 + 圆角，文案自带「新建」无需加号。同理多一层 .list-header。 */
+.template-default .collection-list--products .list-header .list-header__title-actions .btn {
+  border-radius: 10px;
+}
+
+/* ========== 二、批量操作条：发布结果面板 ========== */
+
+.ic-bulkbar {
+  position: relative;
+}
+
+.ic-bulkbar__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ic-bulkbar__btn:disabled:hover {
+  background: transparent;
+}
+
+.ic-bulkbar__result {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 16px;
+  z-index: 6;
+  display: grid;
+  gap: 6px;
+  width: min(460px, calc(100% - 32px));
+  padding: 12px 40px 12px 14px;
+  border: 1px solid #bfe0cd;
+  border-radius: 10px;
+  background: #fff;
+  color: #24503a;
+  font-size: 12.5px;
+  line-height: 1.6;
+  box-shadow: 0 14px 34px rgba(18, 41, 31, 0.18);
+}
+
+.ic-bulkbar__result--warn {
+  border-color: #f0cfa0;
+  color: #6b4a12;
+}
+
+.ic-bulkbar__result ul {
+  margin: 0;
+  padding-left: 16px;
+  list-style: disc;
+}
+
+.ic-bulkbar__result li {
+  color: #3f6b52;
+}
+
+.ic-bulkbar__result--warn li {
+  color: #8a5a12;
+}
+
+.ic-bulkbar__result-close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #7b8d83;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ic-bulkbar__result-close:hover {
+  background: #f0f4f1;
+  color: #334a3e;
+}
+
+/* ========== 三、页面设计与导航 ========== */
+
+.template-default main.global-edit--site-builder {
+  background: var(--ic-studio-canvas);
+}
+
+.template-default .global-edit--site-builder .doc-header {
+  padding: 22px 32px 12px;
+  background: transparent;
+}
+
+.template-default .global-edit--site-builder .doc-header h1 {
+  color: var(--ic-studio-ink);
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.template-default .global-edit--site-builder .doc-controls {
+  background: #fff;
+  border-bottom: 1px solid var(--ic-studio-line);
+  padding: 10px 32px;
+  box-shadow: 0 1px 2px rgba(18, 41, 31, 0.03);
+}
+
+.template-default .global-edit--site-builder .doc-controls__meta {
+  gap: 18px;
+  font-size: 12px;
+  color: #7d8e84;
+}
+
+.template-default .global-edit--site-builder .doc-controls__value {
+  color: #43584d;
+  font-weight: 600;
+}
+
+.template-default .global-edit--site-builder .doc-controls__controls .btn {
+  border-radius: 8px;
+}
+
+.template-default .global-edit--site-builder .doc-controls__controls .btn--style-primary,
+.template-default .global-edit--site-builder .doc-controls__controls .btn:not(.btn--style-secondary) {
+  background: var(--ic-studio-green);
+  color: #fff;
+}
+
+.template-default .global-edit--site-builder .doc-controls__controls .save-draft,
+.template-default .global-edit--site-builder .doc-controls__controls .btn--style-secondary {
+  border: 1px solid var(--ic-studio-line);
+  background: #fff;
+  color: #3f5549;
+}
+
+.template-default .global-edit--site-builder .document-fields {
+  padding: 20px 32px 56px;
+  background: transparent;
+}
+
+.template-default .global-edit--site-builder .document-fields__edit {
+  padding: 0;
+}
+
+.template-default .global-edit--site-builder .document-fields__fields {
+  padding: 24px 26px 28px;
+  background: #fff;
+  border: 1px solid var(--ic-studio-line);
+  border-radius: 16px;
+  box-shadow: var(--ic-studio-card-shadow);
+}
+
+.template-default .global-edit--site-builder .field-label {
+  margin-bottom: 7px;
+  color: #40564a;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.template-default .global-edit--site-builder .field-description {
+  margin-top: 6px;
+  color: #86958c;
+  font-size: 11.5px;
+  line-height: 1.65;
+}
+
+.template-default .global-edit--site-builder .field-type input:not([type='checkbox']):not([type='radio']),
+.template-default .global-edit--site-builder .field-type textarea,
+.template-default .global-edit--site-builder .react-select__control {
+  border: 1px solid #dfe8e2;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 13px;
+}
+
+.template-default .global-edit--site-builder .field-type input:not([type='checkbox']):not([type='radio']):focus,
+.template-default .global-edit--site-builder .field-type textarea:focus {
+  border-color: var(--ic-studio-green);
+  box-shadow: 0 0 0 3px rgba(21, 122, 77, 0.12);
+  outline: 0;
+}
+
+/* 顶部四个页签改成绿色分段控件 */
+.template-default .global-edit--site-builder .tabs-field__tabs-wrap {
+  margin-bottom: 22px;
+}
+
+.template-default .global-edit--site-builder .tabs-field__tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--ic-studio-line);
+  border-radius: 11px;
+  background: #f5f8f5;
+}
+
+.template-default .global-edit--site-builder .tabs-field__tab-button {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #5b6f63;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.template-default .global-edit--site-builder .tabs-field__tab-button:hover {
+  color: var(--ic-studio-green);
+}
+
+.template-default .global-edit--site-builder .tabs-field__tab-button--active,
+.template-default .global-edit--site-builder .tabs-field__tab-button--active:hover {
+  background: var(--ic-studio-green);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(21, 122, 77, 0.22);
+}
+
+/* 数组与区块行：一行一张卡 */
+.template-default .global-edit--site-builder .array-field__header,
+.template-default .global-edit--site-builder .blocks-field__header {
+  padding: 4px 0 10px;
+  border-bottom: 0;
+}
+
+.template-default .global-edit--site-builder .array-field__title h3,
+.template-default .global-edit--site-builder .blocks-field__header h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ic-studio-ink);
+}
+
+.template-default .global-edit--site-builder .array-field__header-action,
+.template-default .global-edit--site-builder .blocks-field__header-action {
+  padding: 4px 10px;
+  border: 1px solid var(--ic-studio-line);
+  border-radius: 7px;
+  background: #fff;
+  color: #5b6f63;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.template-default .global-edit--site-builder .array-field__header-action:hover,
+.template-default .global-edit--site-builder .blocks-field__header-action:hover {
+  border-color: #bfe0cd;
+  background: var(--ic-studio-soft);
+  color: var(--ic-studio-green);
+}
+
+.template-default .global-edit--site-builder .collapsible.array-field__row,
+.template-default .global-edit--site-builder .collapsible.blocks-field__row {
+  margin-bottom: 10px;
+  border: 1px solid var(--ic-studio-line);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(18, 41, 31, 0.03);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.template-default .global-edit--site-builder .collapsible.array-field__row:hover,
+.template-default .global-edit--site-builder .collapsible.blocks-field__row:hover {
+  border-color: #cfe2d6;
+  box-shadow: 0 4px 14px rgba(18, 41, 31, 0.06);
+}
+
+.template-default .global-edit--site-builder .collapsible--open.array-field__row,
+.template-default .global-edit--site-builder .collapsible--open.blocks-field__row {
+  border-color: #cfe2d6;
+}
+
+.template-default .global-edit--site-builder .collapsible__toggle-wrap {
+  padding: 0;
+  border-radius: 12px;
+}
+
+.template-default .global-edit--site-builder .collapsible__toggle {
+  border-radius: 12px 12px 0 0;
+}
+
+.template-default .global-edit--site-builder .collapsible__toggle:hover {
+  background: #f7faf8;
+}
+
+.template-default .global-edit--site-builder .array-field__row-header,
+.template-default .global-edit--site-builder .blocks-field__block-header {
+  padding: 11px 12px;
+}
+
+.template-default .global-edit--site-builder .row-label {
+  color: var(--ic-studio-ink);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+
+.template-default .global-edit--site-builder .collapsible__drag svg path {
+  fill: #b6c6bc;
+}
+
+.template-default .global-edit--site-builder .collapsible__drag:hover svg path {
+  fill: var(--ic-studio-green);
+}
+
+.template-default .global-edit--site-builder .collapsible__content {
+  padding: 4px 16px 18px;
+  border-top: 1px solid #eef4f0;
+}
+
+/* 嵌套一层「下拉菜单」数组：更浅的底，视觉上从属于父卡 */
+.template-default .global-edit--site-builder .collapsible__content .array-field {
+  padding: 12px 14px 14px;
+  border: 1px dashed #dbe6de;
+  border-radius: 10px;
+  background: #fafcfa;
+}
+
+.template-default .global-edit--site-builder .collapsible__content .array-field .collapsible.array-field__row {
+  border-color: #e4ece6;
+  background: #fff;
+  box-shadow: none;
+}
+
+/* 添加行 / 添加区块按钮 */
+.template-default .global-edit--site-builder .array-field__add-row,
+.template-default .global-edit--site-builder .blocks-field__add-section .btn {
+  border: 1px solid #bfe0cd;
+  border-radius: 9px;
+  background: #f2fbf6;
+  color: var(--ic-studio-green);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.template-default .global-edit--site-builder .array-field__add-row:hover,
+.template-default .global-edit--site-builder .blocks-field__add-section .btn:hover {
+  border-color: var(--ic-studio-green);
+  background: var(--ic-studio-green);
+  color: #fff;
+}
+
+/* 折叠行右侧的三个点动作菜单收成方形小按钮 */
+.template-default .global-edit--site-builder .array-actions .popup-button,
+.template-default .global-edit--site-builder .block-actions .popup-button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--ic-studio-line);
+  border-radius: 8px;
+  background: #fff;
+  color: #7b8d83;
+}
+
+/* ========== 四、窄屏 ========== */
+
+@media (max-width: 800px) {
+  .template-default .global-edit--site-builder .doc-header,
+  .template-default .global-edit--site-builder .doc-controls,
+  .template-default .global-edit--site-builder .document-fields {
+    padding-inline: 16px;
+  }
+
+  .template-default .global-edit--site-builder .document-fields__fields {
+    padding: 18px 14px 22px;
+    border-radius: 12px;
+  }
+
+  .template-default .global-edit--site-builder .tabs-field__tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .template-default .collection-list--products .table table {
+    min-width: 760px;
+  }
+
+  .ic-bulkbar__result {
+    position: static;
+    width: 100%;
+    margin-top: 8px;
+  }
+}

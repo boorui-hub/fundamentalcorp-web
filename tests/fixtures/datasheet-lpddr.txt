@@ -1,0 +1,26 @@
+
+Everything for Memory  Confidential                                    Longsys
+                                               6 / 19
+                                                                                    Longsys Copyright
+                                                                                                 D-00244
+                                     Longsys                                        LPDDR Datasheet
+                                                                                        FLXC4008G-30
+
+fide4ntOiradlering Information       Memory   Operation                                                       Conf
+                       Package                 Voltage
+
+Part Number                                                          Density Speed       Package
+
+                       Size(mm) Combination                                           200ball FBGA
+                                                                                    (Lead & Halogen
+FLXC4008G-30           10*14.5*1.04  LPDDR4/  1.8V/1.1V/1.1Vor0.6V 64Gb  4266Mbps
+                         max         LPDDR4X                                               Free)
+                                                   Longsys
+
+                                     F LX C 4 008G ­ 30
+
+Confidential                                                         Longsys
+
+FORESEE Confidential                                                                               Reserved
+
+Product Name: LPDDR4X                                                    LPDDR4/LPDDR4X Capacity

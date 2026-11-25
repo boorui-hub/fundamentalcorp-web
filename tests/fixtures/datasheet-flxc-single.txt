@@ -1,0 +1,37 @@
+                                                                                                                              LPDDR4X/LPDDR4 Datasheet
+
+LPDDR4X/LPDDR4 Datasheet
+
+D-00226
+FLXC2002G-26
+Version 1.2
+
+LONGSYS ELECTRONICS RESERVES THE RIGHT TO CHANGE PRODUCTS, INFORMATION AND SPECIFICATIONS.
+Unless otherwise agreed in writing, products and specifications discussed herein are for reference purposes only, and all
+information discussed herein is provided on an "AS IS" basis, without warranties of any kind. All brand names, trademarks and
+registered trademarks belong to their respective owners.
+This document and all information discussed herein remain the sole and exclusive property of Longsys Electronics. No license
+of any patent, copyright, mask work, trademark or any other intellectual property right is granted by one party to the other party
+under this document, by implication, estoppel or other-wise.
+For updates or additional information about Longsys products, please contact us.
+© 2023 Shenzhen Longsys Electronics Co., Ltd. All rights reserved.
+                                                                                                                               LPDDR4X/LPDDR4 Datasheet
+                                                                                                                                                    FLXC2002G-26
+
+Contents
+
+
+Table 2 Ordering Information
+
+Part Number              Package      Memory          Operation    Density     Speed           Package
+                        Size (mm)  Combination         Voltage      16Gb    3733Mbps
+                                                1.80V/1.10V/1.10V                          200ball FBGA
+FLXC2002G-26 10*15*1.0(max.)         LPDDR4/           or 0.60V                       (Lead & Halogen Free)
+                                    LPDDR4X
+
+Everything for Memory                           5 / 28                                Longsys Copyright
+2. Product Specifications                                                                      LPDDR4X/LPDDR4 Datasheet
+                                                                                                                    FLXC2002G-26
+2.1 Temperature Specifications
+                                                                                       -25°C ~ +85°C
+Table 3 Temperature Specifications                  The Case Surface Temperature (Tc)  -55°C ~ +125°C

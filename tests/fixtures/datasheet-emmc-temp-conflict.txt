@@ -1,0 +1,36 @@
+- Data transfer rate: up to 400MB/s (HS400)                - Sudden-Power-Loss safeguard
+- eMMC I/F boot frequency: 0~52MHz                         - Hardware ECC engine
+- eMMC I/F clock frequency: 0~200MHz                       - Unique firmware backup mechanism
+                                                           - Global-wear-leveling
+Temperature Range
+- Operation: -20°C ~ +70°C                                 Vendor Function
+- Storage without operation: -40°C ~ +85°C                 - Product Health Information
+                                                           - Initial Data Acceleration (IDA)
+
+Everything for Memory                              2 / 38  Longsys Copyright
+
+1.3 Ordering Information
+
+Table 1 Product Ordering Information
+
+Part Number            Capacity       User Area          Package Size (mm)  Package Type  Shipping
+                                      116.48GB              11.5×13.0×1.0     153 FBGA      Tray
+FEMDNN128G-C9C76       128GB          232.96GB              11.5×13.0×1.0     153 FBGA      Tray
+                                      465.94GB              11.5×13.0×1.0     153 FBGA      Tray
+FEMDNN256G-C9C76       256GB
+
+FEMDNN512G-C9C76       512GB
+
+Everything for Memory                            7 / 39                     Longsys Copyright
+                                                                                             eMMC Datasheet
+                                                                                        FEMDNNxxxG-C9C76
+
+2 Product Specifications                                      Ambient Temperature (Tc)
+
+2.1 Temperature Specifications                     Operation                            -25 ~ +70°C
+                                                    Storage                             -40~ +85°C
+Table 2 Temperature Specifications                 Operation                            -25 ~ +70°C
+                Part Number                         Storage                             -40~ +85°C
+                                                   Operation                            -25 ~ +70°C
+          FEMDNN128G-C9C76                          Storage                             -40~ +85°C
+

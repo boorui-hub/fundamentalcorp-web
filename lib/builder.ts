@@ -24,6 +24,44 @@ export function safeSiteLink(value:unknown){
  if(/^#[a-zA-Z][\w-]*$/.test(value))return true
  try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password}catch{return false}
 }
+
+export type BuilderRow={id:number;title:string;text:string;href:string;category:string}
+type BuilderRowsData={
+ products?:Array<{id:number;name:string;slug:string;category?:string|null;description?:string|null;summary?:string|null}>
+ applications?:Array<{id:number;title:string;slug:string;industry?:string|null;description?:string|null}>
+ news?:Array<{id:number;title:string;slug:string;summary?:string|null}>
+}
+export function selectBuilderRows(data:BuilderRowsData,block:{dataSourceCollection?:string|null;dataSourceCategory?:string|null;dataSourceLimit?:number|null}):BuilderRow[]{
+ const collection=block.dataSourceCollection==='applications'||block.dataSourceCollection==='posts'?block.dataSourceCollection:'products'
+ const category=(block.dataSourceCategory||'all').trim().toLowerCase()
+ const limit=Math.max(1,Math.min(24,Math.floor(Number(block.dataSourceLimit)||6)))
+ if(collection==='applications')return (data.applications||[]).slice(0,limit).map(item=>({id:item.id,title:item.title,text:item.description||'',href:`/applications/${item.slug}`,category:item.industry||'APPLICATION'}))
+ if(collection==='posts')return (data.news||[]).slice(0,limit).map(item=>({id:item.id,title:item.title,text:item.summary||'',href:`/blog/${item.slug}`,category:'INSIGHTS'}))
+ return (data.products||[])
+  .filter(item=>category==='all'||(item.category||'').toLowerCase().includes(category))
+  .slice(0,limit)
+  .map(item=>({id:item.id,title:item.name,text:item.description||item.summary||'',href:`/products/${item.slug}`,category:item.category||'EMBEDDED'}))
+}
+
+export function builderLeadPayload(form:FormData,options:{showCompany?:boolean|null;showApplication?:boolean|null;showEstimatedVolume?:boolean|null}){
+ const payload:Record<string,string|boolean>={}
+ for(const [key,value] of form.entries())payload[key]=typeof value==='string'?value:String(value)
+ if(options.showCompany===false)delete payload.companyName
+ if(options.showApplication===false)delete payload.application
+ const volume=String(payload.estimatedVolume||'').trim()
+ delete payload.estimatedVolume
+ if(options.showEstimatedVolume!==false&&volume)payload.requirement=`${String(payload.requirement||'').trim()}\n预计采购规模：${volume}`.trim()
+ payload.consent=form.get('consent')==='on'
+ return payload
+}
+
+export function isTrustedBuilderMessage(message:{origin:string;source:unknown;data:unknown},expectedOrigin:string,expectedSource:unknown,maxBlockIndex=Number.MAX_SAFE_INTEGER){
+ const blockIndex=(message.data as {blockIndex?:unknown} | null)?.blockIndex
+ return message.origin===expectedOrigin&&message.source===expectedSource&&
+  typeof message.data==='object'&&message.data!==null&&
+  (message.data as {type?:unknown}).type==='IC_BUILDER_SELECT_ELEMENT'&&
+  Number.isInteger(blockIndex)&&Number(blockIndex)>=0&&Number(blockIndex)<maxBlockIndex
+}
 export const defaultNavigation = [
   {
     label: '产品中心',
@@ -51,25 +89,17 @@ export const defaultNavigation = [
     ]
   },
   {
-    label: '技术与支持',
+    label: '技术支持',
     url: '/#technology',
     children: [
+      { label: '规格书与技术资料 (Datasheet)', url: '/documents' },
       { label: '选型与架构设计指导', url: '/inquiry' },
       { label: '硬件设计与仿真支持', url: '/about#hardware' },
       { label: '驱动与自研固件适配定制', url: '/about#firmware' },
       { label: '兼容性与 -40~+105°C 宽温测试', url: '/about#testing' },
+      { label: '应用笔记与技术白皮书', url: '/blog' },
+      { label: '客户成功应用案例', url: '/applications' },
       { label: '故障排查与 RMA 售后服务', url: '/inquiry#rma' }
-    ]
-  },
-  {
-    label: '技术资源',
-    url: '/blog',
-    children: [
-      { label: '芯片数据手册 (Datasheet)', url: '/products' },
-      { label: '应用笔记 (Application Notes)', url: '/blog' },
-      { label: '技术白皮书 (Whitepaper)', url: '/blog' },
-      { label: '技术前沿与行业洞察', url: '/blog' },
-      { label: '客户成功应用案例', url: '/applications' }
     ]
   },
   {

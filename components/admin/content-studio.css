@@ -1,0 +1,897 @@
+/* 内容集合（文章 / 产品 / 应用场景 / 媒体）的列表与编辑页视觉层。
+   版式参照后台设计稿：浅灰绿画布 + 白色圆角卡片 + 绿色主操作。 */
+
+/* 抽屉通过 Portal 挂到 body，拿不到集合根节点上的令牌，因此在 :root 再声明一份。 */
+:root,
+:is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media, .collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) {
+  --ic-studio-green: #157a4d;
+  --ic-studio-green-dark: #0f6240;
+  --ic-studio-ink: #132a22;
+  --ic-studio-muted: #6b7c72;
+  --ic-studio-line: #e3ece6;
+  --ic-studio-soft: #e9f4ee;
+  --ic-studio-canvas: #f2f6f2;
+  --ic-studio-card-shadow: 0 10px 30px rgba(18, 41, 31, 0.05);
+}
+
+/* ---------- 列表页 ---------- */
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) {
+  background: var(--ic-studio-canvas);
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .collection-list__wrap {
+  padding: 26px 32px 56px;
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .collection-list__wrap > *:not(:last-child) {
+  margin-bottom: 16px;
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .list-header {
+  border: 0;
+  padding-bottom: 0;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .list-header__title-and-actions {
+  align-items: center;
+  gap: 16px;
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .list-header h1 {
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ic-studio-ink);
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .list-header__title-actions {
+  margin-left: auto;
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .list-header__title-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ic-studio-green);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(21, 122, 77, 0.2);
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .list-header__title-actions .btn:hover {
+  background: var(--ic-studio-green-dark);
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .list-header__after-header-content {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ic-studio-muted);
+  margin-top: 6px;
+}
+
+/* 搜索与筛选行 */
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .list-controls {
+  gap: 0;
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .search-bar {
+  border: 1px solid var(--ic-studio-line);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(18, 41, 31, 0.03);
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .search-filter {
+  border: 0;
+  background: transparent;
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .search-filter input {
+  font-size: 13px;
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .search-bar__actions {
+  border-left: 0;
+  gap: 6px;
+  padding: 0 8px 0 0;
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .search-bar__actions .pill,
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .search-bar__actions .btn {
+  border: 1px solid var(--ic-studio-line);
+  border-radius: 8px;
+  background: #fff;
+  color: #3f5549;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* 表格卡片 */
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .collection-list__tables {
+  background: #fff;
+  border: 1px solid var(--ic-studio-line);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--ic-studio-card-shadow);
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .collection-list__wrap > .ic-bulkbar + .collection-list__tables {
+  margin-top: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .table {
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: none;
+  overflow: auto;
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .table table {
+  border-collapse: collapse;
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .table thead tr,
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .table th {
+  background: #f7faf8;
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .table th {
+  height: 44px;
+  padding: 0 18px;
+  border-bottom: 1px solid #eaf1ec;
+  color: #72847a;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  vertical-align: middle;
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .table th .sort-column,
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .table th button {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .table td {
+  height: 66px;
+  padding: 10px 18px;
+  border-bottom: 1px solid #eef4f0;
+  background: #fff;
+  color: #334a3e;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .table tbody tr:nth-child(even) {
+  background: #fff;
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .table tbody tr:hover td {
+  background: #f8fbf9;
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .table tbody tr:has(input:checked) td,
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .table tbody tr:has(.checkbox-input--checked) td {
+  background: #eef8f1;
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .table tbody tr:has(input:checked):hover td,
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .table tbody tr:has(.checkbox-input--checked):hover td {
+  background: #e6f5ec;
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .table .cell-_select {
+  min-width: 44px;
+  width: 44px;
+  padding-right: 4px;
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .table .cell-_dragHandle {
+  width: 22px;
+  min-width: 22px;
+  padding-right: 0;
+}
+
+/* 复选框：选中后为实心深绿 */
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .checkbox-input__input {
+  width: 17px;
+  height: 17px;
+  border: 1.5px solid #c3d2ca;
+  border-radius: 5px;
+  background: #fff;
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .checkbox-input--checked .checkbox-input__input {
+  border-color: var(--ic-studio-green);
+  background: var(--ic-studio-green);
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .checkbox-input--checked .checkbox-input__icon svg {
+  color: #fff;
+  width: 11px;
+  height: 11px;
+}
+
+/* 缩略图 */
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .ic-cover img,
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .ic-cover--none,
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .ic-cover--video {
+  width: 62px;
+  height: 40px;
+  border-radius: 7px;
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .ic-cover--none,
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .ic-cover--video {
+  font-size: 10.5px;
+}
+
+/* 标题列 */
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .table .cell-title a,
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .table .cell-name a {
+  color: var(--ic-studio-ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .table .cell-title a:hover,
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .table .cell-name a:hover {
+  color: var(--ic-studio-green);
+  text-decoration: none;
+}
+
+/* 分类：纯文字，弱化 */
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .table .cell-category span,
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .table .cell-industry span {
+  color: #5f7167;
+  font-size: 12.5px;
+  font-weight: 400;
+}
+
+/* 发布状态胶囊 */
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .table .cell-publicationStatus span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f1f4f2;
+  color: #5e6f65;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .table .cell-publicationStatus span::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.75;
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .table .cell-publicationStatus .selected--published {
+  background: #e6f6ec;
+  color: var(--ic-studio-green);
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .table .cell-publicationStatus .selected--draft {
+  background: #f2f4f3;
+  color: #68796f;
+}
+
+/* 日期 */
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .table .cell-publishedAt,
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .table .cell-updatedAt {
+  color: #6f8177;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+/* 媒体列表：固定列宽 + 单行截断，避免长文件名/说明把表格撑出卡片 */
+@media (min-width: 801px) {
+  .template-default :is(.collection-list--media) .table table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  .template-default :is(.collection-list--media) .table th,
+  .template-default :is(.collection-list--media) .table td {
+    overflow: hidden;
+    padding-left: 12px;
+    padding-right: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .template-default :is(.collection-list--media) .table th {
+    overflow: visible;
+    white-space: normal;
+    line-height: 1.25;
+  }
+
+  .template-default :is(.collection-list--media) .table th:nth-child(2) { width: 26%; }
+  .template-default :is(.collection-list--media) .table th:nth-child(3) { width: 20%; }
+  .template-default :is(.collection-list--media) .table th:nth-child(4) { width: 13%; }
+  .template-default :is(.collection-list--media) .table th:nth-child(5) { width: 14%; }
+  .template-default :is(.collection-list--media) .table th:nth-child(6) { width: 15%; }
+
+  .template-default :is(.collection-list--media) .table .file__thumbnail {
+    width: 62px;
+    height: 40px;
+    border-radius: 7px;
+    overflow: hidden;
+  }
+
+  .template-default :is(.collection-list--media) .table .file__thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/* 媒体的“编辑参数”入口收成图标按钮，与其它集合的行操作列对齐 */
+.template-default :is(.collection-list--media) .ic-table-actions-th,
+.template-default :is(.collection-list--media) .ic-table-actions-td {
+  width: 76px;
+  padding-right: 18px !important;
+}
+
+.template-default :is(.collection-list--media) .ic-table-edit-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #7b8d83;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.template-default :is(.collection-list--media) .ic-table-edit-btn span:last-child {
+  display: none;
+}
+
+.template-default :is(.collection-list--media) .ic-table-edit-btn:hover {
+  background: var(--ic-studio-soft);
+  color: var(--ic-studio-green);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* 行操作图标 */
+.ic-row-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  width: 100%;
+}
+
+.ic-row-actions__btn {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #7b8d83;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ic-row-actions__btn:hover {
+  background: var(--ic-studio-soft);
+  color: var(--ic-studio-green);
+  text-decoration: none;
+}
+
+.ic-row-actions__btn--danger:hover {
+  background: #fdecec;
+  color: #b42323;
+}
+
+.ic-row-actions__btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications) .table th.cell-rowActions,
+.template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications) .table td.cell-rowActions {
+  width: 124px;
+  min-width: 124px;
+  padding-right: 20px;
+  text-align: right;
+}
+
+/* 批量操作条：贴在表格卡片顶部 */
+.ic-bulkbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 52px;
+  padding: 0 18px;
+  border: 1px solid #0d3527;
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+  background: #0f3d2c;
+  color: #fff;
+  margin-bottom: 0 !important;
+}
+
+.ic-bulkbar__count {
+  color: #cfe3d7;
+  font-size: 13px;
+}
+
+.ic-bulkbar__count strong {
+  margin: 0 2px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.ic-bulkbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.ic-bulkbar__selectall {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #a8c9b6;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ic-bulkbar__selectall:hover {
+  color: #fff;
+}
+
+.ic-bulkbar__btn {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 7px;
+  background: transparent;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ic-bulkbar__btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.ic-bulkbar__btn--danger:hover {
+  border-color: rgba(255, 170, 170, 0.5);
+  background: rgba(180, 35, 35, 0.28);
+}
+
+/* 有自定义批量条时隐藏原生标题右侧的选择条 */
+.template-default:has(.ic-bulkbar) .list-header__actions {
+  display: none;
+}
+
+/* ---------- 编辑页 ---------- */
+
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) {
+  background: var(--ic-studio-canvas);
+}
+
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .doc-header {
+  background: transparent;
+  padding: 22px 32px 12px;
+}
+
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .doc-header h1 {
+  color: var(--ic-studio-ink);
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .doc-controls {
+  background: #fff;
+  border-bottom: 1px solid var(--ic-studio-line);
+  padding: 10px 32px;
+  box-shadow: 0 1px 2px rgba(18, 41, 31, 0.03);
+}
+
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .doc-controls__meta {
+  gap: 18px;
+  font-size: 12px;
+  color: #7d8e84;
+}
+
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .doc-controls__value {
+  color: #43584d;
+  font-weight: 600;
+}
+
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .doc-controls__controls .btn--style-primary {
+  height: 38px;
+  padding: 0 20px;
+  border-radius: 8px;
+  background: var(--ic-studio-green);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .doc-controls__controls .btn--style-primary:hover {
+  background: var(--ic-studio-green-dark);
+}
+
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .doc-controls__controls .btn {
+  border-radius: 8px;
+}
+
+/* 主内容卡 + 右侧信息卡 */
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .document-fields {
+  display: flex;
+  gap: 24px;
+  padding: 20px 32px 56px;
+  background: transparent;
+  --doc-sidebar-width: 300px;
+}
+
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .document-fields--has-sidebar .document-fields__main {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+}
+
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .document-fields__edit {
+  padding: 0;
+  border-right: 0;
+}
+
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .document-fields__fields {
+  max-width: none;
+  margin: 0;
+  padding: 26px 28px 30px;
+  background: #fff;
+  border: 1px solid var(--ic-studio-line);
+  border-radius: 16px;
+  box-shadow: var(--ic-studio-card-shadow);
+}
+
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .document-fields__fields > .field-type {
+  margin-bottom: 22px;
+}
+
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .document-fields__fields > .field-type:last-child {
+  margin-bottom: 0;
+}
+
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .document-fields__sidebar-wrap {
+  position: static;
+  flex: 0 0 300px;
+  width: 300px;
+  min-width: 0;
+  height: auto;
+}
+
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .document-fields__sidebar {
+  height: auto;
+  overflow: visible;
+}
+
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .document-fields__sidebar-fields {
+  display: block;
+  padding: 0;
+  gap: 0;
+}
+
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .document-fields__sidebar-fields > .render-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 6px 18px;
+  background: #fff;
+  border: 1px solid var(--ic-studio-line);
+  border-radius: 16px;
+  box-shadow: var(--ic-studio-card-shadow);
+}
+
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .document-fields__sidebar-fields > .render-fields > .field-type {
+  margin: 0;
+  padding: 15px 0;
+  border-top: 1px solid #eef4f0;
+}
+
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .document-fields__sidebar-fields > .render-fields > .field-type:first-child {
+  border-top: 0;
+  padding-top: 14px;
+}
+
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .document-fields__sidebar-fields > .render-fields > .field-type:last-child {
+  padding-bottom: 18px;
+}
+
+/* 封面上移为信息卡首块 */
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .document-fields__sidebar-fields > .render-fields > #field-image {
+  order: -1;
+}
+
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .field-label {
+  margin-bottom: 7px;
+  color: #40564a;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .field-description {
+  margin-top: 6px;
+  color: #86958c;
+  font-size: 11.5px;
+  line-height: 1.65;
+}
+
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .field-type input:not([type='checkbox']):not([type='radio']),
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .field-type textarea,
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .react-select__control {
+  border: 1px solid #dfe8e2;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 13px;
+}
+
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .field-type input:not([type='checkbox']):not([type='radio']):focus,
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .field-type textarea:focus {
+  border-color: var(--ic-studio-green);
+  box-shadow: 0 0 0 3px rgba(21, 122, 77, 0.12);
+  outline: 0;
+}
+
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .rich-text,
+.template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .rich-text__editor {
+  border-color: #dfe8e2;
+  border-radius: 8px;
+}
+
+/* 操作列只是列表用的 UI 字段，编辑页不显示 */
+#field-rowActions {
+  display: none !important;
+}
+
+/* 媒体编辑页：计算型参数已由顶部 MediaParamsPanel 按图片/视频分栏展示，
+   这里隐藏原始只读字段，避免同一组参数出现两遍、并混入与当前介质无关的行。
+   #field-* 只是输入框外层，标签与说明在更外层的 .field-type 上，所以按行隐藏。
+   字段仍留在表单状态里，保存时不会丢值。 */
+.template-default .collection-edit--media .field-type:has(:is(#field-resolution, #field-aspectRatio, #field-filesizeFormatted, #field-duration, #field-videoCodec, #field-videoBitrate, #field-audioChannels, #field-specCompliance)) {
+  display: none !important;
+}
+
+/* ---------- 批量编辑抽屉 ---------- */
+
+.drawer:has(.edit-many__main) .drawer__close {
+  background: rgba(12, 26, 20, 0.38);
+  opacity: 1 !important;
+  backdrop-filter: blur(2px);
+}
+
+.drawer__content:has(.edit-many__main) {
+  width: min(480px, 100vw) !important;
+  background: #fff;
+  box-shadow: -24px 0 60px rgba(10, 24, 18, 0.2);
+}
+
+.drawer__content:has(.edit-many__main) .drawer__content-children {
+  height: 100%;
+  padding: 0;
+}
+
+.drawer__content:has(.edit-many__main) .edit-many__main {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100%;
+  padding: 22px 22px 0;
+}
+
+.drawer__content:has(.edit-many__main) .edit-many__header {
+  align-items: flex-start;
+  margin: 0 0 4px;
+}
+
+.drawer__content:has(.edit-many__main) .edit-many__header__title {
+  color: var(--ic-studio-ink);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.drawer__content:has(.edit-many__main) .edit-many__header__close {
+  color: #819187;
+}
+
+.drawer__content:has(.edit-many__main) .edit-many__form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: 10px;
+}
+
+.drawer__content:has(.edit-many__main) .edit-many__form > .field-type {
+  margin-bottom: 10px;
+}
+
+.drawer__content:has(.edit-many__main) .render-fields {
+  margin-top: 14px;
+}
+
+.drawer__content:has(.edit-many__main) .render-fields > .field-type {
+  margin-bottom: 18px;
+}
+
+.drawer__content:has(.edit-many__main) .field-label {
+  margin-bottom: 6px;
+  color: #40564a;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.drawer__content:has(.edit-many__main) .field-description {
+  color: #86958c;
+  font-size: 11.5px;
+}
+
+.drawer__content:has(.edit-many__main) .field-type input:not([type='checkbox']):not([type='radio']),
+.drawer__content:has(.edit-many__main) .field-type textarea,
+.drawer__content:has(.edit-many__main) .react-select__control {
+  border: 1px solid #dfe8e2;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.drawer__content:has(.edit-many__main) .edit-many__sidebar-wrap {
+  position: static;
+  width: 100%;
+  height: auto;
+  margin-top: auto;
+  border-left: 0;
+  border-top: 1px solid #e8efea;
+}
+
+.drawer__content:has(.edit-many__main) .edit-many__sidebar {
+  height: auto;
+  overflow: visible;
+}
+
+.drawer__content:has(.edit-many__main) .edit-many__sidebar-sticky-wrap {
+  display: block;
+  min-height: 0;
+}
+
+.drawer__content:has(.edit-many__main) .edit-many__document-actions {
+  display: block;
+  position: static;
+  padding: 16px 0 18px;
+}
+
+.drawer__content:has(.edit-many__main) .edit-many__document-actions .form-submit {
+  width: 100%;
+}
+
+.drawer__content:has(.edit-many__main) .edit-many__save {
+  width: 100%;
+  height: 42px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ic-studio-green);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.drawer__content:has(.edit-many__main) .edit-many__save:hover:not(:disabled) {
+  background: var(--ic-studio-green-dark);
+}
+
+.drawer__content:has(.edit-many__main) .edit-many__save:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- 移动端 ---------- */
+
+@media (max-width: 1024px) {
+  .template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .document-fields {
+    display: block;
+    padding: 16px 20px 44px;
+  }
+
+  .template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .document-fields__sidebar-wrap {
+    width: 100%;
+    flex: none;
+    margin-top: 18px;
+  }
+}
+
+@media (max-width: 800px) {
+  .template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .collection-list__wrap {
+    padding: 20px 16px 40px;
+  }
+
+  .template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .list-header h1 {
+    font-size: 21px;
+  }
+
+  .template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .table th,
+  .template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications, .collection-list--media) .table td {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .doc-header,
+  .template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .doc-controls {
+    padding-inline: 16px;
+  }
+
+  .template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .document-fields {
+    padding: 14px 12px 40px;
+  }
+
+  .template-default :is(.collection-edit--posts, .collection-edit--products, .collection-edit--applications, .collection-edit--media) .document-fields__fields {
+    padding: 20px 16px;
+    border-radius: 12px;
+  }
+
+  .ic-bulkbar {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 14px;
+  }
+
+  .ic-bulkbar__actions {
+    margin-left: 0;
+    flex-wrap: wrap;
+  }
+
+  .drawer__content:has(.edit-many__main) {
+    width: 100vw !important;
+  }
+
+  .template-default :is(.collection-list--posts, .collection-list--products, .collection-list--applications) .table table {
+    min-width: 680px;
+  }
+
+  .template-default :is(.collection-list--media) .table table {
+    min-width: 760px;
+  }
+}

@@ -1,0 +1,41 @@
+Longsys Electronics
+                                                                  Rev. 1.2
+                                                      FEMDNN032G-A3A55
+     1. Introduction
+   FORESEE eMMC is an embedded storage solution designed in the BGA package. The FORESEE eMMC consists of NAND flash
+      Co and eMMC controller. The controller could manage the interface protocolswear-levelingbad block management and ECC.
+        FORESEE eMMC has high performance at a competitive cost, high quality and low power consumption, and eMMC is compatible
+    with JEDEC standard eMMC 5.1 specifications.
+     Longsys        2. Product List
+               Density
+        32GB
+      Part Number  CapacityMB   CapacityBytes     User Density(%)  Package Size(mm)  Package Type
+FEMDNN032G-A3A55         29600    31,037,849,600           90          11.5x13x0.8     153FBGA
+Confidential         3. Features
+                   eMMC5.1 specification compatibility Global-wear-leveling
+                           (Backward compatible to eMMC4.41/4.5/5.0) Supported features.
+
+               Bus mode                - HS400, HS200
+                  - Data bus width: 1 bit (default), 4 bits, 8 bits- Partitioning, RPMB
+          - Data transfer rate: up to 400MB/s (HS400)- Boot feature, boot partition
+                                               - HW Reset/SW Reset
+                  - MMC I/F Clock frequency : 0~200MHz- Discard, Trim, Erase, Sanitize
+            Longsys     Operating voltage range- Background operations, HPI
+          - Vcc(NAND) : 2.7 - 3.6V    - Enhanced reliable write
+                                               - S.M.A.R.T. Health Report
+             - Vccq(Controller) : 1.7 - 1.95V / 2.7 - 3.6V- FFU
+                 Temperature     - Sleep / awake
+  Confidential        - Operation (-25 ~ +85) Others
+                                               - Compliance with the RoHS Directive
+                 - Storage without operation (-40 ~ +85)
+               Longsys      Sudden-Power-Loss safeguard
+                      Hardware ECC engine
+          Unique firmware backup mechanism
+ConfidenCtoinaflidentialtialLongLsoynsgsys www.longsys.com
+                                Page 1            Longsys Electronics
+ConF4fO.wRFiEuwGbCTISTrToIpHTdSnDeonenuohhoalolEtfowliAdeeceewsocyaaEpbhdrte(brctenreaneeIeirneheiiMMannlC-no.lvoM-itfildil-erwhtaetMtMPnmEyeovioeMinaep.loeCaCtaCualeienwClnCtrrfMDlnh-eraepedlagowe,aDrrteMrfneoem-ttevibhaLhnsCaltveCeceaihe,coeAdlsoysnebinsopbeatrcnccdsutrMtfosesecgsraertsintwdeocna.iaeMatllmtbphegocfeltfesridehrCsntlSofgoadseeiuipttMu,ifweotiylterm hdaoateoLacnTreaand-idmtu2nit.b)lfalsiPdrueedneoacwrd(qwnNhfLnerueCalooiAvoedtnpritgtnNckeioedistenclrDmpaiyaaentrptlanofainealntcdpfaoafrgcruefsmoloePrhrNilsmarehysmndAyedcadsadNSefinatc,ueDaetcaatdrrehle-df)nplialweosaNo,nssteiwPsAs-thMuhPaeNwciorgMhCDiwcetaaayhCecsF2crhIl-lelFDiLaeqntALs,ouAghTwsi.i,posm,isitwsnaahtnanhofcwaeeulaggglshGdeueismlcaboohreebdfynaopoitlurssuaoWrralggdcecrLoLudaaurmsersiootdttLomohmneimmnenFvedegeptrEgrlhariswLennohMsvgdaoyediouDMaedysllrepdgnaMNsrsoseEgueCrg-Nedinbt.ltihue0sqeImmrnvun3ec.eoyetnhIrd2tflteeusyredGn.ceRnaocanst-LtsdeauineAourvtonerooi3ass.fcn:netAschMs1ueag5dMt.adLn52sneCodnot,ynsgsysCo
+     5. Product Specifications
+      5.1 Performance
+
+                    Co Density
+                         32GB

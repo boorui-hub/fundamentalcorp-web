@@ -5,6 +5,7 @@ import {getServerLocale,type SiteLocale} from './locale'
 import {catalogBundle} from './catalog-bundle'
 import type {ProductQuery, CatalogMenuData} from '@/templates/contracts'
 import {normalizePage,isStorageCategory} from './product-catalog'
+import {documentGroup,type LibraryDoc} from './document-library'
 /* 所有面向访客的读取都按当前语言取内容：未显式传 locale 时从请求 cookie 解析，
    与 SSR 的 <html lang>、客户端 I18nProvider 保持一致。 */
 export const siteContext=cache(async(locale?:SiteLocale)=>{
@@ -123,4 +124,16 @@ export async function siteSelectionData(locale?:SiteLocale){
   (await cms()).find({collection:'cross-brand-parts',overrideAccess:false,where:{and:[{publicationStatus:{equals:'published'}},{verified:{equals:true}}]},sort:['brand','modelNumber'],limit:500,depth:0,locale:L})
  ])
  return {...catalog,facets,scenarios,crossBrandParts:brandParts.docs}
+}
+
+// 技术资料下载页：request 资料只下发标题与申请入口，URL 仅给 public 资料。
+export async function siteDocumentLibrary(locale?:SiteLocale):Promise<LibraryDoc[]>{
+ const L=locale??await getServerLocale()
+ const {docs}=await (await cms()).find({collection:'documents',overrideAccess:true,depth:1,locale:L,where:{publicationStatus:{equals:'published'}},limit:200,sort:'-releasedAt'})
+ return docs.map(d=>({
+  id:d.id,title:d.title,version:d.version,releasedAt:d.releasedAt,distribution:d.distribution,summary:d.summary,
+  url:d.distribution==='public'?d.url:null,
+  group:documentGroup(d.title,[...(d.series??[]),...(d.products??[])].map(v=>typeof v==='object'?v.category:undefined)),
+  linkedModels:[...new Set((d.products??[]).map(p=>typeof p==='object'&&p.modelNumber?p.modelNumber:null).filter((v):v is string=>!!v))]
+ }))
 }

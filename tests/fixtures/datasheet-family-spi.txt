@@ -1,0 +1,34 @@
+3 Product List
+
+                                                          Table 1 Product List
+                                                                       users.A8D12C1BB0124FB Package
+Part Number                          Density  I/O Type     Voltage                              Temp. Range  Packing
+                                                            Range    8-WSON (8x6mm)             -40°C ~85°C
+F35SQA512M-WWT 512Mb                          x1, x2, x4  2.7V~3.6V  8-WSON (8x6mm)             -40°C ~85°C    Tray
+                                              x1, x2, x4                                                     Tape &
+F35SQA512M-WWR 512Mb                          x1, x2, x4  2.7V~3.6V
+                                              x1, x2, x4                                                       Reel
+                                              x1, x2, x4
+F35SQA512M-WAT                       512Mb                2.7V~3.6V  8-WSON (8x6mm) -40°C ~105°C             Tray
+F35SQA512M-VWT                       512Mb                 2.7V~3.6V
+F35SQA512M-VAT                       512Mb                           8-WSON (6x5mm)             -40°C ~85°C  Tray
+
+                                                          2.7V~3.6V  8-WSON (6x5mm) -40°C ~105°C             Tray
+
+2022-07-F253509S:4Q4                          A  Figure 1 Marketing Part Numbering Chart
+
+                                                 512M - W W T Packing
+
+                                                                                      T = Tray
+
+                                                                                R = Tape & Reel
+
+                                                                                W32ATe===m=AA-p-4EE4.00CCR°°CQQCa~n11~100g8000eu55°GGs°CC32ers.A8D12C1BB0124
+                                                                            Package
+
+                                                                       W = 8-WSON 8*6
+                                                                      V = 8-WSON 5*6
+
+          2022-07-25 09:44                                                      Density
+                                                                                512M = 512Mbit
+

@@ -1,4 +1,4 @@
-import type {Product} from '@/payload-types'
+import type {Product,Series} from '@/payload-types'
 import type {ProductQuery} from '@/templates/contracts'
 export function normalizeProductQuery(raw:Record<string,unknown>):ProductQuery {
  const value=(key:string)=>typeof raw[key]==='string'?raw[key].trim().slice(0,160):undefined
@@ -47,3 +47,23 @@ export function resolveSpecCell(product:Product,source:SpecColumnSource):string{
  return inlineSpecText(typeof value==='string'||typeof value==='number'?String(value):'')
 }
 
+export function comparisonSpecColumns(compared:Product[],series:Series[]):SpecColumn[]{
+ const columns:SpecColumn[]=[]
+ const seen=new Set<SpecColumnSource>()
+ for(const product of compared){
+  const relation=product.series
+  const seriesId=typeof relation==='object'&&relation?relation.id:relation
+  const selected=series.find(item=>item.id===seriesId)
+  for(const column of selected?.tableColumns||DEFAULT_SPEC_COLUMNS){
+   if(!seen.has(column.source)){seen.add(column.source);columns.push(column)}
+  }
+ }
+ return columns
+}
+
+export function paginateRows<T>(rows:T[],value:unknown,pageSize=20){
+ const safeSize=Number.isFinite(pageSize)?Math.max(1,Math.floor(pageSize)):20
+ const totalPages=Math.max(1,Math.ceil(rows.length/safeSize))
+ const page=Math.min(normalizePage(value),totalPages)
+ return {rows:rows.slice((page-1)*safeSize,page*safeSize),page,totalPages}
+}

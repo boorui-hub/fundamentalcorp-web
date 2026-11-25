@@ -1,6 +1,6 @@
 import {statuses} from './lead'
 
-export type MetricLead={createdAt:string;status:string;bantScore?:number|null;application:string;source?:string|null;utmSource?:string|null;stageHistory?:{status?:string|null;at?:string|null}[]|null}
+export type MetricLead={createdAt:string;status:string;bantScore?:number|null;application?:string|null;source?:string|null;utmSource?:string|null;stageHistory?:{status?:string|null;at?:string|null}[]|null}
 export function monthWindow(now=new Date()){
  const china=new Date(now.getTime()+8*60*60*1000)
  const year=china.getUTCFullYear(),month=china.getUTCMonth()
@@ -17,7 +17,7 @@ export function summarizeLeads(leads:MetricLead[],now=new Date()){
  for(const lead of current){
   const source=lead.utmSource||lead.source||'direct'
   const row=bySource[source]??={count:0,score:0,won:0};row.count++;row.score+=lead.bantScore||0;if(lead.status==='closed_won')row.won++
-  byApplication[lead.application]=(byApplication[lead.application]||0)+1
+  if(lead.application)byApplication[lead.application]=(byApplication[lead.application]||0)+1
   byStage[lead.status]=(byStage[lead.status]||0)+1
   // Count only observed transitions in order; skipped stages are not invented.
   let cursor=1

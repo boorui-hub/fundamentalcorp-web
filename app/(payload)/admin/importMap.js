@@ -22,10 +22,14 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { ProductStatusPill as ProductStatusPill_bd62e8c0dd83ae76ca74b864773fd036 } from '../../../components/admin/cells/ProductStatusPill'
+import { CoverCell as CoverCell_c25d71931ebc28e87c7e61f444888bd1 } from '../../../components/admin/CoverCell'
+import { RowActionsCell as RowActionsCell_756b009f4397635f6e3f708a6bcc9444 } from '../../../components/admin/cells/RowActions'
+import { RowActionsField as RowActionsField_756b009f4397635f6e3f708a6bcc9444 } from '../../../components/admin/cells/RowActions'
+import { ContentSelectionBar as ContentSelectionBar_77854face71fcc08b76277e7d5ea3d7a } from '../../../components/admin/ContentSelectionBar'
 import { MediaParamsPanel as MediaParamsPanel_9c8b69c7fb5e00644e37d6fc83786660 } from '../../../components/admin/MediaParamsPanel'
 import { MediaCategoryFilter as MediaCategoryFilter_d0e046f0d5381d50d34cf2ef0791176c } from '../../../components/admin/MediaCategoryFilter'
 import { PrintDocumentLink as PrintDocumentLink_448335dbda16ff8251a95db33caa9f68 } from '../../../components/admin/PrintDocumentLink'
-import { CoverCell as CoverCell_c25d71931ebc28e87c7e61f444888bd1 } from '../../../components/admin/CoverCell'
 import { BuilderControls as BuilderControls_1a3d6e5f5b276cb8de92574482d8e5bc } from '../../../components/admin/BuilderControls'
 import { AdminHeader as AdminHeader_f181246c415374f159403340cdc5b615 } from '../../../components/admin/AdminHeader'
 import { AdminLogo as AdminLogo_27eed1898e8caadb2fd2266b54bb4509 } from '../../../components/admin/AdminLogo'
@@ -64,10 +68,14 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#UnderlineFeatureClient": UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "/components/admin/cells/ProductStatusPill#ProductStatusPill": ProductStatusPill_bd62e8c0dd83ae76ca74b864773fd036,
+  "/components/admin/CoverCell#CoverCell": CoverCell_c25d71931ebc28e87c7e61f444888bd1,
+  "/components/admin/cells/RowActions#RowActionsCell": RowActionsCell_756b009f4397635f6e3f708a6bcc9444,
+  "/components/admin/cells/RowActions#RowActionsField": RowActionsField_756b009f4397635f6e3f708a6bcc9444,
+  "/components/admin/ContentSelectionBar#ContentSelectionBar": ContentSelectionBar_77854face71fcc08b76277e7d5ea3d7a,
   "/components/admin/MediaParamsPanel#MediaParamsPanel": MediaParamsPanel_9c8b69c7fb5e00644e37d6fc83786660,
   "/components/admin/MediaCategoryFilter#MediaCategoryFilter": MediaCategoryFilter_d0e046f0d5381d50d34cf2ef0791176c,
   "/components/admin/PrintDocumentLink#PrintDocumentLink": PrintDocumentLink_448335dbda16ff8251a95db33caa9f68,
-  "/components/admin/CoverCell#CoverCell": CoverCell_c25d71931ebc28e87c7e61f444888bd1,
   "/components/admin/BuilderControls#BuilderControls": BuilderControls_1a3d6e5f5b276cb8de92574482d8e5bc,
   "/components/admin/AdminHeader#AdminHeader": AdminHeader_f181246c415374f159403340cdc5b615,
   "/components/admin/AdminLogo#AdminLogo": AdminLogo_27eed1898e8caadb2fd2266b54bb4509,
