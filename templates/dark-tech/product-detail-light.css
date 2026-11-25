@@ -182,8 +182,19 @@
   border-bottom: 1px solid #e2e8f0;
   background: #ffffff;
   position: sticky;
-  top: 72px; /* standard header height */
-  z-index: 40;
+  /* 站点头部是 fixed，粘性栏必须贴其下沿，否则中间露出一条滚动内容 */
+  top: var(--header-height);
+  /* 头部 .ts-header-wrap 是 z-index 50；同层级时后画的 DOM 会盖住头部，所以这里必须低于 50。 */
+  z-index: 30;
+}
+
+/* 头部下滚收起后让出的 65px 由锚点栏补上，否则顶端会露出一条滚动内容。 */
+html[data-header-tucked='1'] .pro-nav-bar-wrap {
+  top: 0;
+}
+
+html[data-header-tucked='1'] .pro-section {
+  scroll-margin-top: 58px;
 }
 
 .pro-nav-bar {
@@ -250,6 +261,8 @@
   margin: 0 auto;
   padding: 70px 24px;
   border-bottom: 1px solid #f0f4f8;
+  /* 锚点跳转要避开 fixed 头部 + 粘性导航栏（56px + 上下 1px 边框） */
+  scroll-margin-top: calc(var(--header-height) + 58px);
 }
 
 .pro-section:last-of-type {
@@ -431,7 +444,104 @@
   font-weight: 500;
 }
 
-/* Section 4: Compatible Platforms */
+/* Section 4: Downloads */
+.pro-downloads {
+  border-top: 1px solid #e2e8f0;
+}
+
+.pro-download-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 22px 0;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.pro-download-row > div {
+  min-width: 0;
+}
+
+.pro-download-name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a202c;
+}
+
+.pro-download-name svg {
+  flex: none;
+  color: #e60012;
+}
+
+.pro-download-row small {
+  display: block;
+  margin-top: 7px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #718096;
+}
+
+.pro-download-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 22px;
+  border: 1px solid #1a202c;
+  border-radius: 4px;
+  background: #1a202c;
+  color: #ffffff !important;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.pro-download-btn:hover {
+  background: #e60012;
+  border-color: #e60012;
+}
+
+.pro-download-btn.is-ghost {
+  background: transparent;
+  color: #1a202c !important;
+}
+
+.pro-download-btn.is-ghost:hover {
+  background: #1a202c;
+  border-color: #1a202c;
+  color: #ffffff !important;
+}
+
+.pro-downloads-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 22px 0;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.pro-downloads-empty p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #4a5568;
+}
+
+@media (max-width: 768px) {
+  .pro-download-row,
+  .pro-downloads-empty {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+}
+
+/* Section 5: Compatible Platforms */
 .pro-platforms-card {
   background: #f8fafc;
   border: 1px solid #e2e8f0;

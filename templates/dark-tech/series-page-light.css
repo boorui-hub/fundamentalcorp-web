@@ -155,7 +155,9 @@ html[data-header-tucked='1'] .sp-tabbar { top: 0; }
 .sp-tabbar {
   position: sticky;
   top: var(--sp-header-h);
-  z-index: 50;
+  /* 站点头部 .ts-header-wrap 是 z-index 50。同层级时后画的 DOM 会盖住头部，
+     展开搜索面板或语言菜单时本条会挡住点击，因此必须低于 50。 */
+  z-index: 40;
   display: flex;
   align-items: stretch;
   margin-top: 34px;

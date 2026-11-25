@@ -2,13 +2,6 @@ export type FaqLocale = 'zh' | 'en' | 'vi'
 export type FaqCategoryId = 'procurement' | 'samples' | 'customization' | 'quality'
 export type FaqTone = 'cyan' | 'purple' | 'emerald' | 'amber'
 
-export interface FaqMetric {
-  label: string
-  value: string
-  unit: string
-  tone: FaqTone
-}
-
 export interface FaqCard {
   title: string
   value: string
@@ -47,16 +40,6 @@ export interface FaqCopy {
   titleLead: string
   titleAccent: string
   subtitle: string
-  metrics: FaqMetric[]
-  ui: {
-    searchPlaceholder: string
-    expandAll: string
-    collapse: string
-    empty: string
-    emptyHint: string
-    emptyAction: string
-    clearSearch: string
-  }
   categories: readonly {id: 'all' | FaqCategoryId; label: string}[]
   items: FaqItem[]
   cta: {title: string; body: string; action: string}
@@ -68,7 +51,7 @@ const CATEGORIES = {
     {id: 'procurement', label: '采购与 MOQ'},
     {id: 'samples', label: '工程样品与 EVB'},
     {id: 'customization', label: '固件与定制规格'},
-    {id: 'quality', label: 'RMA 与认证'}
+    {id: 'quality', label: 'RMA 与质量'}
   ],
   en: [
     {id: 'all', label: 'All Questions'},
@@ -92,22 +75,7 @@ export const FAQ_COPY: Record<FaqLocale, FaqCopy> = {
     titleLead: '采购与',
     titleAccent: '工程常见问题',
     subtitle:
-      '由销售团队与现场应用工程师（FAE）团队整理的采购流程、样品寄送、车规认证与固件定制常见问题。',
-    metrics: [
-      {label: '样品寄送', value: '≤ 48 小时', unit: '全球空运', tone: 'cyan'},
-      {label: '车规等级', value: 'AEC-Q100', unit: 'Grade 1/2', tone: 'purple'},
-      {label: 'RMA 初判 SLA', value: '24 小时', unit: '初始 8D', tone: 'emerald'},
-      {label: 'FAE 直连支持', value: '1 对 1', unit: '专属', tone: 'amber'}
-    ],
-    ui: {
-      searchPlaceholder: '搜索问题、固件、RMA、MOQ、认证...',
-      expandAll: '全部展开',
-      collapse: '全部收起',
-      empty: '没有匹配的问题',
-      emptyHint: '请尝试其他关键词，或直接联系我们的 FAE 团队。',
-      emptyAction: '重置搜索筛选',
-      clearSearch: '清除搜索'
-    },
+      '由销售团队与现场应用工程师（FAE）团队整理的采购流程、样品寄送、宽温与可靠性、固件定制常见问题。',
     categories: CATEGORIES.zh,
     items: [
       {
@@ -243,7 +211,7 @@ export const FAQ_COPY: Record<FaqLocale, FaqCopy> = {
             parts: [
               {text: '标准商用产品提供 '},
               {text: '3 年质保', strong: true},
-              {text: '，通过 AEC 认证的汽车/工业级产品提供 '},
+              {text: '，标注为车规/工业宽温等级的产品提供 '},
               {text: '5 至 7 年延长更换保证', strong: true},
               {text: '。'}
             ]
@@ -273,18 +241,18 @@ export const FAQ_COPY: Record<FaqLocale, FaqCopy> = {
         index: '06',
         category: 'quality',
         tag: '合规',
-        question: '产品通过了哪些行业合规与车规认证？',
+        question: '选型时要核对哪些行业与车规文件？',
         blocks: [
           {
             kind: 'certs',
-            intro: '我们的晶圆厂洁净室与生产设施严格遵循全球汽车及环境安全标准：',
+            intro: '以下是车载与工业选型常要核对的文件清单。结论由原厂按型号出具，本站只列出已确认的部分：',
             certs: [
-              {code: 'IATF 16949', text: '汽车质量管理体系'},
-              {code: 'ISO 26262', text: 'ASIL-D 功能安全'},
-              {code: 'AEC-Q100', text: '应力测试认证'},
-              {code: 'RoHS / REACH', text: '欧盟环保标准'}
+              {code: 'IATF 16949', text: '针对制造方的汽车质量管理体系'},
+              {code: 'ISO 26262', text: '道路车辆功能安全流程'},
+              {code: 'AEC-Q100', text: '温度循环与机械应力考核项'},
+              {code: 'RoHS / REACH', text: '欧盟有害物质限值要求'}
             ],
-            note: '签署 NDA 协议后，可直接导出经审核的认证证书与 IMDS 数据表。'
+            note: '证书与 IMDS 数据表由原厂或制造方出具；提交型号与用途后，我们代为申请其中可公开的部分。'
           }
         ]
       }
@@ -301,21 +269,6 @@ export const FAQ_COPY: Record<FaqLocale, FaqCopy> = {
     titleAccent: 'Engineering FAQ',
     subtitle:
       'Frequently asked procurement protocols, sample dispatches, automotive certifications, and custom firmware architecture compiled by our Sales and FAE engineering teams.',
-    metrics: [
-      {label: 'Sample Dispatch', value: '≤ 48 hrs', unit: 'Global Air', tone: 'cyan'},
-      {label: 'Automotive Grade', value: 'AEC-Q100', unit: 'Grade 1/2', tone: 'purple'},
-      {label: 'RMA Triage SLA', value: '24h', unit: 'Initial 8D', tone: 'emerald'},
-      {label: 'FAE Direct Support', value: '1-on-1', unit: 'Dedicated', tone: 'amber'}
-    ],
-    ui: {
-      searchPlaceholder: 'Search questions, firmware, RMA, MOQ, certifications...',
-      expandAll: 'Expand All',
-      collapse: 'Collapse',
-      empty: 'No matching questions',
-      emptyHint: 'Try a different keyword or contact our FAE team directly.',
-      emptyAction: 'Reset Search Filter',
-      clearSearch: 'Clear search'
-    },
     categories: CATEGORIES.en,
     items: [
       {
@@ -483,18 +436,18 @@ export const FAQ_COPY: Record<FaqLocale, FaqCopy> = {
         index: '06',
         category: 'quality',
         tag: 'Compliance',
-        question: 'Which industry and automotive certifications do you hold?',
+        question: 'Which industry and automotive documents should I check when selecting?',
         blocks: [
           {
             kind: 'certs',
-            intro: 'Our fabrication cleanrooms and manufacturing facilities adhere to stringent global automotive and environmental safety standards:',
+            intro: 'These are the documents that come up in automotive and industrial selection. Conclusions are issued by the manufacturer per ordering code; below is what we have confirmed:',
             certs: [
-              {code: 'IATF 16949', text: 'Automotive QMS'},
-              {code: 'ISO 26262', text: 'ASIL-D Functional Safety'},
-              {code: 'AEC-Q100', text: 'Stress Test Qualification'},
-              {code: 'RoHS / REACH', text: 'EU Environmental Stds'}
+              {code: 'IATF 16949', text: 'Automotive QMS for the manufacturer'},
+              {code: 'ISO 26262', text: 'Road-vehicle functional safety process'},
+              {code: 'AEC-Q100', text: 'Thermal cycling and mechanical stress scope'},
+              {code: 'RoHS / REACH', text: 'EU substance restriction limits'}
             ],
-            note: 'Audited certification certificates and IMDS data sheets can be directly exported upon NDA agreement.'
+            note: 'Certificates and IMDS sheets are issued by the manufacturer. Send the ordering code and use case, and we will request whatever is publicly releasable.'
           }
         ]
       }
@@ -510,22 +463,7 @@ export const FAQ_COPY: Record<FaqLocale, FaqCopy> = {
     titleLead: 'Mua sắm & ',
     titleAccent: 'Kỹ thuật FAQ',
     subtitle:
-      'Các câu hỏi thường gặp về quy trình mua sắm, gửi mẫu, chứng nhận ô tô và kiến trúc firmware tùy chỉnh do đội ngũ Kinh doanh và FAE tổng hợp.',
-    metrics: [
-      {label: 'Gửi mẫu', value: '≤ 48 giờ', unit: 'Hàng không toàn cầu', tone: 'cyan'},
-      {label: 'Cấp ô tô', value: 'AEC-Q100', unit: 'Grade 1/2', tone: 'purple'},
-      {label: 'SLA phân loại RMA', value: '24 giờ', unit: '8D ban đầu', tone: 'emerald'},
-      {label: 'Hỗ trợ FAE trực tiếp', value: '1-1', unit: 'Chuyên trách', tone: 'amber'}
-    ],
-    ui: {
-      searchPlaceholder: 'Tìm kiếm câu hỏi, firmware, RMA, MOQ, chứng nhận...',
-      expandAll: 'Mở rộng tất cả',
-      collapse: 'Thu gọn',
-      empty: 'Không tìm thấy câu hỏi phù hợp',
-      emptyHint: 'Hãy thử từ khóa khác hoặc liên hệ trực tiếp với đội ngũ FAE.',
-      emptyAction: 'Đặt lại bộ lọc',
-      clearSearch: 'Xóa tìm kiếm'
-    },
+      'Các câu hỏi thường gặp về quy trình mua sắm, gửi mẫu, tài liệu ô tô và kiến trúc firmware tùy chỉnh do đội ngũ Kinh doanh và FAE tổng hợp.',
     categories: CATEGORIES.vi,
     items: [
       {
@@ -662,7 +600,7 @@ export const FAQ_COPY: Record<FaqLocale, FaqCopy> = {
             parts: [
               {text: 'Sản phẩm thương mại tiêu chuẩn có '},
               {text: 'bảo hành 3 năm', strong: true},
-              {text: ', trong khi các cấp đạt chuẩn AEC cho ô tô/công nghiệp được '},
+              {text: ', trong khi các cấp nhiệt rộng cho ô tô/công nghiệp được '},
               {text: 'bảo hành thay thế mở rộng từ 5 đến 7 năm', strong: true},
               {text: '.'}
             ]
@@ -692,18 +630,18 @@ export const FAQ_COPY: Record<FaqLocale, FaqCopy> = {
         index: '06',
         category: 'quality',
         tag: 'Tuân thủ',
-        question: 'Sản phẩm có những chứng nhận ngành và ô tô nào?',
+        question: 'Khi lựa chọn cần đối chiếu tài liệu tuân thủ và tài liệu ô tô nào?',
         blocks: [
           {
             kind: 'certs',
-            intro: 'Các phòng sạch chế tạo và cơ sở sản xuất của chúng tôi tuân thủ các tiêu chuẩn an toàn môi trường và ô tô toàn cầu nghiêm ngặt:',
+            intro: 'Đây là các tài liệu thường gặp khi chọn cho ô tô và công nghiệp. Kết luận do nhà sản xuất cấp theo từng mã đặt hàng; phần dưới đây là những gì chúng tôi đã xác minh:',
             certs: [
-              {code: 'IATF 16949', text: 'Hệ thống quản lý chất lượng ô tô'},
-              {code: 'ISO 26262', text: 'An toàn chức năng ASIL-D'},
-              {code: 'AEC-Q100', text: 'Chứng nhận thử nghiệm ứng suất'},
-              {code: 'RoHS / REACH', text: 'Tiêu chuẩn môi trường EU'}
+              {code: 'IATF 16949', text: 'Hệ thống chất lượng dành cho nhà sản xuất'},
+              {code: 'ISO 26262', text: 'Quy trình an toàn chức năng cho xe'},
+              {code: 'AEC-Q100', text: 'Các hạng mục kiểm nghiệm ứng suất'},
+              {code: 'RoHS / REACH', text: 'Giới hạn chất cấm theo quy định EU'}
             ],
-            note: 'Chứng chỉ đã kiểm toán và bảng dữ liệu IMDS có thể được xuất trực tiếp sau khi ký thỏa thuận NDA.'
+            note: 'Chứng chỉ và bảng dữ liệu IMDS do nhà sản xuất cấp; gửi mã đặt hàng và nhu cầu, chúng tôi xin phần được phép công khai.'
           }
         ]
       }
@@ -714,4 +652,48 @@ export const FAQ_COPY: Record<FaqLocale, FaqCopy> = {
       action: 'Tư vấn kỹ sư trưởng'
     }
   }
+}
+
+/* 把带样式的正文块拍平成纯文本，供 FAQPage 结构化数据使用（同一份问答，不另写一遍）。 */
+function blockText(block: FaqBlock): string {
+  switch (block.kind) {
+    case 'p':
+      return [block.strong, block.text].filter(Boolean).join('')
+    case 'rich':
+      return block.parts.map(part => part.text).join('')
+    case 'cards':
+      return [block.intro, block.cards.map(card => `${card.title}：${card.value}。${card.text}`).join('；')].join(' ')
+    case 'checks':
+      return [block.strong, block.intro, block.items.map(item => `${item.lead}：${item.text}`).join('；')]
+        .filter(Boolean)
+        .join(' ')
+    case 'pipeline':
+      return [
+        block.title,
+        block.steps.map(step => `${step.label}${step.title ? ` ${step.title}` : ''}：${step.text}`).join('；'),
+        block.note
+      ]
+        .filter(Boolean)
+        .join(' ')
+    case 'features':
+      return [block.intro, block.cards.map(card => `${card.title}：${card.text}`).join('；')].join(' ')
+    case 'prompt':
+      return block.text
+    case 'timeline':
+      return [
+        block.title,
+        block.steps.map(step => `${step.label}${step.title ? ` ${step.title}` : ''}：${step.text}`).join('；')
+      ].join(' ')
+    case 'certs':
+      return [block.intro, block.certs.map(cert => `${cert.code}：${cert.text}`).join('；'), block.note]
+        .filter(Boolean)
+        .join(' ')
+  }
+}
+
+export function faqSchemaItems(copy: FaqCopy): Array<{question: string; answer: string}> {
+  return copy.items.map(item => ({
+    question: item.question,
+    answer: item.blocks.map(blockText).filter(Boolean).join('\n'),
+  }))
 }

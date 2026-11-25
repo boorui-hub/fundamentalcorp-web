@@ -24,7 +24,7 @@ export default function Article({ d, crumbs }: ComponentProps<TemplatePages['Art
           <p className="sample-note">
             {t(
               'article.sample_note',
-              '技术内容示例，仅用于说明选型思路；产品参数以正式资料为准。'
+              '本文的容量与性能区间取自本站在售型号资料，其中部分型号的完整参数仍在与厂商核验；下单前请以对应规格书及 FAE 确认为准。'
             )}
           </p>
         )}

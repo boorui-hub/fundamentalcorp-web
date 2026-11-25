@@ -8,26 +8,26 @@ export default function ThundersoftStats(){
     {
       icon:Award,
       val:t('stats.temp_val', '-40°C ~ +105°C'),
-      label:t('stats.temp_label', '车规与工业宽温标准'),
-      desc:t('stats.temp_desc', '抗振防潮、严苛工况长期运行保障')
+      label:t('stats.temp_label', '工业与车规宽温覆盖'),
+      desc:t('stats.temp_desc', '型号页标注的工作温度范围，含 -25°C ~ +85°C 通用级')
     },
     {
       icon:Zap,
-      val:t('stats.speed_val', '2100 MB/s'),
-      label:t('stats.speed_label', '高速连续读写性能'),
-      desc:t('stats.speed_desc', 'UFS 3.1 协议零延迟吞吐与即时启动')
+      val:t('stats.speed_val', 'HS400 / 200MHz'),
+      label:t('stats.speed_label', 'eMMC 5.1 并行总线'),
+      desc:t('stats.speed_desc', 'JEDEC JESD84-B51 定义的接口模式与时钟上限')
     },
     {
       icon:Cpu,
-      val:t('stats.adapt_val', '100+ 款'),
-      label:t('stats.adapt_label', '智能设备与方案适配'),
-      desc:t('stats.adapt_desc', '覆盖主流芯片平台与定制开发生态')
+      val:t('stats.adapt_val', 'Gear 4 · 2 Lane'),
+      label:t('stats.adapt_label', 'UFS 3.1 串行双通道'),
+      desc:t('stats.adapt_desc', 'JEDEC JESD220E 全双工接口，支持命令队列')
     },
     {
       icon:ShieldCheck,
-      val:t('stats.qa_val', '100% 全检'),
-      label:t('stats.qa_label', '零缺陷出厂交付标准'),
-      desc:t('stats.qa_desc', '自研固件与端到端数据完整性校验')
+      val:t('stats.qa_val', 'x1 / x2 / x4'),
+      label:t('stats.qa_label', 'SPI NAND 串行闪存'),
+      desc:t('stats.qa_desc', '引脚精简方案，容量与封装见对应型号页')
     }
   ]
 

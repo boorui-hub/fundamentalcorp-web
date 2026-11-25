@@ -45,13 +45,6 @@ html.stage-active {
   padding: 96px 0 104px;
 }
 
-/* 当首页 Stage 激活时，仅隐藏 Shell 外置的多余 Footer（已统一集成在最后一个版块内） */
-body.stage-active > #main ~ footer,
-body.stage-active > footer,
-body.stage-active > #main + footer {
-  display: none !important;
-}
-
 /* 顶部胶囊导航栏动画与样式 */
 .ts-header-wrap {
   pointer-events: none;
@@ -440,3 +433,42 @@ body.stage-active > #main + footer {
   text-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
 }
 
+
+/* 首页行业解决方案：切换行业时卡片轻微入场，减少内容瞬切。 */
+@keyframes industry-solution-enter {
+  from {
+    opacity: 0.35;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.industry-solution-card {
+  animation: industry-solution-enter 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .industry-solution-card {
+    animation: none;
+  }
+}
+
+/* 全局 a{color:inherit} 的优先级高于 text-white 工具类，CTA 需显式锁定白字。 */
+.industry-solution-cta {
+  color: #fff;
+}
+
+/* 轮播背景已还原素材原始亮度，文字可读性只能靠这层遮罩：
+   桌面端压暗左侧文案列并在 52% 处透明，移动端文案横跨整屏需全覆盖。 */
+.ts-hero-scrim-text {
+  background: linear-gradient(to right, rgba(4, 13, 26, .9) 0%, rgba(4, 13, 26, .74) 20%, rgba(4, 13, 26, .36) 38%, rgba(4, 13, 26, 0) 52%);
+}
+
+@media (max-width: 767px) {
+  .ts-hero-scrim-text {
+    background: linear-gradient(to right, rgba(4, 13, 26, .94) 0%, rgba(4, 13, 26, .9) 55%, rgba(4, 13, 26, .8) 100%);
+  }
+}

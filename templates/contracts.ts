@@ -3,11 +3,12 @@ import type {Product,Series,Application,Post,SiteSetting,ThemeConfig,SiteBuilder
 import type {SiteLocale} from '@/lib/locale'
 import type {Crumb} from '@/lib/category-chain'
 import type {SearchResults} from '@/lib/site-search'
+import type {LibraryDoc} from '@/lib/document-library'
 
 export type ProductQuery={category?:string;series?:string;q?:string;application?:string;capacity?:string;temperature?:string;page?:string}
 // 目录页只公开 public 资料的链接；request 资料给出标题与申请入口，文件名与 URL 一律不下发。
-export type CatalogDoc={id:number;title:string;version?:string|null;releasedAt?:string;distribution:'public'|'request';url?:string|null;summary?:string|null;products?:(number|string)[];series?:(number|string)[]}
-export type InquiryQuery={product?:string;application?:string;scenario?:string;scenarioTitle?:string;document?:string;documentTitle?:string;productId?:string}
+export type CatalogDoc={id:number;title:string;version?:string|null;releasedAt?:string;distribution:'public'|'request';url?:string|null;summary?:string|null;products?:(number|string)[];series?:(number|string)[];modelNumbers?:string[]}
+export type InquiryQuery={product?:string;application?:string;scenario?:string;scenarioTitle?:string;document?:string;documentTitle?:string;productId?:string;model?:string;intent?:string}
 export type CatalogMenuData = {
   series: Array<{
     id: number
@@ -59,8 +60,12 @@ export interface TemplatePages {
  News:ComponentType<{docs:Post[]}>
  Article:ComponentType<{d:Post;crumbs?:Crumb[]}>
  Inquiry:ComponentType<{q:InquiryQuery}>
+ // 可选：技术资料下载页（/documents）；未实现的模板由该路由重定向到参数选型表。
+ Documents?:ComponentType<{docs:LibraryDoc[]}>
  About:ComponentType<{settings?:SiteSetting}>
  Privacy:ComponentType
+ // 可选：Cookie 政策页（/cookie-policy）。canConfigure 表示本站确实配了投放 ID，页面才该给「Cookie 设置」入口。
+ CookiePolicy?:ComponentType<{canConfigure:boolean}>
 }
 export interface SiteTemplate {
  id:string

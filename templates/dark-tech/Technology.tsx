@@ -7,10 +7,9 @@ import { useI18n } from './i18n'
 export default function Technology({ settings }: { enabled?: boolean; settings?: SiteSetting }) {
   const { t, locale } = useI18n()
 
-  const posterUrl =
-    typeof settings?.technologyPoster === 'object' && settings.technologyPoster?.url
-      ? settings.technologyPoster.url
-      : '/images/tech-chip-exploded.png'
+  const poster =
+    typeof settings?.technologyPoster === 'object' ? settings.technologyPoster : undefined
+  const posterUrl = poster?.url || '/images/tech-chip-exploded.png'
 
   const heading =
     locale === 'zh'
@@ -74,22 +73,13 @@ export default function Technology({ settings }: { enabled?: boolean; settings?:
               <div className="relative flex-grow min-h-[320px] sm:min-h-[380px] lg:min-h-[420px] flex items-center justify-center p-6 sm:p-8">
                 <Image
                   src={posterUrl}
-                  alt={t('tech.blueprint', 'IC CHIP // ARCHITECTURAL BLUEPRINT')}
+                  // 媒体库的 alt 才是这张图的实际画面（按语种取），板块标题只作兜底。
+                  alt={poster?.alt || t('tech.blueprint', 'IC CHIP // ARCHITECTURAL BLUEPRINT')}
                   fill
                   className="object-contain"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   priority
                 />
-              </div>
-
-              {/* 底部蓝图数据条 */}
-              <div className="w-full px-5 py-4 border-t border-sky-900/40 flex justify-between items-center font-mono text-[10px] sm:text-xs uppercase tracking-[0.16em] bg-slate-950/60">
-                <span className="text-cyan-400 font-semibold">
-                  {t('tech.blueprint', 'IC CHIP // ARCHITECTURAL BLUEPRINT')}
-                </span>
-                <span className="text-slate-400">
-                  {t('tech.layer_count', '04 FUNCTIONAL LAYERS')}
-                </span>
               </div>
             </div>
           </div>

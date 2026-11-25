@@ -282,6 +282,8 @@
 
 .ps-model-part {
   overflow-wrap: anywhere;
+  /* 与已确认料号的 12px 行高等高，待确认占位不改变卡片高度 */
+  min-height: calc(12px * 1.35);
   color: #0877ef;
   font-family: var(--ps-mono);
   font-size: 12px;
@@ -301,6 +303,8 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  /* 预留两行，保证切换分类时卡片等高、热门区域尺寸不变 */
+  min-height: 2.9em;
   color: #40536f;
   font-size: 11px;
   font-weight: 600;
@@ -322,46 +326,12 @@
   color: #0877ef;
 }
 
-.ps-specs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  max-width: 470px;
-  margin: 20px 0;
-}
-
-.ps-spec {
-  min-height: 80px;
-  padding: 14px 15px;
-  border: 1px solid var(--ps-line);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.86);
-}
-
-.ps-spec label {
-  display: block;
-  margin-bottom: 9px;
-  color: #8798b5;
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-}
-
-.ps-spec strong {
-  display: block;
-  overflow-wrap: anywhere;
-  color: #0877ef;
-  font-family: var(--ps-mono);
-  font-size: 12.5px;
-  font-weight: 800;
-  line-height: 1.5;
-}
-
 .ps-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
+  margin-top: 20px;
 }
 
 .ps-btn {
@@ -1009,9 +979,6 @@
   .ps-intro { margin-bottom: 18px; font-size: 14px; line-height: 1.75; }
 
   .ps-search { max-width: none; }
-  .ps-specs { max-width: none; margin: 16px 0; }
-  .ps-spec { min-height: 74px; padding: 12px; }
-  .ps-spec strong { font-size: 11.5px; }
 
   .ps-popular { max-width: none; margin: 16px 0 4px; }
   .ps-popular-list { gap: 8px; }
@@ -1059,9 +1026,5 @@
 }
 
 @media (max-width: 380px) {
-  .ps-specs { gap: 8px; }
-  .ps-spec { padding: 11px 10px; }
-  .ps-spec label { font-size: 8.5px; }
-  .ps-spec strong { font-size: 10.5px; }
   .ps-series-count { display: none; }
 }

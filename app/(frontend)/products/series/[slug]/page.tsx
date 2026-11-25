@@ -1,9 +1,9 @@
 import {getSiteTemplate} from '@/lib/site-template'
 import {catalogBundle,documentsOfSeries,modelsOfSeries} from '@/lib/catalog-bundle'
 import {notFound,redirect} from 'next/navigation'
-import {pageMetadata} from '@/lib/seo'
+import {pageMetadata,publicOrigin,breadcrumbSchema,itemListSchema,jsonLD} from '@/lib/seo'
 import {getServerLocale} from '@/lib/locale'
-import {notFoundTitle,seriesTitle} from '@/lib/page-copy'
+import {breadcrumbLabels,notFoundTitle,seriesTitle} from '@/lib/page-copy'
 import type {Series} from '@/payload-types'
 
 const seriesOf = (lines: Series[], slug: string) => lines.find((line) => line.slug === slug)
@@ -32,5 +32,21 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
     return redirect(`/products/${first.slug}`)
   }
   const documents=documentsOfSeries(line,models,bundle)
-  return <View line={line} models={models} documents={documents}/>
+  const base=publicOrigin()
+  const labels=breadcrumbLabels(locale)
+  const title=seriesTitle(line.name,locale)
+  const path=`/products/series/${line.slug}`
+  /* 系列页既是一层导航节点，也是该系列型号的集合页，两个都声明。 */
+  const schema=base?[
+   breadcrumbSchema(base,[
+    {name:labels.home,path:'/'},
+    {name:labels.products,path:'/products'},
+    {name:title,path},
+   ]),
+   itemListSchema({base,path,name:title,items:models.map(model=>({name:model.name,path:`/products/${model.slug}`}))}),
+  ]:null
+  return <>
+   {schema?.map((item,index)=><script key={index} type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLD(item)}}/>)}
+   <View line={line} models={models} documents={documents}/>
+  </>
 }

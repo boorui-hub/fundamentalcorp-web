@@ -11,11 +11,10 @@ import type { TemplatePages } from '../contracts'
 import Hero from './Hero'
 import ThundersoftStats from './ThundersoftStats'
 import ProductMatrixCenter from './ProductMatrixCenter'
-import ThundersoftSolutions from './ThundersoftSolutions'
+import IndustrySolutions from './IndustrySolutions'
 import GlobalPresence from './GlobalPresence'
 import Stage, { type StagePanel } from './Stage'
-import { Footer } from './Chrome'
-import { blockSettings, type PageBlock } from '@/lib/builder'
+import { blockSettings, builderLeadPayload, selectBuilderRows, type PageBlock } from '@/lib/builder'
 import { useI18n, NEWS_CATEGORY_KEYS } from './i18n'
 import './home.css'
 
@@ -214,7 +213,7 @@ export default function Home(props: ComponentProps<TemplatePages['Home']>) {
       />
     ),
     applications: (
-      <ThundersoftSolutions key="solutions-showcase" applications={applications} products={products} />
+      <IndustrySolutions key="solutions-showcase" applications={applications} />
     ),
     technology: <Technology key="tech-section" settings={settings} enabled={theme.enable3D !== false} />,
     process: (
@@ -364,15 +363,8 @@ export default function Home(props: ComponentProps<TemplatePages['Home']>) {
     faq: <FaqSection key="faq-section" />,
     globalPresence: <GlobalPresence key="global-presence" />,
     cta: (
-      <Footer
-        brand={locale === 'zh' ? settings.brandName || '芯存科技' : 'IC Storage'}
-        tagline={settings.tagline || undefined}
-        email={settings.contactEmail}
-        phone={settings.phone}
-        address={settings.address}
-        catalogMenu={props.catalogMenu}
-        compact={true}
-        ctaBanner={
+      <section className="relative z-10 w-full border-b border-white/[0.08] bg-gradient-to-br from-[#0A1F44] via-[#0A1F44] to-[#061A3D] text-white">
+        <div className="container mx-auto px-4 sm:px-6 max-w-7xl py-16 lg:py-20">
           <div className="relative w-full flex flex-col md:flex-row md:items-center justify-between gap-6 lg:gap-10">
             <div className="flex-1 max-w-3xl text-left">
               <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan-400/70 mb-4 block">
@@ -393,8 +385,8 @@ export default function Home(props: ComponentProps<TemplatePages['Home']>) {
               <ArrowUpRight size={18} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </div>
-        }
-      />
+        </div>
+      </section>
     )
   }
 
@@ -404,7 +396,7 @@ export default function Home(props: ComponentProps<TemplatePages['Home']>) {
     if (b.blockType === 'featureGrid') {
       const fb = b as any
       const features = fb.features && Array.isArray(fb.features) && fb.features.length > 0 ? fb.features : [
-        { icon: 'Cpu', badge: '车规级标准', title: 'AEC-Q100 Grade 2 严苛可靠性', description: '-40°C~+105°C 工业极端宽温测试，抗震与电气浪涌双重保障。' },
+        { icon: 'Cpu', badge: '宽温等级', title: '-40°C~+105°C 车规宽温型号', description: '按型号标注工作温度区间，抗震与浪涌等应力项可在参数表逐项核对。' },
         { icon: 'ShieldCheck', badge: '断电保护', title: '自研固件与硬件级 PLP 算法', description: '瞬时掉电保护机制，确保关键寄存器与用户数据零丢失。' },
         { icon: 'Zap', badge: '极速吞吐', title: 'UFS 3.1 顺序读取 2100MB/s', description: '高带宽低时延，专为边缘 AI 推理与智能座舱多屏并发优化。' },
         { icon: 'Award', badge: '长期供货', title: '10~15年长生命周期原厂支持', description: '锁定 BOM 管理与晶圆战略储备，消除产品中途改型风险。' }
@@ -454,13 +446,10 @@ export default function Home(props: ComponentProps<TemplatePages['Home']>) {
 
     if (b.blockType === 'productGrid') {
       const pb = b as any
-      const categoryFilter = pb.dataSourceCategory || 'all'
-      const limit = Number(pb.dataSourceLimit) || 6
-      const filteredProducts = (products || []).filter((p: any) => {
-        if (categoryFilter === 'all') return true
-        const cat = (p.category || '').toLowerCase()
-        return cat.includes(categoryFilter.toLowerCase())
-      }).slice(0, limit)
+      const rows=selectBuilderRows({products,applications,news},pb)
+      const collection=pb.dataSourceCollection||'products'
+      const collectionLabel=collection==='applications'?pick('行业方案','Applications','Giải pháp'):collection==='posts'?pick('技术文章','Insights','Bài viết'):pick('产品','Products','Sản phẩm')
+      const collectionHref=collection==='applications'?'/applications':collection==='posts'?'/blog':'/products'
 
       return (
         <div key={b.id || 'product-grid'} className="min-h-full w-full flex flex-col justify-center items-center py-16 bg-[#060D1A] text-white relative">
@@ -468,47 +457,49 @@ export default function Home(props: ComponentProps<TemplatePages['Home']>) {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
               <div>
                 <span className="text-xs font-bold text-[#f37021] tracking-widest uppercase mb-2 block" data-builder-field="subtitle">
-                  DATA-DRIVEN PRODUCTS · 动态产品数据
+                  {collectionLabel} · DYNAMIC DATA
                 </span>
                 <h2 className="text-3xl font-extrabold text-white" data-builder-field="title">
-                  {b.title || '选型产品库与实时芯片规格'}
+                  {b.title || collectionLabel}
                 </h2>
                 <p className="text-xs sm:text-sm text-gray-400 mt-2" data-builder-field="text">
-                  {b.text || `当前绑定的数据分类：${categoryFilter.toUpperCase()}（共拉取 ${filteredProducts.length} 款实时产品）`}
+                  {b.text || pick(`当前展示 ${rows.length} 条${collectionLabel}数据。`,`Showing ${rows.length} ${collectionLabel.toLowerCase()} from the selected source.`,`Đang hiển thị ${rows.length} mục ${collectionLabel.toLowerCase()} từ nguồn đã chọn.`)}
                 </p>
               </div>
-              <Link href="/products" data-builder-field="dataSourceCategory" className="inline-flex items-center gap-2 text-sm text-[#f37021] hover:underline">
-                <span>进入产品中心完整库</span>
+              <Link href={collectionHref} data-builder-field="dataSourceCategory" className="inline-flex items-center gap-2 text-sm text-[#f37021] hover:underline">
+                <span>{pick(`查看全部${collectionLabel}`,`View all ${collectionLabel.toLowerCase()}`,`Xem tất cả ${collectionLabel.toLowerCase()}`)}</span>
                 <ArrowRight size={14} />
               </Link>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredProducts.map((p: any) => (
+            {rows.length===0?<div className="rounded-xl border border-dashed border-white/15 px-6 py-14 text-center">
+              <p className="text-sm text-gray-300">{pick('所选数据源暂无已发布内容，请调整分类或数据源。','No published content matches this source. Choose another category or source.','Nguồn đã chọn chưa có nội dung đã xuất bản. Hãy chọn nguồn hoặc danh mục khác.')}</p>
+              <Link href={collectionHref} className="mt-4 inline-flex min-h-11 items-center text-sm text-[#f37021] hover:underline">{pick(`浏览${collectionLabel}`,`Browse ${collectionLabel.toLowerCase()}`,`Xem ${collectionLabel.toLowerCase()}`)}</Link>
+            </div>:<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {rows.map((row) => (
                 <Link
-                  key={p.id || p.slug}
-                  href={`/products/${p.slug}`}
-                  data-builder-field="dataSourceCategory"
+                  key={`${row.href}-${row.id}`}
+                  href={row.href}
+                  data-builder-field="dataSourceCollection"
                   className="p-6 rounded-xl bg-white/[0.02] border border-white/10 hover:border-[#f37021] transition-all flex flex-col justify-between group"
                 >
                   <div>
                     <div className="flex items-center justify-between text-xs text-white/50 mb-3">
-                      <span className="font-mono uppercase tracking-wider">{p.category || 'EMBEDDED'}</span>
-                      <span className="text-[#f37021] font-semibold">车规/工规</span>
+                      <span className="font-mono uppercase tracking-wider">{row.category}</span>
                     </div>
                     <h3 className="text-xl font-bold text-white group-hover:text-[#f37021] transition-colors mb-2">
-                      {p.name}
+                      {row.title}
                     </h3>
-                    <p className="text-xs text-gray-400 line-clamp-2 leading-relaxed mb-4">
-                      {p.description || p.summary || '高速低功耗工业级存储芯片，稳定支持极端工作温区与复杂总线拓扑。'}
-                    </p>
+                    {row.text&&<p className="text-xs text-gray-400 line-clamp-2 leading-relaxed mb-4">
+                      {row.text}
+                    </p>}
                   </div>
                   <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-white/70">
-                    <span>规格书 Datasheet ↗</span>
+                    <span>{pick('查看详情','View details','Xem chi tiết')}</span>
                     <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </div>
                 </Link>
               ))}
-            </div>
+            </div>}
           </div>
         </div>
       )
@@ -516,7 +507,7 @@ export default function Home(props: ComponentProps<TemplatePages['Home']>) {
 
     if (b.blockType === 'marquee') {
       const mb = b as any
-      const text = mb.marqueeText || 'AEC-Q100 Grade 2 认证 · ISO 26262 ASIL-D 流程 · -40°C~+105°C 工业宽温 · 100% 高低温全检出厂 · 10~15年长期供货保障'
+      const text = mb.marqueeText || '-40°C~+105°C 宽温等级 · JEDEC eMMC 5.1 / UFS 2.2 接口 · 按型号提供已确认参数 · 支持长期供货与料号锁定询价'
       return (
         <div key={b.id || 'marquee'} data-builder-field="marqueeText" className="w-full py-6 bg-black border-y border-neutral-900 text-white overflow-hidden relative select-none">
           <div className="flex items-center gap-12 whitespace-nowrap animate-marquee">
@@ -550,14 +541,13 @@ export default function Home(props: ComponentProps<TemplatePages['Home']>) {
                 onSubmit={async (e) => {
                   e.preventDefault()
                   const form = e.currentTarget
-                  const data = Object.fromEntries(new FormData(form))
+                  const data = builderLeadPayload(new FormData(form),lb)
                   try {
                     const res = await fetch('/api/lead', {
                       method: 'POST',
                       headers: { 'Content-Type': 'application/json' },
                       body: JSON.stringify({
                         ...data,
-                        consent: true,
                         submissionId: crypto.randomUUID(),
                         utmSource: 'builder_lead_form'
                       })
@@ -574,10 +564,10 @@ export default function Home(props: ComponentProps<TemplatePages['Home']>) {
                   }
                 }}
               >
-                <div>
-                  <label className="block text-xs font-semibold text-white/80 mb-1.5">公司名称 *</label>
-                  <input required name="companyName" placeholder="例如：某某科技有限公司" className="w-full px-3.5 py-2.5 rounded-lg bg-black/50 border border-white/20 text-white text-sm focus:border-[#f37021] focus:outline-none" />
-                </div>
+                {lb.showCompany!==false&&<div>
+                  <label className="block text-xs font-semibold text-white/80 mb-1.5">{pick('公司名称 *','Company *','Công ty *')}</label>
+                  <input required minLength={2} maxLength={120} name="companyName" placeholder={pick('例如：某某科技有限公司','e.g. Acme Robotics','Ví dụ: Công ty Robot')} className="w-full px-3.5 py-2.5 rounded-lg bg-black/50 border border-white/20 text-white text-sm focus:border-[#f37021] focus:outline-none" />
+                </div>}
                 <div>
                   <label className="block text-xs font-semibold text-white/80 mb-1.5">联系人姓名 *</label>
                   <input required name="contactName" placeholder="您的姓名" className="w-full px-3.5 py-2.5 rounded-lg bg-black/50 border border-white/20 text-white text-sm focus:border-[#f37021] focus:outline-none" />
@@ -590,10 +580,28 @@ export default function Home(props: ComponentProps<TemplatePages['Home']>) {
                   <label className="block text-xs font-semibold text-white/80 mb-1.5">联系电话 / 微信</label>
                   <input name="phone" placeholder="选填，方便技术专员即时联络" className="w-full px-3.5 py-2.5 rounded-lg bg-black/50 border border-white/20 text-white text-sm focus:border-[#f37021] focus:outline-none" />
                 </div>
+                {lb.showApplication!==false&&<div>
+                  <label className="block text-xs font-semibold text-white/80 mb-1.5">{pick('应用领域 *','Application *','Lĩnh vực *')}</label>
+                  <select required name="application" className="w-full px-3.5 py-2.5 rounded-lg bg-black/50 border border-white/20 text-white text-sm focus:border-[#f37021] focus:outline-none">
+                    <option value="automotive">{pick('汽车电子','Automotive','Ô tô')}</option>
+                    <option value="industrial">{pick('工业控制','Industrial','Công nghiệp')}</option>
+                    <option value="security">{pick('安防监控','Security','An ninh')}</option>
+                    <option value="medical">{pick('医疗设备','Medical','Y tế')}</option>
+                    <option value="consumer">{pick('消费电子','Consumer','Tiêu dùng')}</option>
+                  </select>
+                </div>}
+                {lb.showEstimatedVolume!==false&&<div>
+                  <label className="block text-xs font-semibold text-white/80 mb-1.5">{pick('预计采购规模','Estimated volume','Sản lượng dự kiến')}</label>
+                  <input name="estimatedVolume" maxLength={80} placeholder={pick('选填，如 10,000 件/年','Optional, e.g. 10,000 units/year','Không bắt buộc, ví dụ 10.000/năm')} className="w-full px-3.5 py-2.5 rounded-lg bg-black/50 border border-white/20 text-white text-sm focus:border-[#f37021] focus:outline-none" />
+                </div>}
                 <div className="md:col-span-2">
-                  <label className="block text-xs font-semibold text-white/80 mb-1.5">应用场景与需求芯片规格</label>
-                  <textarea name="requirement" rows={3} placeholder="请描述您的目标主控芯片、所需存储容量（如 eMMC 32GB、LPDDR4X 4GB）、工作环境温区等..." className="w-full px-3.5 py-2.5 rounded-lg bg-black/50 border border-white/20 text-white text-sm focus:border-[#f37021] focus:outline-none" />
+                  <label className="block text-xs font-semibold text-white/80 mb-1.5">{pick('项目需求 *','Requirements *','Yêu cầu *')}</label>
+                  <textarea required minLength={10} maxLength={5000} name="requirement" rows={3} placeholder={pick('请描述目标主控、存储容量、接口与工作温度等需求（至少 10 个字）。','Describe the host platform, capacity, interface and operating temperature (at least 10 characters).','Mô tả nền tảng, dung lượng, giao tiếp và nhiệt độ (ít nhất 10 ký tự).')} className="w-full px-3.5 py-2.5 rounded-lg bg-black/50 border border-white/20 text-white text-sm focus:border-[#f37021] focus:outline-none" />
                 </div>
+                <label className="md:col-span-2 flex items-start gap-2 text-xs leading-5 text-gray-300">
+                  <input required type="checkbox" name="consent" className="mt-1 accent-[#f37021]"/>
+                  <span>{pick('我同意所提交信息用于处理本次询盘，详见','I agree that this information may be used to process this inquiry. See the ','Tôi đồng ý sử dụng thông tin này để xử lý yêu cầu. Xem ')}<Link href="/privacy" target="_blank" rel="noreferrer" className="text-[#f37021] underline">{pick('隐私政策','Privacy Policy','Chính sách bảo mật')}</Link>。</span>
+                </label>
                 <div className="md:col-span-2 pt-2">
                   <button type="submit" className="w-full py-3 rounded-lg bg-[#f37021] hover:bg-[#d65f1a] text-white font-bold text-sm transition-all shadow-lg shadow-orange-500/20">
                     立即提交评估需求

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import type {SiteBuilder} from '@/payload-types'
 import type {CatalogMenuData} from '../contracts'
 import {NavigationItems} from '@/components/builder/NavigationItems'
+import {consentCopy} from '@/lib/consent-copy'
 import {useEffect,useRef,useState} from 'react'
 import {usePathname} from 'next/navigation'
 import {
@@ -131,13 +132,13 @@ export function Header({
           titleEn: s.name,
           titleVi: s.name,
           subtitle: s.description || (s.category === 'eMMC' ? '工业级/车规级 eMMC 5.1 / 4GB~256GB' : s.category === 'UFS' ? 'UFS 2.2 / 3.1 / 读写达 2100MB/s' : s.category === 'LPDDR' ? '低功耗 DRAM / 16~64Gbit' : '穿戴设备用 ePOP 集成存储'),
-          subtitleEn: s.category === 'eMMC' ? 'AEC-Q100 / 4GB~256GB' : s.category === 'UFS' ? 'UFS 2.2 / 3.1 / High Speed' : s.category === 'LPDDR' ? 'LPDDR4x / LPDDR5' : 'ePOP SiP for wearables',
+          subtitleEn: s.category === 'eMMC' ? 'eMMC 5.1 / 4GB~256GB' : s.category === 'UFS' ? 'UFS 2.2 / 3.1 / High Speed' : s.category === 'LPDDR' ? 'LPDDR4x / LPDDR5' : 'ePOP SiP for wearables',
           href: `/products?category=${encodeURIComponent(s.slug || s.category)}`,
           badge: s.category === 'eMMC' ? '主流' : s.category === 'UFS' ? '高速' : s.category === 'LPDDR' ? '内存' : 'SiP'
         })),
       ].slice(0, 6)
     : [
-        { title: 'eMMC', subtitle: '工业级/车规级 eMMC 5.1 / 4GB~256GB', subtitleEn: 'AEC-Q100 / 4GB~256GB', href: '/products?category=emmc', badge: '主流' },
+        { title: 'eMMC', subtitle: '工业级/车规级 eMMC 5.1 / 4GB~256GB', subtitleEn: 'eMMC 5.1 / 4GB~256GB', href: '/products?category=emmc', badge: '主流' },
         { title: 'UFS', subtitle: 'UFS 2.2 / 3.1 / 读写达 2100MB/s', subtitleEn: 'UFS 2.2 / 3.1 / High Speed', href: '/products?category=ufs', badge: '高速' },
         { title: 'ePOP', subtitle: '贴片 CPU 上的超紧凑穿戴封装', subtitleEn: 'Ultra-compact Package', href: '/products?category=epop' }
       ]
@@ -154,7 +155,7 @@ export function Header({
         badge: app.industry ? app.industry.toUpperCase() : undefined
       }))
     : [
-        { title: '汽车电子', titleEn: 'Automotive', subtitle: '智能座舱、ADAS、T-BOX 与行车记录仪', subtitleEn: 'Cockpit, ADAS & T-BOX', href: '/applications/smart-car', badge: 'AEC-Q100' },
+        { title: '汽车电子', titleEn: 'Automotive', subtitle: '智能座舱、ADAS、T-BOX 与行车记录仪', subtitleEn: 'Cockpit, ADAS & T-BOX', href: '/applications/smart-car', badge: '宽温' },
         { title: 'AI 与边缘计算', titleEn: 'AI & Edge Computing', subtitle: '边缘推理盒、机器视觉加速与边缘服务器', subtitleEn: 'Edge AI & Machine Vision', href: '/applications/industrial-pc' },
         { title: '工业控制', titleEn: 'Industrial Automation', subtitle: 'PLC、工控机、HMI 人机交互与电力监测', subtitleEn: 'PLC, IPC & Power Grid', href: '/applications/industrial-pc' },
         { title: '智能终端', titleEn: 'Smart Terminals', subtitle: '手持终端、移动扫码、智慧商显平板', subtitleEn: 'Handheld & Commercial Display', href: '/applications/tablet' },
@@ -215,10 +216,10 @@ export function Header({
             title: '产品规格书下载',
             titleEn: 'Datasheet Center',
             titleVi: 'Tải Datasheet',
-            subtitle: '全系列官方 Datasheet 与封装引脚图纸',
-            subtitleEn: 'Official Datasheets & Drawings',
-            subtitleVi: 'Tài liệu thông số & bản vẽ đóng gói',
-            href: '/products',
+            subtitle: '官方产品手册、选型指南与系列单页 PDF',
+            subtitleEn: 'Official catalogues, selection guides and product flyers',
+            subtitleVi: 'Catalogue, hướng dẫn lựa chọn & tài liệu giới thiệu',
+            href: '/documents',
             icon: DownloadCloud
           },
           {
@@ -252,17 +253,20 @@ export function Header({
     },
     {
       id: 'tech_support',
-      label: t('nav.tech_support', '技术与支持'),
-      labelEn: 'Tech & Support',
-      labelVi: 'Kỹ thuật & Hỗ trợ',
+      label: t('nav.tech_support', '技术支持'),
+      labelEn: 'Tech Support',
+      labelVi: 'Hỗ trợ kỹ thuật',
       href: '/#technology',
       stageId: 'technology',
       type: 'dropdown',
       dropdownItems: [
         { title: '选型指导', titleEn: 'Selection Guide', subtitle: '基于主控芯片平台与环境工况快速评估匹配', subtitleEn: 'SoC Platform & Temp Matching', href: '/#process', stageId: 'process' },
+        { title: '规格书与技术资料', titleEn: 'Datasheets & Documents', subtitle: '官方产品总览、选型指南与系列单页 PDF 直接下载', subtitleEn: 'Official catalogues, selection guides and product flyers', href: '/documents' },
         { title: '硬件设计', titleEn: 'Hardware Design', subtitle: '封装走线阻抗匹配、电源滤波与信号完整性', subtitleEn: 'PCB Routing & Signal Integrity', href: '/#technology', stageId: 'technology' },
         { title: '驱动与固件支持', titleEn: 'Firmware & Drivers', subtitle: '自研 FTL 掉电保护、坏块平衡与主控固件优化', subtitleEn: 'Custom FTL & Power-loss Protection', href: '/#technology', stageId: 'technology' },
         { title: '兼容性测试', titleEn: 'Compatibility Testing', subtitle: '主流工业与车规芯片平台交叉验证与实测报告', subtitleEn: 'Cross-platform Validation', href: '/#process', stageId: 'process' },
+        { title: '应用笔记与白皮书', titleEn: 'App Notes & Whitepapers', subtitle: '硬件设计参考、走线建议与掉电保护架构评测', subtitleEn: 'Reference Designs, Power-Loss & Reliability', href: '/blog' },
+        { title: '技术文章与案例', titleEn: 'Articles & Case Studies', subtitle: '协议标准、寿命算法选型实战与标杆客户落地实测', subtitleEn: 'Protocol Insights & Field Validations', href: '/blog' },
         { title: '故障排查', titleEn: 'Troubleshooting', subtitle: '芯片失效分析、异常日志抓取与 FAE 现场排查', subtitleEn: 'Failure Analysis & Field Support', href: '/inquiry?topic=troubleshooting' },
         { title: 'RMA 服务', titleEn: 'RMA Services', subtitle: '原厂返修返检售后闭环与 8D 根本原因分析', subtitleEn: '8D Root-cause Analysis & RMA', href: '/inquiry?topic=rma' },
         { title: '常见问题与 FAQ', titleEn: 'Procurement FAQ', subtitle: '起订量 MOQ、样品申请、交期与原厂质保问答', subtitleEn: 'MOQ, Samples, Lead Times & Warranty', href: '/#faq', stageId: 'faq' }
@@ -273,27 +277,6 @@ export function Header({
         labelVi: 'Tìm hiểu quy trình kiểm thử kỹ thuật',
         href: '/#process',
         stageId: 'process'
-      }
-    },
-    {
-      id: 'resources',
-      label: t('nav.resources', '技术资源'),
-      labelEn: 'Resources',
-      labelVi: 'Tài nguyên',
-      href: '/blog',
-      type: 'dropdown',
-      dropdownItems: [
-        { title: '数据手册', titleEn: 'Datasheets', subtitle: '全系列官方芯片 Datasheet 与 PIN 引脚图', subtitleEn: 'Technical Specifications & Pinouts', href: '/products' },
-        { title: '应用笔记', titleEn: 'Application Notes', subtitle: '硬件设计参考、走线建议与固件适配指南', subtitleEn: 'Reference Designs & Firmware Notes', href: '/blog' },
-        { title: '技术白皮书', titleEn: 'Whitepapers', subtitle: '自研掉电保护技术架构与高低温耐久评测报告', subtitleEn: 'Power-Loss & Reliability Architecture', href: '/blog' },
-        { title: '技术文章', titleEn: 'Technical Articles', subtitle: '嵌入式存储协议标准、寿命算法与选型实战分析', subtitleEn: 'Protocol Insights & Selection Guides', href: '/blog' },
-        { title: '应用案例', titleEn: 'Case Studies', subtitle: '新能源汽车与工业物联标杆客户落地实测', subtitleEn: 'Customer Success & Field Validations', href: '/applications' }
-      ],
-      quickLink: {
-        label: '访问芯存官方博客与深度洞察',
-        labelEn: 'Visit IC Storage Blog & Insights',
-        labelVi: 'Khám phá blog & bài viết chuyên sâu',
-        href: '/blog'
       }
     },
     {
@@ -310,8 +293,7 @@ export function Header({
   const NAV_LABEL_MAP: Record<string, { en: string; vi: string }> = {
     '产品中心': { en: 'Products', vi: 'Sản phẩm' },
     '行业解决方案': { en: 'Solutions', vi: 'Giải pháp' },
-    '技术与支持': { en: 'Tech & Support', vi: 'Kỹ thuật & Hỗ trợ' },
-    '技术资源': { en: 'Resources', vi: 'Tài nguyên' },
+    '技术支持': { en: 'Tech Support', vi: 'Hỗ trợ kỹ thuật' },
     '关于我们': { en: 'About Us', vi: 'Về chúng tôi' },
     '联系工程师': { en: 'Contact FAE', vi: 'Liên hệ FAE' },
     '搜索': { en: 'Search', vi: 'Tìm kiếm' }
@@ -333,7 +315,7 @@ export function Header({
         const fallback = navItems[idx] || navItems.find((t) => t.label === m.label) || navItems.find((t) => t.id === m.label.toLowerCase())
         const id = fallback?.id || `menu_${idx}`
         const href = m.url || fallback?.href || '/'
-        const stageId = href.startsWith('/#') ? href.replace('/#', '') : fallback?.stageId
+        const stageId = href.startsWith('/#') ? href.replace('/#', '') : undefined
         const dropdownItems: SubLink[] = (m.children && m.children.length > 0)
           ? m.children.map((c) => ({
               title: c.label,
@@ -409,20 +391,20 @@ export function Header({
     const col4Items = locale === 'en'
       ? [
           { name: 'Interactive Parametric Matrix ↗', href: '/#products', stageId: 'products' },
-          { name: 'Official Datasheets (PDFs) ↗', href: '/products' },
+          { name: 'Official Datasheets (PDFs) ↗', href: '/documents' },
           { name: 'Free Engineering Samples Request ↗', href: '/inquiry?topic=sample' },
           { name: 'Pinout & Package Drawings ↗', href: '/products' }
         ]
       : locale === 'vi'
       ? [
           { name: 'Ma trận chọn sản phẩm tương tác ↗', href: '/#products', stageId: 'products' },
-          { name: 'Tài liệu thông số kỹ thuật (Datasheets) ↗', href: '/products' },
+          { name: 'Tài liệu thông số kỹ thuật (Datasheets) ↗', href: '/documents' },
           { name: 'Đăng ký mẫu kỹ thuật miễn phí ↗', href: '/inquiry?topic=sample' },
           { name: 'Sơ đồ chân & Bản vẽ đóng gói ↗', href: '/products' }
         ]
       : [
           { name: '交互式产品选型矩阵 ↗', href: '/#products', stageId: 'products' },
-          { name: '官方产品规格书 (Datasheets) ↗', href: '/products' },
+          { name: '官方产品规格书 (Datasheets) ↗', href: '/documents' },
           { name: '免费工程样品申请 ↗', href: '/inquiry?topic=sample' },
           { name: '芯片引脚定义与封装图纸 ↗', href: '/products' }
         ]
@@ -479,7 +461,7 @@ export function Header({
     if (locale === 'en') {
       return {
         col1: [
-          { name: 'Automotive Electronics (AEC-Q100)', href: '/applications/smart-car' },
+          { name: 'Automotive Electronics', href: '/applications/smart-car' },
           { name: 'Smart Cockpit & Advanced ADAS', href: '/applications/smart-car' },
           { name: 'AI & Edge Computing Servers', href: '/applications/industrial-pc' },
           { name: 'Machine Vision & Industrial AI', href: '/applications/industrial-pc' },
@@ -503,7 +485,7 @@ export function Header({
     if (locale === 'vi') {
       return {
         col1: [
-          { name: 'Điện tử ô tô (AEC-Q100 Grade 2)', href: '/applications/smart-car' },
+          { name: 'Điện tử ô tô', href: '/applications/smart-car' },
           { name: 'Khoang lái thông minh & ADAS cao cấp', href: '/applications/smart-car' },
           { name: 'Máy chủ AI & Điện toán biên', href: '/applications/industrial-pc' },
           { name: 'Thị giác máy & Tăng tốc AI công nghiệp', href: '/applications/industrial-pc' },
@@ -526,7 +508,7 @@ export function Header({
     }
     return {
       col1: [
-        { name: '汽车电子 (AEC-Q100 Grade 2)', href: '/applications/smart-car' },
+        { name: '汽车电子', href: '/applications/smart-car' },
         { name: '智能座舱与高阶 ADAS 方案', href: '/applications/smart-car' },
         { name: 'AI 与边缘计算服务器', href: '/applications/industrial-pc' },
         { name: '机器视觉与工业推理加速', href: '/applications/industrial-pc' },
@@ -611,73 +593,6 @@ export function Header({
         { name: '全流程工程闭环验证 ↗', href: '/#process', stageId: 'process' },
         { name: '提交技术支持工单 ↗', href: '/inquiry' },
         { name: '48小时快速工程响应 ↗', href: '/inquiry' }
-      ]
-    }
-  }
-
-  const getMegaResourcesData = () => {
-    if (locale === 'en') {
-      return {
-        col1: [
-          { name: 'Official Datasheets (PDFs)', href: '/products' },
-          { name: 'Hardware Reference Designs & Notes', href: '/blog' },
-          { name: 'Core Technology Whitepapers', href: '/blog' },
-          { name: 'Package Drawings & Land Patterns', href: '/products' }
-        ],
-        col2: [
-          { name: 'Industry Insights & Tech Articles', href: '/blog' },
-          { name: 'Client Case Studies', href: '/applications' },
-          { name: 'Storage Protocol Evolution Analysis', href: '/blog' },
-          { name: 'Engineering Tech Blog', href: '/blog' }
-        ],
-        col3Title: 'Technical Resources Hub',
-        col3: [
-          { name: 'Visit Engineering Blog ↗', href: '/blog' },
-          { name: 'Download Full Product Briefs ↗', href: '/products' },
-          { name: 'Subscribe to Tech Newsletter ↗', href: '/blog' }
-        ]
-      }
-    }
-    if (locale === 'vi') {
-      return {
-        col1: [
-          { name: 'Tài liệu thông số kỹ thuật (Datasheets)', href: '/products' },
-          { name: 'Thiết kế tham chiếu & Ghi chú ứng dụng', href: '/blog' },
-          { name: 'Sách trắng công nghệ cốt lõi', href: '/blog' },
-          { name: 'Bản vẽ đóng gói & Khuyến nghị chân hàn', href: '/products' }
-        ],
-        col2: [
-          { name: 'Bài viết kỹ thuật & Xu hướng ngành', href: '/blog' },
-          { name: 'Các trường hợp ứng dụng thực tế', href: '/applications' },
-          { name: 'Phân tích tiến trình chuẩn giao thức', href: '/blog' },
-          { name: 'Chuyên mục Blog kỹ thuật chính thức', href: '/blog' }
-        ],
-        col3Title: 'Cổng tài nguyên kỹ thuật',
-        col3: [
-          { name: 'Truy cập Blog kỹ thuật chính thức ↗', href: '/blog' },
-          { name: 'Tải toàn bộ tài liệu thông số ↗', href: '/products' },
-          { name: 'Đăng ký nhận bản tin công nghệ ↗', href: '/blog' }
-        ]
-      }
-    }
-    return {
-      col1: [
-        { name: '数据手册 (Datasheets)', href: '/products' },
-        { name: '硬件参考设计与应用笔记', href: '/blog' },
-        { name: '核心技术白皮书 (Whitepapers)', href: '/blog' },
-        { name: '封装图纸与焊盘推荐规范', href: '/products' }
-      ],
-      col2: [
-        { name: '行业技术文章 (Tech Insights)', href: '/blog' },
-        { name: '客户应用案例 (Case Studies)', href: '/applications' },
-        { name: '嵌入式存储协议标准演进分析', href: '/blog' },
-        { name: '官方技术博客专栏', href: '/blog' }
-      ],
-      col3Title: '技术资源通道',
-      col3: [
-        { name: '访问官方博客专栏 ↗', href: '/blog' },
-        { name: '下载全系列官方规格书 ↗', href: '/products' },
-        { name: '订阅芯存最新技术快讯 ↗', href: '/blog' }
       ]
     }
   }
@@ -795,13 +710,6 @@ export function Header({
       return {
         groups: [{ items: capLinks(d.col1) }, { items: capLinks(d.col2) }],
         more: moreLink('提交技术支持工单 →', 'Open a support ticket →', 'Gửi yêu cầu hỗ trợ →', '/inquiry')
-      }
-    }
-    if (item.id === 'resources') {
-      const d = getMegaResourcesData()
-      return {
-        groups: [{ items: capLinks(d.col1) }, { items: capLinks(d.col2) }],
-        more: moreLink('浏览全部技术资源 →', 'Browse all resources →', 'Xem toàn bộ tài nguyên →', '/blog')
       }
     }
     if (item.id === 'about') {
@@ -1145,9 +1053,9 @@ export function Header({
 export function Footer({
   brand='芯存科技',
   tagline='面向智能汽车、工业控制与智能终端的高可靠嵌入式存储架构。',
-  email='biz@thundersoft.com',
-  phone='(+86) 010-62662686',
-  address='北京市海淀区中关村技术创新中心',
+  email,
+  phone,
+  address,
   compact=false,
   ctaBanner,
   catalogMenu
@@ -1171,41 +1079,33 @@ export function Footer({
     if(!video) return
     video.muted = true
     video.defaultMuted = true
-    const tryPlay = () => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let inView = false
+    let loaded = false
+    const syncPlayback = () => {
+      const saveData = (navigator as Navigator & {connection?: {saveData?: boolean}}).connection?.saveData
+      if (!inView || reducedMotion.matches || saveData) {
+        video.pause()
+        return
+      }
+      if (!loaded && video.dataset.src) {
+        video.src = video.dataset.src
+        video.load()
+        loaded = true
+      }
       video.play().catch(()=>{})
     }
-    tryPlay()
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        tryPlay()
-      } else {
-        video.pause()
-      }
-    }, { rootMargin: '200px' })
+      inView = entry.isIntersecting
+      syncPlayback()
+    }, {rootMargin: '0px', threshold: 0.01})
     observer.observe(video)
-
-    const onUserInteract = () => {
-      tryPlay()
-      window.removeEventListener('scroll', onUserInteract)
-      window.removeEventListener('click', onUserInteract)
-      window.removeEventListener('touchstart', onUserInteract)
-    }
-    window.addEventListener('scroll', onUserInteract, { passive: true })
-    window.addEventListener('click', onUserInteract, { passive: true })
-    const handleStageActive = (e: Event) => {
-      const detail = (e as CustomEvent).detail
-      if (detail?.id === 'footer') {
-        tryPlay()
-      }
-    }
-    window.addEventListener('stage:active', handleStageActive)
+    reducedMotion.addEventListener('change', syncPlayback)
 
     return () => {
       observer.disconnect()
-      window.removeEventListener('scroll', onUserInteract)
-      window.removeEventListener('click', onUserInteract)
-      window.removeEventListener('touchstart', onUserInteract)
-      window.removeEventListener('stage:active', handleStageActive)
+      reducedMotion.removeEventListener('change', syncPlayback)
+      video.pause()
     }
   },[])
 
@@ -1253,7 +1153,8 @@ export function Footer({
     {label: t('footer.sol_edge'), href: '/applications/ai-edge'},
     {label: t('footer.sol_net'), href: '/applications/networking'}
   ]
-  const engineerLinks = [
+  const supportLinks = [
+    {label: t('footer.doc_download', '规格书下载'), href: '/documents'},
     {label: t('footer.eng_service', '售后'), href: '/inquiry?topic=aftersales'},
     {label: t('footer.eng_consult', '选型与技术咨询'), href: '/inquiry?topic=consult'},
     {label: t('footer.eng_sample', '工程样品申请'), href: '/inquiry?topic=sample'},
@@ -1271,15 +1172,13 @@ export function Footer({
         ref={videoRef}
         id="footer-bg-video"
         className="absolute inset-0 h-full w-full object-cover pointer-events-none"
-        data-src="https://t-web.oss-cn-beijing.aliyuncs.com/ts-cn/thunderworld-2026/videos/footer-bg.mp4"
-        poster="https://t-web.oss-cn-beijing.aliyuncs.com/ts-cn/thunderworld-2026/videos/footer-poster.webp"
+        data-src="/videos/footer-bg.mp4"
         muted
         loop
         playsInline
-        preload="auto"
+        preload="none"
         aria-hidden="true"
         tabIndex={-1}
-        src="/videos/footer-bg.mp4"
       />
 
       {/* 暗色遮罩：保证视频之上文字对比度 */}
@@ -1326,46 +1225,31 @@ export function Footer({
                 {displayTagline}
               </p>
 
-              {/* 技术架构与车规资质：纯文字青色标签，不用描边徽章 */}
+              {/* 联系方式只在后台真的填了值时才出现；审核与用户都需要能验证的有效联系渠道，
+                  所以绝不用示例号码或别人的号码占位。 */}
+              {(email || phone || address) && (
+                <address className="mb-7 flex flex-col gap-2 text-[15px] not-italic leading-relaxed text-white/70">
+                  {email && (
+                    <a href={`mailto:${email}`} className="hover:text-white transition-colors">{email}</a>
+                  )}
+                  {phone && (
+                    <a href={`tel:${phone}`} className="hover:text-white transition-colors">{phone}</a>
+                  )}
+                  {address && <span>{address}</span>}
+                </address>
+              )}
+
+              {/* 只写可由公开标准核对的接口规范；体系认证类声明需运营主体提供证书后再补 */}
               <div className="mb-7 flex flex-col items-start gap-4">
                 <div>
-                  <div className="text-[11px] uppercase tracking-wider whitespace-nowrap text-cyan-400">{t('footer.cert_label')}</div>
-                  <div className="mt-1 whitespace-nowrap text-sm font-medium text-white/75">ISO26262 / AEC-Q100</div>
+                  <div className="text-[11px] uppercase tracking-wider whitespace-nowrap text-cyan-400">{t('footer.spec_label')}</div>
+                  <div className="mt-1 whitespace-nowrap text-sm font-medium text-white/75">JEDEC JESD84-B51 / JESD220 / JESD209</div>
                 </div>
                 <div>
-                  <div className="text-[11px] uppercase tracking-wider whitespace-nowrap text-cyan-400">{t('footer.qa_label')}</div>
-                  <div className="mt-1 whitespace-nowrap text-sm font-medium text-white/75">{t('footer.qa_val')}</div>
+                  <div className="text-[11px] uppercase tracking-wider whitespace-nowrap text-cyan-400">{t('footer.temp_label')}</div>
+                  <div className="mt-1 whitespace-nowrap text-sm font-medium text-white/75">-40°C ~ +85°C / +105°C</div>
                 </div>
               </div>
-
-              {/* 社交账号汇总 */}
-              <div className="flex items-center gap-2">
-                {[
-                  {name: locale === 'zh' ? '微信' : 'WeChat', icon:'💬'},
-                  {name: 'LinkedIn', icon:'in'},
-                  {name: 'Bilibili', icon:'📺'},
-                  {name: locale === 'zh' ? '微博' : 'Weibo', icon:'🌐'}
-                ].map((item)=>(
-                  <Link
-                    key={item.name}
-                    href="/inquiry"
-                    aria-label={item.name}
-                    className="h-8 w-8 rounded-full border border-white/20 hover:border-[#E60012] hover:bg-[#E60012] text-white/80 hover:text-white flex items-center justify-center text-xs transition-all duration-200 backdrop-blur-sm"
-                  >
-                    <span>{item.icon}</span>
-                  </Link>
-                ))}
-              </div>
-
-              {!compact && (
-                <Link
-                  href="/about"
-                  className="mt-4 inline-flex items-center gap-1.5 text-[15px] text-white/55 hover:text-white transition-colors"
-                >
-                  <span>{t('footer.social_all')}</span>
-                  <span>→</span>
-                </Link>
-              )}
             </div>
 
             {/* 导航列 1：产品中心 */}
@@ -1396,11 +1280,11 @@ export function Footer({
               </ul>
             </div>
 
-            {/* 导航列 3：联系工程师 */}
+            {/* 导航列 3：技术支持（规格书下载 + 工程师服务入口） */}
             <div className="col-span-1 lg:col-span-2">
-              {colTitle(t('footer.col_engineers', '联系工程师'))}
+              {colTitle(t('footer.col_support', '技术支持'))}
               <ul className="space-y-3.5 text-[15px] text-white/55">
-                {engineerLinks.map(item => (
+                {supportLinks.map(item => (
                   <li key={item.label}>
                     <Link href={item.href} className="hover:text-white transition-colors">
                       {item.label}
@@ -1410,25 +1294,17 @@ export function Footer({
               </ul>
             </div>
 
-            {/* 导航列 4：订阅资讯 */}
             <div className="col-span-2 lg:col-span-3">
-              {colTitle(t('footer.sub_title', '订阅资讯'))}
+              {colTitle(t('footer.col_contact', '联系与询盘'))}
               <p className="mb-5 text-[15px] leading-relaxed text-white/55">
-                {t('footer.sub_desc', '欢迎订阅芯存科技产品与技术资讯，获取最新的选型指南与白皮书。')}
+                {t('footer.contact_desc', '告诉我们您的应用场景、接口与容量需求，工程师将协助完成器件初选。')}
               </p>
-              <div className="space-y-3">
-                <input
-                  type="email"
-                  placeholder={t('footer.email_ph', '请输入您的邮箱 *')}
-                  className="w-full h-11 text-sm px-4 rounded-md border border-white/15 bg-transparent text-white placeholder-white/40 focus:outline-none focus:ring-1 focus:ring-[#E60012] transition-all"
-                />
-                <Link
-                  href="/inquiry"
-                  className="w-full h-11 text-sm bg-[#E60012] hover:bg-[#CC0010] text-white font-medium rounded-md flex items-center justify-center transition-colors active:scale-[0.99]"
-                >
-                  {t('footer.inquiry_btn', '在线选型咨询')}
-                </Link>
-              </div>
+              <Link
+                href="/inquiry"
+                className="w-full h-11 text-sm bg-[#E60012] hover:bg-[#CC0010] text-white font-medium rounded-md flex items-center justify-center transition-colors active:scale-[0.99]"
+              >
+                {t('footer.inquiry_btn', '在线选型咨询')}
+              </Link>
             </div>
           </div>
         </div>
@@ -1439,14 +1315,12 @@ export function Footer({
           <div className="flex flex-wrap items-center justify-between gap-y-1.5 gap-x-6 text-[10px] sm:text-xs text-white/60">
             <div className="flex items-center gap-2 text-white/90 font-semibold tracking-wide">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>{locale === 'zh' ? '国际半导体制造与质量合规认证：' : 'International Semiconductor Standards & Certifications:'}</span>
+              <span>{t('footer.spec_bar', '接口遵循的 JEDEC 标准：')}</span>
             </div>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-[10px] sm:text-[11px] text-white/70">
-              <span className="hover:text-sky-300 transition-colors">✓ IATF 16949 Automotive Certified</span>
-              <span className="hover:text-sky-300 transition-colors">✓ ISO 9001:2015 / ISO 14001</span>
-              <span className="hover:text-sky-300 transition-colors">✓ AEC-Q100 Grade 2/3 Qualified</span>
-              <span className="hover:text-sky-300 transition-colors">✓ RoHS & REACH Compliant</span>
-              <span className="hover:text-sky-300 transition-colors">✓ JEDEC JESD84-B51 / JESD220 Standard</span>
+              {['eMMC 5.1 · JESD84-B51', 'UFS 3.1 · JESD220E', 'LPDDR4X · JESD209-4'].map(item => (
+                <span key={item}>{item}</span>
+              ))}
             </div>
           </div>
         </div>
@@ -1459,13 +1333,22 @@ export function Footer({
             {t('footer.rights', `Copyright © 2008-${new Date().getFullYear()} ${displayBrand} (IC Storage)`)}
           </p>
           <div className="flex items-center gap-4 text-[11px] lg:text-xs text-white/40">
+            <Link href="/about" className="hover:text-white transition-colors">{t('footer.link_about')}</Link>
+            <span className="text-white/20">|</span>
+            <Link href="/inquiry" className="hover:text-white transition-colors">{t('footer.link_contact')}</Link>
+            <span className="text-white/20">|</span>
             <Link href="/privacy" className="hover:text-white transition-colors">{t('footer.link_privacy')}</Link>
+            <span className="text-white/20">|</span>
+            <Link href="/cookie-policy" className="hover:text-white transition-colors">{consentCopy(locale).policy}</Link>
+            <span className="text-white/20">|</span>
+            {/* 按钮不是链接：模板里未分层的 button{color:inherit} 会盖掉 Tailwind 的文字色，颜色交给 .footer-consent-button。 */}
+            <button type="button" className="footer-consent-button" onClick={()=>window.dispatchEvent(new CustomEvent('ic:consent-open'))}>
+              {consentCopy(locale).settings}
+            </button>
             <span className="text-white/20">|</span>
             <Link href="/inquiry" className="hover:text-white transition-colors">{t('footer.link_spec')}</Link>
             <span className="text-white/20">|</span>
             <Link href="/admin" className="hover:text-white transition-colors">{t('footer.link_admin')}</Link>
-            <span className="text-white/20">|</span>
-            <span className="text-white/40">{locale === 'zh' ? '京ICP备11027407号-1' : 'ICP No. 11027407-1'}</span>
           </div>
         </div>
       </div>
@@ -1479,7 +1362,7 @@ export function Footer({
 function QuickTools({phone}:{phone?:string|null}){
   const {t} = useI18n()
   const [showTop,setShowTop]=useState(false)
-  const [modal,setModal]=useState<'wechat'|'phone'|null>(null)
+  const [modal,setModal]=useState<'phone'|null>(null)
 
   useEffect(()=>{
     const onScroll=()=>setShowTop(window.scrollY>300)
@@ -1490,34 +1373,23 @@ function QuickTools({phone}:{phone?:string|null}){
   return (
     <>
       <aside className="fixed right-4 bottom-6 lg:right-6 lg:bottom-12 z-40 flex flex-col items-end gap-3" aria-label={t('tools.service_label', '快捷服务工具')}>
-        {/* 微信咨询 */}
-        <button
-          type="button"
-          onClick={()=>setModal('wechat')}
-          aria-label={t('tools.wechat', '微信扫码咨询')}
-          className="group relative h-11 w-11 rounded-full bg-[#07C160] text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all flex items-center justify-center focus:outline-none"
-        >
-          <span className="hidden lg:block pointer-events-none absolute right-full mr-3 px-2.5 py-1 rounded-md bg-gray-900 text-white text-[11px] font-medium opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-md">
-            {t('tools.wechat', '微信扫码咨询')}
-          </span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M9.5 4C5.36 4 2 6.91 2 10.5c0 2.05 1.13 3.86 2.88 5.04L4 18l2.62-1.4c.83.27 1.74.42 2.69.42.21 0 .42-.01.63-.02C9.83 16.42 10 15.73 10 15c0-3.31 2.91-6.07 6.7-6.43C15.69 5.94 12.91 4 9.5 4zM7 9.5a1 1 0 110-2 1 1 0 010 2zm5 0a1 1 0 110-2 1 1 0 010 2z"/>
-            <path d="M22 15.5c0-2.93-2.91-5.5-6.5-5.5S9 12.57 9 15.5c0 2.93 2.91 5.5 6.5 5.5.71 0 1.39-.12 2.02-.32L20 22l-.7-1.96c1.69-.99 2.7-2.62 2.7-4.54zM13.5 15a.75.75 0 110-1.5.75.75 0 010 1.5zm4 0a.75.75 0 110-1.5.75.75 0 010 1.5z"/>
-          </svg>
-        </button>
-
-        {/* 电话咨询 */}
-        <button
-          type="button"
-          onClick={()=>setModal('phone')}
-          aria-label={t('tools.phone', '专属顾问电话')}
-          className="group relative h-11 w-11 rounded-full bg-[#E60012] text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all flex items-center justify-center focus:outline-none"
-        >
-          <span className="hidden lg:block pointer-events-none absolute right-full mr-3 px-2.5 py-1 rounded-md bg-gray-900 text-white text-[11px] font-medium opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-md">
-            {t('tools.phone', '专属顾问电话')}
-          </span>
-          <Phone size={19}/>
-        </button>
+        {/* WhatsApp 咨询：只在后台真的填了电话时才出现。没有号码就不显示按钮，
+            更不能拿一个别人的号码当本站联系方式。 */}
+        {phone && (
+          <button
+            type="button"
+            onClick={()=>setModal('phone')}
+            aria-label={t('tools.whatsapp', 'WhatsApp 在线咨询')}
+            className="group relative h-11 w-11 rounded-full bg-[#25D366] text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all flex items-center justify-center focus:outline-none"
+          >
+            <span className="hidden lg:block pointer-events-none absolute right-full mr-3 px-2.5 py-1 rounded-md bg-gray-900 text-white text-[11px] font-medium opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-md">
+              {t('tools.whatsapp', 'WhatsApp 在线咨询')}
+            </span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+            </svg>
+          </button>
+        )}
 
         {/* 回到顶部 */}
         {showTop && (
@@ -1535,43 +1407,8 @@ function QuickTools({phone}:{phone?:string|null}){
         )}
       </aside>
 
-      {/* 微信二维码弹窗 */}
-      {modal==='wechat' && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
-          <div className="relative bg-white rounded-2xl shadow-2xl max-w-xs w-full p-6 text-center text-gray-900">
-            <button
-              type="button"
-              onClick={()=>setModal(null)}
-              aria-label="Close"
-              className="absolute top-3 right-3 h-8 w-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-400 hover:text-gray-700"
-            >
-              <X size={18}/>
-            </button>
-            <div className="inline-flex items-center justify-center h-12 w-12 rounded-full bg-[#07C160]/10 text-[#07C160] mb-3">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M9.5 4C5.36 4 2 6.91 2 10.5c0 2.05 1.13 3.86 2.88 5.04L4 18l2.62-1.4c.83.27 1.74.42 2.69.42.21 0 .42-.01.63-.02C9.83 16.42 10 15.73 10 15c0-3.31 2.91-6.07 6.7-6.43C15.69 5.94 12.91 4 9.5 4zM7 9.5a1 1 0 110-2 1 1 0 010 2zm5 0a1 1 0 110-2 1 1 0 010 2z"/>
-              </svg>
-            </div>
-            <h4 className="text-base font-bold text-gray-900 mb-1">{t('tools.wechat_title')}</h4>
-            <p className="text-xs text-gray-500 mb-4">{t('tools.wechat_desc')}</p>
-            <div className="p-3 bg-gray-50 rounded-xl border border-gray-200 mb-3 flex items-center justify-center">
-              {/* 二维码示意 */}
-              <div className="w-40 h-40 bg-white border border-dashed border-gray-300 rounded-lg flex flex-col items-center justify-center p-2 text-center">
-                <div className="grid grid-cols-5 gap-1.5 opacity-80 mb-2">
-                  {Array.from({length:25}).map((_,i)=>(
-                    <div key={i} className={`w-2 h-2 rounded-[2px] ${i%2===0||i%3===0?'bg-gray-800':'bg-transparent'}`}/>
-                  ))}
-                </div>
-                <span className="text-[10px] text-gray-500">IC Storage QR</span>
-              </div>
-            </div>
-            <p className="text-[11px] text-gray-400">{t('tools.service_time')}</p>
-          </div>
-        </div>
-      )}
-
       {/* 电话咨询弹窗 */}
-      {modal==='phone' && (
+      {modal==='phone' && phone && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
           <div className="relative bg-white rounded-2xl shadow-2xl max-w-sm w-full p-7 text-center text-gray-900">
             <button
@@ -1589,12 +1426,12 @@ function QuickTools({phone}:{phone?:string|null}){
             <p className="text-xs text-gray-500 mb-5">{t('tools.phone_desc')}</p>
             <div className="py-3 px-4 bg-gray-50 rounded-xl border border-gray-200 mb-5">
               <span className="text-xs text-gray-400 block mb-1">{t('tools.phone_hotline')}</span>
-              <a href={`tel:${phone||'010-62662686'}`} className="text-xl sm:text-2xl font-bold text-[#07182D] hover:text-[#E60012] tracking-tight">
-                {phone||'+86 010-62662686'}
+              <a href={`tel:${phone}`} className="text-xl sm:text-2xl font-bold text-[#07182D] hover:text-[#E60012] tracking-tight">
+                {phone}
               </a>
             </div>
             <a
-              href={`tel:${phone||'010-62662686'}`}
+              href={`tel:${phone}`}
               className="w-full flex items-center justify-center gap-2 h-11 rounded-full bg-[#E60012] hover:bg-[#CC0010] text-white font-semibold text-sm shadow-md shadow-red-500/25 transition-all"
             >
               <Phone size={16}/>

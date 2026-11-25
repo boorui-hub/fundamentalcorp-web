@@ -1,24 +1,21 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import {
   Activity,
   ArrowRight,
   CheckCircle2,
-  ChevronsDown,
-  ChevronsUp,
   Cpu,
   MessageSquare,
   Package,
   Plus,
-  Search,
   ShieldCheck,
-  Terminal,
-  X
+  Terminal
 } from 'lucide-react'
 import { useI18n } from './i18n'
-import { FAQ_COPY, type FaqBlock, type FaqCard, type FaqItem, type FaqStep, type FaqTone } from './faq-copy'
+import { FAQ_COPY, faqSchemaItems, type FaqBlock, type FaqCard, type FaqItem, type FaqStep, type FaqTone } from './faq-copy'
+import { faqPageSchema, jsonLD } from '@/lib/schema'
 
 const TONE_TEXT: Record<FaqTone, string> = {
   cyan: 'text-cyan-400',
@@ -35,13 +32,6 @@ const TONE_BORDER: Record<FaqTone, string> = {
 }
 
 const STEP_TEXT = ['text-cyan-400', 'text-purple-400', 'text-emerald-400']
-
-function flatten(value: unknown): string {
-  if (typeof value === 'string') return value
-  if (Array.isArray(value)) return value.map(flatten).join(' ')
-  if (value && typeof value === 'object') return Object.values(value as Record<string, unknown>).map(flatten).join(' ')
-  return ''
-}
 
 function CardGrid({ cards }: { cards: FaqCard[] }) {
   return (
@@ -202,18 +192,13 @@ function Block({ block }: { block: FaqBlock }) {
 export default function FaqSection() {
   const { locale } = useI18n()
   const copy = FAQ_COPY[locale]
-  const [query, setQuery] = useState('')
   const [category, setCategory] = useState<'all' | FaqItem['category']>('all')
   const [open, setOpen] = useState<Set<string>>(() => new Set())
 
-  const filtered = useMemo(() => {
-    const needle = query.trim().toLowerCase()
-    return copy.items.filter(item => {
-      const matchesCategory = category === 'all' || item.category === category
-      const matchesQuery = !needle || flatten(item).toLowerCase().includes(needle)
-      return matchesCategory && matchesQuery
-    })
-  }, [copy.items, category, query])
+  const filtered = useMemo(
+    () => (category === 'all' ? copy.items : copy.items.filter(item => item.category === category)),
+    [copy.items, category]
+  )
 
   const counts = useMemo(() => {
     const result: Record<string, number> = { all: copy.items.length }
@@ -230,23 +215,12 @@ export default function FaqSection() {
     })
   }
 
-  useEffect(() => {
-    const needle = query.trim().toLowerCase()
-    if (!needle) return
-    const matched = copy.items.filter(item => {
-      const matchesCategory = category === 'all' || item.category === category
-      return matchesCategory && flatten(item).toLowerCase().includes(needle)
-    })
-    setOpen(prev => new Set([...prev, ...matched.map(item => item.id)]))
-  }, [query, category, copy.items])
-
-  const resetFilters = () => {
-    setQuery('')
-    setCategory('all')
-  }
-
   return (
     <section id="faq" className="tech-faq relative w-full overflow-hidden scroll-mt-20 text-slate-100 lg:scroll-mt-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLD(faqPageSchema(faqSchemaItems(copy))) }}
+      />
       <div className="tech-faq-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="tech-faq-glow tech-faq-glow-a" aria-hidden="true" />
       <div className="tech-faq-glow tech-faq-glow-b" aria-hidden="true" />
@@ -265,18 +239,6 @@ export default function FaqSection() {
             </h2>
 
             <p className="max-w-md text-sm leading-relaxed text-slate-300 sm:text-base">{copy.subtitle}</p>
-
-            <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/10 pt-6">
-              {copy.metrics.map(metric => (
-                <div key={metric.label}>
-                  <dt className="font-mono text-[10px] uppercase tracking-wider text-slate-500">{metric.label}</dt>
-                  <dd className={`mt-1 flex flex-wrap items-baseline gap-x-1.5 text-lg font-bold ${TONE_TEXT[metric.tone]}`}>
-                    {metric.value}
-                    <span className="font-sans text-[10px] font-normal text-slate-500">{metric.unit}</span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
 
             <nav
               className="tech-faq-tabs mt-8 flex flex-wrap items-center gap-1.5 border-t border-white/10 pt-5 lg:mt-9 lg:block lg:pt-0"
@@ -313,49 +275,6 @@ export default function FaqSection() {
           </aside>
 
           <div className="min-w-0 lg:border-l lg:border-white/[0.07] lg:pl-10 xl:pl-14">
-            <div className="mb-7 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
-              <div className="relative flex-1">
-                <Search size={16} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true" />
-                <input
-                  type="text"
-                  value={query}
-                  onChange={event => setQuery(event.target.value)}
-                  placeholder={copy.ui.searchPlaceholder}
-                  aria-label={copy.ui.searchPlaceholder}
-                  className="w-full rounded-xl border border-slate-700/80 bg-slate-900/80 py-3 pl-11 pr-10 text-sm text-slate-100 placeholder-slate-500 shadow-inner outline-none transition-colors focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400"
-                />
-                {query && (
-                  <button
-                    type="button"
-                    onClick={() => setQuery('')}
-                    aria-label={copy.ui.clearSearch}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 transition-colors hover:text-slate-200"
-                  >
-                    <X size={16} aria-hidden="true" />
-                  </button>
-                )}
-              </div>
-
-              <div className="flex shrink-0 items-center gap-2 self-end sm:self-auto">
-                <button
-                  type="button"
-                  onClick={() => setOpen(new Set(filtered.map(item => item.id)))}
-                  className="flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/80 px-3.5 py-3 text-xs font-medium text-slate-300 transition-colors hover:border-slate-700 hover:text-white"
-                >
-                  <ChevronsDown size={14} className="text-cyan-400" aria-hidden="true" />
-                  {copy.ui.expandAll}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setOpen(new Set())}
-                  className="flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/80 px-3.5 py-3 text-xs font-medium text-slate-300 transition-colors hover:border-slate-700 hover:text-white"
-                >
-                  <ChevronsUp size={14} className="text-slate-400" aria-hidden="true" />
-                  {copy.ui.collapse}
-                </button>
-              </div>
-            </div>
-
             <div className="space-y-3.5">
           {filtered.map(item => {
             const isOpen = open.has(item.id)
@@ -415,23 +334,6 @@ export default function FaqSection() {
               </article>
             )
           })}
-
-          {filtered.length === 0 && (
-            <div className="py-16 text-center">
-              <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl border border-slate-800 bg-slate-900 text-slate-500">
-                <Search size={24} aria-hidden="true" />
-              </div>
-              <h3 className="text-lg font-medium text-slate-300">{copy.ui.empty}</h3>
-              <p className="mx-auto mt-1 max-w-sm text-xs text-slate-500">{copy.ui.emptyHint}</p>
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="mt-4 rounded-xl border border-cyan-500/30 bg-cyan-500/20 px-4 py-2 text-xs font-semibold text-cyan-400 transition-colors hover:bg-cyan-500/30"
-              >
-                {copy.ui.emptyAction}
-              </button>
-            </div>
-          )}
         </div>
 
         <div className="mt-10 flex flex-col items-center justify-between gap-6 rounded-2xl border border-slate-800 bg-gradient-to-r from-slate-900/90 via-slate-900/60 to-purple-950/40 p-6 sm:flex-row">

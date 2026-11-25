@@ -19,8 +19,12 @@ function getAppLabel(appKey: string, t: (key: string, def?: string) => string, l
   return map[appKey] || (locale === 'zh' ? applicationLabels[appKey] || appKey : appKey)
 }
 
-export default function InquiryForm({product='',application='',scenario='',scenarioTitle='',document='',documentTitle='',productId=''}:InquiryQuery){
+export default function InquiryForm({product='',application='',scenario='',scenarioTitle='',document='',documentTitle='',productId='',model='',intent=''}:InquiryQuery){
   const {t, locale} = useI18n()
+  const missingDatasheet = intent === 'datasheet'
+  const missingLine = missingDatasheet && (product || model)
+    ? `${t('inquiry.ds_prefix', '申请补充规格书')}${locale === 'zh' ? '：' : ': '}${[product, model].filter(Boolean).join(' · ')}`
+    : ''
   const [busy,setBusy]=useState(false)
   const [message,setMessage]=useState('')
   const [success,setSuccess]=useState(false)
@@ -70,6 +74,9 @@ export default function InquiryForm({product='',application='',scenario='',scena
           {locale === 'zh' ? '应用设备：' : 'Device: '}{scenarioTitle}
         </p>
       )}
+      {missingDatasheet && (
+        <p className="full-width">{t('inquiry.ds_note', '该料号暂无公开规格书；提交后我们会核对版本并发送给你。')}</p>
+      )}
       {documentTitle && (
         <p className="full-width">
           {locale === 'zh' ? '申请资料：' : 'Document: '}{documentTitle}
@@ -114,10 +121,11 @@ export default function InquiryForm({product='',application='',scenario='',scena
           maxLength={5000}
           disabled={success}
           defaultValue={[
-            product && (locale === 'zh' ? `咨询产品：${product}` : `Product: ${product}`),
+            !missingDatasheet && product && (locale === 'zh' ? `咨询产品：${product}` : `Product: ${product}`),
+            missingLine,
             scenarioTitle && (locale === 'zh' ? `应用设备：${scenarioTitle}` : `Device: ${scenarioTitle}`),
             documentTitle && (locale === 'zh' ? `申请资料：${documentTitle}` : `Document: ${documentTitle}`)
-          ].filter(Boolean).join('\n') + (product||scenarioTitle||documentTitle?'\n':'')}
+          ].filter(Boolean).join('\n') + (missingLine||product||scenarioTitle||documentTitle?'\n':'')}
           placeholder={t('inquiry.form_req_ph', '请描述容量、接口、应用环境、预计采购量和项目时间（至少 10 个字）')}
         />
       </div>

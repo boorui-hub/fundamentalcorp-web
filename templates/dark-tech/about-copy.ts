@@ -91,8 +91,6 @@ export type AboutCopy = {
     quoteLead: string
     quoteAccent: string
     primary: string
-    phoneLabel: string
-    phone: string
   }
 }
 
@@ -355,9 +353,7 @@ const ZH: AboutCopy = {
   commitment: {
     quoteLead: '“这些承诺，让芯存科技一步步成长为值得信赖的电子元器件分销商。',
     quoteAccent: '我们的目标清晰而坚定：始终以客户需求为先，努力超越期待，再进一步。”',
-    primary: '与我们沟通',
-    phoneLabel: '0755-8668-9888 (深港直通客服专线)',
-    phone: '0755-8668-9888'
+    primary: '与我们沟通'
   }
 }
 
@@ -632,9 +628,7 @@ const EN: AboutCopy = {
   commitment: {
     quoteLead: '“These commitments are how IC Storage has grown, step by step, into a trusted electronic component distributor. ',
     quoteAccent: 'Our goal is clear and firm: always put customer needs first, strive to exceed expectations and go one step further.”',
-    primary: 'Talk to our team',
-    phoneLabel: '0755-8668-9888 (Shenzhen–Hong Kong service line)',
-    phone: '0755-8668-9888'
+    primary: 'Talk to our team'
   }
 }
 
@@ -909,9 +903,7 @@ const VI: AboutCopy = {
   commitment: {
     quoteLead: '“Chính những cam kết này đã giúp IC Storage từng bước trở thành nhà phân phối linh kiện điện tử đáng tin cậy. ',
     quoteAccent: 'Mục tiêu của chúng tôi rõ ràng và kiên định: luôn lấy nhu cầu khách hàng làm đầu, nỗ lực vượt kỳ vọng và tiến thêm một bước.”',
-    primary: 'Liên hệ với chúng tôi',
-    phoneLabel: '0755-8668-9888 (Đường dây dịch vụ Thâm Quyến – Hồng Kông)',
-    phone: '0755-8668-9888'
+    primary: 'Liên hệ với chúng tôi'
   }
 }
 

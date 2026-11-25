@@ -6,9 +6,9 @@ import {I18nProvider} from './i18n'
 export const template:SiteTemplate={
   id:'dark-tech',
   name:'工业影像',
-  version:'3.2.1',
+  version:'3.2.2',
   contractVersion:1,
-  stylesheet:'/templates/dark-tech/style.css?v=3.3.1',
+  stylesheet:'/templates/dark-tech/style.css?v=3.2.2',
   Shell:({settings,children,builder,catalogMenu,locale})=>(
     <I18nProvider initialLocale={locale}>
       <Header brand={settings.brandName||'芯存科技'} navigation={builder?.customNavigation?builder.navigation:undefined} catalogMenu={catalogMenu}/>
@@ -30,7 +30,9 @@ export const template:SiteTemplate={
     News:async props=>{const {default:View}=await import('./News');return <View {...props}/>},
     Article:async props=>{const {default:View}=await import('./Article');return <View {...props}/>},
     Inquiry:async props=>{const {default:View}=await import('./Inquiry');return <View {...props}/>},
+    Documents:async props=>{const {default:View}=await import('./DocumentLibrary');return <View {...props}/>},
     About:async props=>{const {default:View}=await import('./About');return <View {...props}/>},
-    Privacy:async props=>{const {default:View}=await import('./Privacy');return <View {...props}/>}
+    Privacy:async props=>{const {default:View}=await import('./Privacy');return <View {...props}/>},
+    CookiePolicy:async props=>{const {default:View}=await import('./CookiePolicy');return <View {...props}/>}
   }
 }

@@ -15,10 +15,12 @@ import {
  FileText,
  LifeBuoy,
  Loader2,
+ LayoutPanelLeft,
  Search,
  SearchX,
  Send,
  ShieldCheck,
+ Table2,
  Upload,
  X,
 } from 'lucide-react'
@@ -26,6 +28,7 @@ import type {Product} from '@/payload-types'
 import type {CatalogDoc, SelectionCenterProps} from '@/templates/contracts'
 import {crossBrandRow, compareWithQuery, foreseeRow, matchSelection} from '@/lib/part-selection'
 import {storageCategories} from '@/lib/product-catalog'
+import {useModalDialog} from '@/lib/use-modal-dialog'
 import {useI18n} from './i18n'
 import './selection-center.css'
 
@@ -62,7 +65,13 @@ const ZH={
   label:'筛选条件',
   category:'全部产品类型',capacity:'全部容量',temperature:'全部温度',source:'全部来源',
   foresee:'FORESEE 自有',cross:'跨品牌收录',reset:'重置筛选',
+  viewTable:'平铺表格视图',viewSplit:'型号 / 参数视图',
   hint:'跨品牌资料库仅展示「已核验 + 已发布」记录；自有型号会标注参数确认状态。',
+ },
+ split:{
+  parts:'规格型号',params:'具体参数',
+  pickHint:'点击左侧型号可定位到右侧对应参数卡片。',
+  noSpec:'参数待确认',
  },
  status:{
   exact:'精确匹配',similar:'参考候选',cross:'跨品牌已核验',pending:'参数待确认',ref:'仅供参考',
@@ -79,8 +88,6 @@ const ZH={
   crossMissingDesc:'已按料号结构识别品牌并提取关键词。请提交型号查询或上传原厂 Datasheet，由 FAE 核对后补充资料。',
   noneTitle:'没有查询到该型号',
   noneDesc:'数据库中暂无匹配记录。您仍然可以提交型号查询、上传 Datasheet PDF 或申请 FAE 技术支持。',
-  keywordTitle:'按关键词找到 {n} 个型号',
-  keywordDesc:'这是关键词筛选结果，不是料号精确匹配。请输入完整料号以查看确定型号的参数。',
   brandTitle:'正在浏览 {brand} 已收录型号',
   brandDesc:'仅展示该品牌已核验并发布的记录；未收录型号可通过下方入口补充。',
   idleTitle:'先查型号，再核对参数',
@@ -186,7 +193,13 @@ const EN:Copy={
   label:'Filters',
   category:'All product types',capacity:'All capacities',temperature:'All temperatures',source:'All sources',
   foresee:'FORESEE only',cross:'Cross-brand',reset:'Reset filters',
+  viewTable:'Flat table view',viewSplit:'Part / spec view',
   hint:'The cross-brand library exposes verified and published records only; FORESEE rows show their confirmation state.',
+ },
+ split:{
+  parts:'Part numbers',params:'Specifications',
+  pickHint:'Pick a part number on the left to jump to its specification card.',
+  noSpec:'Specs pending',
  },
  status:{
   exact:'Exact match',similar:'Reference candidate',cross:'Cross-brand verified',pending:'Specs pending',ref:'Reference only',
@@ -203,8 +216,6 @@ const EN:Copy={
   crossMissingDesc:'The brand was inferred from the part-number structure and keywords were extracted. Submit the part or upload the original datasheet so an FAE can verify and enrich the library.',
   noneTitle:'No matching part number was found',
   noneDesc:'The database has no matching record. You can still submit a part query, upload a datasheet PDF or request FAE support.',
-  keywordTitle:'{n} models matched your keywords',
-  keywordDesc:'These are keyword-filtered results, not exact part-number matches. Enter the full orderable part number for definitive specifications.',
   brandTitle:'Browsing verified {brand} records',
   brandDesc:'Only verified and published records from this brand are shown. Use the entry points below to add missing models.',
   idleTitle:'Search first, then verify the specifications',
@@ -309,7 +320,13 @@ const VI:Copy={
   label:'Bộ lọc',
   category:'Tất cả loại sản phẩm',capacity:'Tất cả dung lượng',temperature:'Tất cả nhiệt độ',source:'Tất cả nguồn',
   foresee:'Chỉ FORESEE',cross:'Đa hãng',reset:'Đặt lại bộ lọc',
+  viewTable:'Dạng bảng phẳng',viewSplit:'Dạng mã / thông số',
   hint:'Thư viện đa hãng chỉ hiển thị bản ghi đã xác minh và xuất bản; dòng FORESEE có trạng thái xác nhận riêng.',
+ },
+ split:{
+  parts:'Mã sản phẩm',params:'Thông số chi tiết',
+  pickHint:'Chọn mã ở cột trái để nhảy tới thẻ thông số tương ứng.',
+  noSpec:'Chờ xác nhận thông số',
  },
  status:{
   exact:'Khớp chính xác',similar:'Mã tham khảo',cross:'Đa hãng đã xác minh',pending:'Chờ xác nhận thông số',ref:'Chỉ tham khảo',
@@ -326,8 +343,6 @@ const VI:Copy={
   crossMissingDesc:'Hệ thống đã nhận diện hãng theo cấu trúc mã và trích xuất từ khóa. Hãy gửi mã hoặc tải Datasheet gốc để FAE xác minh và bổ sung.',
   noneTitle:'Không tìm thấy mã này',
   noneDesc:'Cơ sở dữ liệu chưa có bản ghi phù hợp. Bạn vẫn có thể gửi mã, tải Datasheet PDF hoặc yêu cầu FAE.',
-  keywordTitle:'{n} mã phù hợp với từ khóa',
-  keywordDesc:'Đây là kết quả lọc theo từ khóa, không phải khớp mã chính xác. Hãy nhập mã đặt hàng đầy đủ để xem thông số xác định.',
   brandTitle:'Đang xem các mã đã xác minh của {brand}',
   brandDesc:'Chỉ hiển thị bản ghi đã xác minh và xuất bản của hãng này. Dùng các lối vào bên dưới để bổ sung mã còn thiếu.',
   idleTitle:'Tra mã trước, rồi đối chiếu thông số',
@@ -424,6 +439,8 @@ export default function SelectionCenter({products=[],crossBrandParts=[],document
  const [source,setSource]=useState('')
  const [selectedKey,setSelectedKey]=useState<string|null>(null)
  const [limit,setLimit]=useState(20)
+ const [view,setView]=useState<'table'|'split'>('table')
+ const cardRefs=useRef<Record<string,HTMLElement|null>>({})
  const [toast,setToast]=useState('')
  const [formKind,setFormKind]=useState<FormKind|null>(null)
  const [busy,setBusy]=useState(false)
@@ -483,17 +500,7 @@ export default function SelectionCenter({products=[],crossBrandParts=[],document
   return ()=>window.clearTimeout(timer)
  },[toast])
 
- useEffect(()=>{
-  if(!formKind)return
-  const previous=document.body.style.overflow
-  const onKey=(event:KeyboardEvent)=>{if(event.key==='Escape'&&!busy)setFormKind(null)}
-  document.body.style.overflow='hidden'
-  window.addEventListener('keydown',onKey)
-  return ()=>{
-   document.body.style.overflow=previous
-   window.removeEventListener('keydown',onKey)
-  }
- },[formKind,busy])
+ const formDialogRef=useModalDialog(Boolean(formKind),()=>setFormKind(null),busy)
 
  const applyQuery=(next:string)=>{
   const value=next.trim()
@@ -608,7 +615,7 @@ export default function SelectionCenter({products=[],crossBrandParts=[],document
     ? <SearchX size={22}/>
     : match.state==='cross-missing'
      ? <FileQuestion size={22}/>
-     : match.state==='keyword'||match.state==='brand'
+     : match.state==='brand'
       ? <Search size={22}/>
       : <ShieldCheck size={22}/>
 
@@ -617,7 +624,6 @@ export default function SelectionCenter({products=[],crossBrandParts=[],document
   :match.state==='cross-exact'?copy.banner.crossExactTitle
   :match.state==='cross-missing'?copy.banner.crossMissingTitle
   :match.state==='none'?copy.banner.noneTitle
-  :match.state==='keyword'?fill(copy.banner.keywordTitle,{n:match.keywordRows.length})
   :match.state==='brand'?fill(copy.banner.brandTitle,{brand:brandLabel(match.brand||'')})
   :copy.banner.idleTitle
 
@@ -626,7 +632,6 @@ export default function SelectionCenter({products=[],crossBrandParts=[],document
   :match.state==='cross-exact'?copy.banner.crossExactDesc
   :match.state==='cross-missing'?copy.banner.crossMissingDesc
   :match.state==='none'?copy.banner.noneDesc
-  :match.state==='keyword'?copy.banner.keywordDesc
   :match.state==='brand'?copy.banner.brandDesc
   :copy.banner.idleDesc
 
@@ -667,6 +672,7 @@ export default function SelectionCenter({products=[],crossBrandParts=[],document
    </section>
 
    <div className="sc-body" id="sc-results">
+    {match.state!=='keyword'&&(
     <section className={`sc-banner is-${match.state}`} aria-live="polite">
      <span className="sc-banner-icon">{bannerIcon}</span>
      <div className="sc-banner-body">
@@ -720,6 +726,7 @@ export default function SelectionCenter({products=[],crossBrandParts=[],document
       )}
      </div>
     </section>
+    )}
 
     {stateRows.length>1&&(
      <section className="sc-search-panel" aria-label={copy.filters.label}>
@@ -753,6 +760,26 @@ export default function SelectionCenter({products=[],crossBrandParts=[],document
         </select>
         <ChevronDown size={14} aria-hidden="true"/>
        </label>
+       <div className="sc-view-toggle" role="group" aria-label={copy.filters.viewTable}>
+        <button
+         type="button"
+         className={`sc-view-btn${view==='table'?' is-active':''}`}
+         aria-pressed={view==='table'}
+         title={copy.filters.viewTable}
+         onClick={()=>setView('table')}
+        >
+         <Table2 size={15} aria-hidden="true"/>{copy.filters.viewTable}
+        </button>
+        <button
+         type="button"
+         className={`sc-view-btn${view==='split'?' is-active':''}`}
+         aria-pressed={view==='split'}
+         title={copy.filters.viewSplit}
+         onClick={()=>setView('split')}
+        >
+         <LayoutPanelLeft size={15} aria-hidden="true"/>{copy.filters.viewSplit}
+        </button>
+       </div>
        <button type="button" className="sc-reset" onClick={resetFilters}>{copy.filters.reset}</button>
       </div>
       <p className="sc-filter-hint">{copy.filters.hint}</p>
@@ -784,7 +811,7 @@ export default function SelectionCenter({products=[],crossBrandParts=[],document
      </section>
     )}
 
-    {visibleRows.length>0&&(
+    {view==='table'&&visibleRows.length>0&&(
      <div className="sc-table-shell">
       <p className="sc-table-scroll">{copy.tableScrollHint}</p>
       <div className="sc-table-wrap">
@@ -845,6 +872,92 @@ export default function SelectionCenter({products=[],crossBrandParts=[],document
         <button type="button" onClick={()=>setLimit(prev=>prev+20)}>{copy.loadMore} <ArrowRight size={14}/></button>
        </div>
       )}
+     </div>
+    )}
+
+    {view==='split'&&visibleRows.length>0&&(
+     <div className="sc-split">
+      <aside className="sc-split-parts" aria-label={copy.split.parts}>
+       <h3 className="sc-split-head"><span>{copy.split.parts}</span><b className="sc-mono">{filteredRows.length}</b></h3>
+       <ul className="sc-split-list">
+        {visibleRows.map(row=>(
+         <li key={row.key}>
+          <button
+           type="button"
+           className={`sc-split-part${selected?.key===row.key?' is-active':''}`}
+           aria-pressed={selected?.key===row.key}
+           onClick={()=>{
+            setSelectedKey(row.key)
+            cardRefs.current[row.key]?.scrollIntoView({behavior:'smooth',block:'center'})
+           }}
+          >
+           <span className="sc-brand-tag">{brandLabel(row.brand)}</span>
+           <strong className={`sc-split-part-no sc-mono${row.modelNumber?'':' is-pending'}`}>{row.modelNumber||copy.status.partPending}</strong>
+           <span className="sc-split-part-name">{row.name}</span>
+          </button>
+         </li>
+        ))}
+       </ul>
+       {filteredRows.length>visibleRows.length&&(
+        <div className="sc-load-more">
+         <button type="button" onClick={()=>setLimit(prev=>prev+20)}>{copy.loadMore} <ArrowRight size={14}/></button>
+        </div>
+       )}
+      </aside>
+
+      <div className="sc-split-cards">
+       <p className="sc-split-hint">{copy.split.pickHint}</p>
+       <div className="sc-card-grid">
+        {visibleRows.map(row=>{
+         const reason=similarReason(row.key)
+         const specs=[
+          [copy.params.category,row.category],
+          [copy.params.capacity,row.capacity],
+          [copy.params.interface,row.interface||row.protocol],
+          [copy.params.temperature,row.temperature],
+          [copy.params.package,row.package],
+          [copy.params.dataRate,row.dataRate],
+          [copy.params.voltage,row.voltage],
+          [copy.params.dimensions,row.dimensions],
+          [copy.params.nand,row.nandFlash],
+          [copy.params.applications,applicationLabels(row.applications)],
+         ].filter(([,value])=>Boolean(value))
+         return (
+          <article
+           key={row.key}
+           ref={(node)=>{cardRefs.current[row.key]=node}}
+           className={`sc-spec-card${selected?.key===row.key?' is-active':''}`}
+           onClick={()=>setSelectedKey(row.key)}
+          >
+           <header className="sc-card-head">
+            <span className="sc-brand-tag">{brandLabel(row.brand)}</span>
+            <strong className={`sc-card-no sc-mono${row.modelNumber?'':' is-pending'}`}>{row.modelNumber||copy.status.partPending}</strong>
+            <span className="sc-card-name">{row.name}</span>
+            <span className="sc-row-flags">
+             <em className={row.source==='cross'?'is-cross':''}>{row.source==='cross'?copy.status.sourceCross:copy.status.sourceForesee}</em>
+             {row.specConfirmed?<em className="is-ok">{copy.status.confirmed}</em>:<em className="is-pending">{copy.status.pending}</em>}
+             {reason&&<em className="is-warn">{copy.status.ref}</em>}
+            </span>
+           </header>
+           {specs.length?(
+            <dl className="sc-card-specs">
+             {specs.map(([label,value])=>(
+              <div key={label} className="sc-card-spec">
+               <dt>{label}</dt><dd>{value}</dd>
+              </div>
+             ))}
+            </dl>
+           ):(
+            <p className="sc-card-empty">{copy.split.noSpec}</p>
+           )}
+           {row.href&&(
+            <Link className="sc-card-link" href={row.href}>{copy.view}<ArrowRight size={13}/></Link>
+           )}
+          </article>
+         )
+        })}
+       </div>
+      </div>
      </div>
     )}
 
@@ -971,15 +1084,15 @@ export default function SelectionCenter({products=[],crossBrandParts=[],document
    </div>
 
    {formKind&&formCopy&&(
-    <div className="sc-modal-backdrop" onMouseDown={event=>{if(event.target===event.currentTarget&&!busy)setFormKind(null)}}>
-     <div className="sc-modal" role="dialog" aria-modal="true" aria-labelledby="sc-form-title">
+    <dialog ref={formDialogRef} className="sc-modal-backdrop" aria-labelledby="sc-form-title" onMouseDown={event=>{if(event.target===event.currentTarget&&!busy)setFormKind(null)}}>
+     <div className="sc-modal">
       <div className="sc-modal-head">
        <div>
         <span className="sc-modal-eyebrow">FAE / SELECTION SUPPORT</span>
         <h3 id="sc-form-title">{formCopy.title}</h3>
         <p>{formCopy.desc}</p>
        </div>
-       <button type="button" className="sc-modal-close" onClick={()=>setFormKind(null)} disabled={busy} aria-label={copy.form.cancel}><X size={18}/></button>
+       <button type="button" className="sc-modal-close" data-modal-autofocus onClick={()=>setFormKind(null)} disabled={busy} aria-label={copy.form.cancel}><X size={18}/></button>
       </div>
 
       {done?(
@@ -1063,7 +1176,7 @@ export default function SelectionCenter({products=[],crossBrandParts=[],document
        </form>
       )}
      </div>
-    </div>
+    </dialog>
    )}
 
    {toast&&<div className="sc-toast" role="status">{toast}</div>}

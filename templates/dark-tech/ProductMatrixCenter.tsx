@@ -5,6 +5,7 @@ import Link from 'next/link'
 import {useRouter} from 'next/navigation'
 import {ArrowDown,ArrowRight,ArrowUp,CheckCircle2,FileText,Loader2,Search,Send,X} from 'lucide-react'
 import type {Product} from '@/payload-types'
+import {useModalDialog} from '@/lib/use-modal-dialog'
 import {useI18n} from './i18n'
 import './product-selection.css'
 
@@ -324,19 +325,8 @@ export default function ProductMatrixCenter({
   return picked
  },[groups,activeGroup,selected])
 
- useEffect(()=>{
-  if(!detailOpen&&!sampleOpen)return
-  const onKey=(event:KeyboardEvent)=>{
-   if(event.key==='Escape'){setDetailOpen(false);setSampleOpen(false)}
-  }
-  const previous=document.body.style.overflow
-  document.body.style.overflow='hidden'
-  window.addEventListener('keydown',onKey)
-  return ()=>{
-   document.body.style.overflow=previous
-   window.removeEventListener('keydown',onKey)
-  }
- },[detailOpen,sampleOpen])
+ const detailDialogRef=useModalDialog(detailOpen,()=>setDetailOpen(false))
+ const sampleDialogRef=useModalDialog(sampleOpen,()=>setSampleOpen(false),busy)
 
  const activateGroup=(group:typeof groups[number])=>{
   setActiveGroup(group.key)
@@ -395,7 +385,7 @@ export default function ProductMatrixCenter({
      phone:form.phone.trim()||undefined,
      application:form.application,
      requirement:form.requirement.trim(),
-     consent:true,
+     consent,
      submissionId:submissionIdRef.current,
      productId:String(selected.id)
     })
@@ -510,25 +500,6 @@ export default function ProductMatrixCenter({
       </div>
      )}
 
-     <div className="ps-specs">
-      <div className="ps-spec">
-       <label>{copy.specInterface}</label>
-       <strong>{selected?interfaceLineOf(selected)||copy.emptyValue:copy.emptyValue}</strong>
-      </div>
-      <div className="ps-spec">
-       <label>{copy.specTemp}</label>
-       <strong>{selected?.temperature||copy.emptyValue}</strong>
-      </div>
-      <div className="ps-spec">
-       <label>{copy.specCapacity}</label>
-       <strong>{selected?.capacity||copy.emptyValue}</strong>
-      </div>
-      <div className="ps-spec">
-       <label>{copy.specPackage}</label>
-       <strong>{selected?.package||copy.emptyValue}</strong>
-      </div>
-     </div>
-
      <div className="ps-actions">
       <button type="button" className="ps-btn ps-btn-primary" onClick={()=>setDetailOpen(true)} disabled={!selected}>
        <FileText size={17} />
@@ -599,15 +570,15 @@ export default function ProductMatrixCenter({
    </div>
 
    {detailOpen&&selected&&(
-    <div className="ps-modal-backdrop" onMouseDown={event=>{if(event.target===event.currentTarget)setDetailOpen(false)}}>
-     <div className="ps-modal ps-detail-modal" role="dialog" aria-modal="true" aria-labelledby="ps-detail-title">
+    <dialog ref={detailDialogRef} className="ps-modal-backdrop" aria-labelledby="ps-detail-title" onMouseDown={event=>{if(event.target===event.currentTarget)setDetailOpen(false)}}>
+     <div className="ps-modal ps-detail-modal">
       <div className="ps-modal-head">
        <div>
         <span className="ps-modal-eyebrow">{copy.detailEyebrow}</span>
         <h3 id="ps-detail-title">{copy.detailTitle}</h3>
         <p>{selected.modelNumber||copy.pendingPart} · {selected.name}</p>
        </div>
-       <button type="button" className="ps-modal-close" onClick={()=>setDetailOpen(false)} aria-label={copy.detailClose}><X size={18} /></button>
+       <button type="button" className="ps-modal-close" data-modal-autofocus onClick={()=>setDetailOpen(false)} aria-label={copy.detailClose}><X size={18} /></button>
       </div>
 
       <div className="ps-detail-stats">
@@ -638,19 +609,19 @@ export default function ProductMatrixCenter({
        </button>
       </div>
      </div>
-    </div>
+    </dialog>
    )}
 
    {sampleOpen&&selected&&(
-    <div className="ps-modal-backdrop" onMouseDown={event=>{if(event.target===event.currentTarget)setSampleOpen(false)}}>
-     <div className="ps-modal ps-sample-modal" role="dialog" aria-modal="true" aria-labelledby="ps-sample-title">
+    <dialog ref={sampleDialogRef} className="ps-modal-backdrop" aria-labelledby="ps-sample-title" onMouseDown={event=>{if(event.target===event.currentTarget&&!busy)setSampleOpen(false)}}>
+     <div className="ps-modal ps-sample-modal">
       <div className="ps-modal-head">
        <div>
         <span className="ps-modal-eyebrow">DATASHEET / SAMPLE</span>
         <h3 id="ps-sample-title">{copy.formTitle}</h3>
         <p>{copy.formIntro}</p>
        </div>
-       <button type="button" className="ps-modal-close" onClick={()=>setSampleOpen(false)} aria-label={copy.detailClose}><X size={18} /></button>
+       <button type="button" className="ps-modal-close" data-modal-autofocus onClick={()=>setSampleOpen(false)} disabled={busy} aria-label={copy.detailClose}><X size={18} /></button>
       </div>
 
       {done?(
@@ -717,7 +688,7 @@ export default function ProductMatrixCenter({
        </form>
       )}
      </div>
-    </div>
+    </dialog>
    )}
   </section>
  )

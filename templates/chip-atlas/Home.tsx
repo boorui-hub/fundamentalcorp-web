@@ -8,10 +8,11 @@ import Hero from './Hero'
 import ProductShowcase from './ProductShowcase'
 import ApplicationShowcase from './ApplicationShowcase'
 import {PageBlocks} from '@/components/builder/PageBlocks'
+import BuilderLeadForm from '@/components/builder/BuilderLeadForm'
 import {blockSettings,type PageBlock} from '@/lib/builder'
 export default function Home(props:ComponentProps<TemplatePages['Home']>){
  const {news,theme,products,applications=[],builder}=props
- const render=(b?:PageBlock)=>{const settings=b?blockSettings(props.settings,b):props.settings;const sections={
+ const render=(b?:PageBlock)=>{if(b?.blockType==='leadForm')return <BuilderLeadForm block={b}/>;const settings=b?blockSettings(props.settings,b):props.settings;const sections={
 hero:<Hero settings={settings} brand={settings.brandName||'芯存科技'} videoURL={settings.heroVideoURL} poster={settings.heroPoster}/>,
 products:<section className="industry-section" id="products"><div className="industry-heading atlas-reveal"><div><span className="eyebrow">01 / PRODUCT PORTFOLIO</span><h2>{settings.productsHeading||'为不同的设备，找到合适的存储。'}</h2></div><Link className="text-link" href="/products">全部产品与参数 <ArrowUpRight size={18}/></Link></div><ProductShowcase products={products}/></section>,
 applications:<section className="industry-applications" id="applications"><div className="industry-heading atlas-reveal"><div><span className="eyebrow">02 / IN THE REAL WORLD</span><h2>{settings.applicationsHeading||'面向真实世界的每一种需求。'}</h2></div><p>{settings.applicationsDescription||'把接口、负载与环境，放回真实设备中思考。'}</p></div><ApplicationShowcase applications={applications.filter(a=>a.featured)} products={products}/></section>,

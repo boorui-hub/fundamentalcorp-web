@@ -16,8 +16,8 @@ function getAppInfo(app: Application, locale: string) {
   if (locale === 'zh') return { title: app.title, headline: app.headline || app.title, desc: app.description }
   const mapping: Record<string, { en: { title: string; headline: string; desc: string }; vi: { title: string; headline: string; desc: string } }> = {
     'smart-car': {
-      en: { title: 'Smart Cockpit', headline: 'From Startup to Every Journey', desc: 'AEC-Q100 certified storage meeting stringent automotive reliability requirements for clusters and IVI.' },
-      vi: { title: 'Buồng lái thông minh', headline: 'Từ lúc khởi động đến mọi hành trình', desc: 'Bộ nhớ chuẩn AEC-Q100 đáp ứng độ tin cậy khắt khe của ngành ô tô.' }
+      en: { title: 'Smart Cockpit', headline: 'From Startup to Every Journey', desc: 'Wide-temperature storage for clusters and IVI, with reliability parameters confirmed per ordering code.' },
+      vi: { title: 'Buồng lái thông minh', headline: 'Từ lúc khởi động đến mọi hành trình', desc: 'Bộ nhớ dải nhiệt rộng cho cụm đồng hồ và IVI, thông số độ tin cậy xác nhận theo mã hàng.' }
     },
     'industrial-pc': {
       en: { title: 'Industrial PC & Automation', headline: 'Hardware-Level PLP & Anti-Sulfuration', desc: 'Guarding against strong vibration and grid dips for 24/7 uninterrupted industrial operations.' },
@@ -83,7 +83,7 @@ function Scene({
             {related.length ? related.slice(0,3).map(p=>(
               <Link href={'/products/'+p.slug} key={p.id}>
                 {p.category}
-                {p.isSample ? (locale === 'zh' ? ' · 系列示例' : ' · Sample') : ''}
+                {p.isSample ? (locale === 'zh' ? ' · 参考配置' : ' · Reference') : ''}
                 <ArrowUpRight size={14} aria-hidden="true"/>
               </Link>
             )) : (

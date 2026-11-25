@@ -1,6 +1,6 @@
 'use client'
 
-import React, {useEffect, useMemo, useRef, useState} from 'react'
+import React, {useEffect, useMemo, useState} from 'react'
 import type {ComponentProps} from 'react'
 import Link from 'next/link'
 import {
@@ -20,9 +20,10 @@ import {
   Watch
 } from 'lucide-react'
 import type {Product} from '@/payload-types'
-import type {TemplatePages} from '../contracts'
+import type {CatalogDoc, TemplatePages} from '../contracts'
 import {DEFAULT_SPEC_COLUMNS, resolveSpecCell, type SpecColumn, type SpecColumnSource} from '@/lib/product-catalog'
 import {useI18n} from './i18n'
+import {scrollToSectionHeading, settleAtSectionHeading} from './scroll-to-section'
 import './product-lines-light.css'
 import './series-page-light.css'
 
@@ -78,7 +79,6 @@ export default function SeriesPage(props: ComponentProps<NonNullable<TemplatePag
   const [exporting, setExporting] = useState(false)
   const [exportNote, setExportNote] = useState('')
   const [activeTab, setActiveTab] = useState('specs')
-  const sectionRefs = useRef(new Map<string, HTMLElement>())
 
   const marking = useMemo(() => line.name.split(/[/／]/).map((part) => part.trim()).filter(Boolean).slice(0, 3), [line.name])
   const advantages = useMemo(() => (line.advantages ?? []).map((item) => item.text).filter(Boolean), [line.advantages])
@@ -94,43 +94,54 @@ export default function SeriesPage(props: ComponentProps<NonNullable<TemplatePag
   const inquiryUrl = `/inquiry?product=${encodeURIComponent(line.name)}&series=${encodeURIComponent(line.slug)}`
   const publicDocs = documents.filter((doc) => doc.distribution === 'public' && doc.url)
   const requestDocs = documents.filter((doc) => doc.distribution !== 'public' || !doc.url)
+  const docMeta = (doc: CatalogDoc) => {
+    const list = (doc.modelNumbers ?? []).slice(0, 3)
+    const rest = Math.max((doc.modelNumbers?.length ?? 0) - list.length, 0)
+    if (!list.length) return t('sp.doc_all_models', '全系列型号适用')
+    return `${t('sp.doc_for', '适用型号')} · ${list.join(' / ')}${rest > 0 ? ` · +${rest}` : ''}`
+  }
 
   const tabs = useMemo(() => {
     const list = [{id: 'specs', label: t('sp.nav_specs', '产品参数')}]
     if (features.length) list.push({id: 'features', label: t('sp.nav_features', '产品特性')})
     if (applications.length) list.push({id: 'applications', label: t('sp.nav_apps', '应用领域')})
-    if (documents.length) list.push({id: 'downloads', label: t('sp.nav_downloads', '资料下载')})
     if (platforms.length) list.push({id: 'platforms', label: t('sp.nav_platforms', '兼容平台')})
+    if (documents.length) list.push({id: 'downloads', label: t('sp.nav_downloads', '资料下载')})
     return list
   }, [t, features.length, applications.length, documents.length, platforms.length])
 
   useEffect(() => {
-    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]
-        if (visible?.target.id) setActiveTab(visible.target.id)
-      },
-      {rootMargin: '-150px 0px -60% 0px', threshold: 0}
-    )
-    for (const tab of tabs) {
-      const node = document.getElementById(tab.id)
-      if (node) {
-        sectionRefs.current.set(tab.id, node)
-        observer.observe(node)
+    // 用位置判定当前板块：IntersectionObserver 在平滑滚动时按批次回调，
+    // 落点处常常只收到后一个板块的进入事件，标签会高亮错。
+    const update = () => {
+      const bar = document.querySelector('.sp-tabbar')
+      const limit = (bar?.getBoundingClientRect().bottom ?? 0) + 2
+      let current = tabs[0]?.id ?? ''
+      for (const tab of tabs) {
+        const node = document.getElementById(tab.id)
+        if (node && node.getBoundingClientRect().top <= limit) current = tab.id
       }
+      setActiveTab(current)
     }
-    return () => observer.disconnect()
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tabs.length])
+    update()
+    window.addEventListener('scroll', update, {passive: true})
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [tabs])
 
   function gotoTab(id: string) {
-    const node = sectionRefs.current.get(id) ?? document.getElementById(id)
-    if (!node) return
-    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-    node.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block: 'start'})
+    scrollToSectionHeading(id, '.sp-tabbar')
     setActiveTab(id)
   }
+
+  // 带 hash 刷新/分享时浏览器与 Next 都会按 section 顶边落位，标题会被吸顶栏挡住，这里校正。
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    if (id) settleAtSectionHeading(id, '.sp-tabbar')
+  }, [])
 
   const allIds = useMemo(() => models.map((model) => model.id), [models])
   const allPicked = allIds.length > 0 && picked.length === allIds.length
@@ -351,34 +362,6 @@ export default function SeriesPage(props: ComponentProps<NonNullable<TemplatePag
           </section>
         )}
 
-        {!!documents.length && (
-          <section id="downloads" className="sp-section">
-            <h2 className="sp-sec-title">{t('sp.sec_downloads', '资料下载')}</h2>
-            <div className="sp-downloads">
-              {publicDocs.map((doc) => (
-                <a className="sp-dl" key={doc.id} href={doc.url ?? '#'} download>
-                  <span className="sp-dl-ico"><Download size={17} /></span>
-                  <span>
-                    <span className="sp-dl-name"><FileText size={14} /> {doc.title}</span>
-                    <span className="sp-dl-meta">{doc.version} · {t('sp.doc_public', '公开下载')}</span>
-                  </span>
-                  <span className="sp-dl-go">{t('sp.doc_download', '下载')}</span>
-                </a>
-              ))}
-              {requestDocs.map((doc) => (
-                <Link className="sp-dl" key={doc.id} href={`/inquiry?document=${doc.id}&documentTitle=${encodeURIComponent(doc.title)}`}>
-                  <span className="sp-dl-ico"><ShieldCheck size={17} /></span>
-                  <span>
-                    <span className="sp-dl-name">{doc.title}</span>
-                    <span className="sp-dl-meta">{doc.version} · {doc.summary || t('sp.doc_request', '提交申请后由工程师发送')}</span>
-                  </span>
-                  <span className="sp-dl-go">{t('sp.doc_apply', '申请资料')}</span>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
-
         {!!platforms.length && (
           <section id="platforms" className="sp-section">
             <h2 className="sp-sec-title">{t('sp.sec_platforms', '兼容平台')}</h2>
@@ -391,6 +374,34 @@ export default function SeriesPage(props: ComponentProps<NonNullable<TemplatePag
               ))}
             </div>
             <p className="sp-note">{t('sp.platforms_note', '（产品支持主流平台，此处仅展示部分。）')}</p>
+          </section>
+        )}
+
+        {!!documents.length && (
+          <section id="downloads" className="sp-section">
+            <h2 className="sp-sec-title">{t('sp.sec_downloads', '资料下载')}</h2>
+            <div className="sp-downloads">
+              {publicDocs.map((doc) => (
+                <a className="sp-dl" key={doc.id} href={doc.url ?? '#'} download>
+                  <span className="sp-dl-ico"><Download size={17} /></span>
+                  <span>
+                    <span className="sp-dl-name"><FileText size={14} /> {doc.title}</span>
+                    <span className="sp-dl-meta">{docMeta(doc)}</span>
+                  </span>
+                  <span className="sp-dl-go">{t('sp.doc_download', '下载')}</span>
+                </a>
+              ))}
+              {requestDocs.map((doc) => (
+                <Link className="sp-dl" key={doc.id} href={`/inquiry?document=${doc.id}&documentTitle=${encodeURIComponent(doc.title)}`}>
+                  <span className="sp-dl-ico"><ShieldCheck size={17} /></span>
+                  <span>
+                    <span className="sp-dl-name">{doc.title}</span>
+                    <span className="sp-dl-meta">{docMeta(doc)} · {doc.summary || t('sp.doc_request', '提交申请后由工程师发送')}</span>
+                  </span>
+                  <span className="sp-dl-go">{t('sp.doc_apply', '申请资料')}</span>
+                </Link>
+              ))}
+            </div>
           </section>
         )}
         <div className="sp-tail" />

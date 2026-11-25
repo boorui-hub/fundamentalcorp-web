@@ -10,7 +10,7 @@ export async function generateMetadata(){const locale=await getServerLocale();re
 export default async function Page({searchParams}:{searchParams:Promise<InquiryQuery>}){
  const locale=await getServerLocale()
  const raw=await searchParams,q:InquiryQuery={}
- for(const key of ['product','application','scenario','document','productId'] as const)if(typeof raw[key]==='string')q[key]=raw[key].slice(0,160)
+ for(const key of ['product','application','scenario','document','productId','model','intent'] as const)if(typeof raw[key]==='string')q[key]=raw[key].slice(0,160)
  const scene=await siteApplication(q.scenario||q.application||'',locale)
  if(scene){q.scenario=scene.slug;q.scenarioTitle=scene.title;q.application=scene.industry||undefined}
  if(q.document&&/^\d+$/.test(q.document)){const doc=await (await cms()).find({collection:'documents',overrideAccess:true,where:{and:[{id:{equals:Number(q.document)}},{publicationStatus:{equals:'published'}}]},limit:1,depth:0,locale});if(doc.docs[0])q.documentTitle=doc.docs[0].title;else delete q.document}

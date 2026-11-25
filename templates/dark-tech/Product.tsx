@@ -1,13 +1,12 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import {
   Activity,
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
   Box,
   Camera,
   Car,
@@ -23,9 +22,10 @@ import {
 } from 'lucide-react'
 import type { ComponentProps } from 'react'
 import type { Series } from '@/payload-types'
-import type { TemplatePages } from '../contracts'
+import type { CatalogDoc, TemplatePages } from '../contracts'
 import { DEFAULT_SPEC_COLUMNS, resolveSpecCell, type SpecColumn } from '@/lib/product-catalog'
 import { useI18n } from './i18n'
+import { scrollToSectionHeading, settleAtSectionHeading } from './scroll-to-section'
 import './product-detail-light.css'
 
 const APP_ICONS: Record<string, React.ComponentType<{ size?: number; strokeWidth?: number }>> = {
@@ -51,12 +51,23 @@ const DEFAULT_GALLERY_IMAGES = [
 const columnsOf = (line?: Series): SpecColumn[] =>
   line?.tableColumns?.length ? line.tableColumns.map((column) => ({label: column.label, source: column.source})) : DEFAULT_SPEC_COLUMNS
 
-export default function Product({ d, applications = [], documents = [], models = [] }: ComponentProps<TemplatePages['Product']>) {
+export default function Product({ d, documents = [], models = [] }: ComponentProps<TemplatePages['Product']>) {
   const { t, locale } = useI18n()
   const [selectedImgIdx, setSelectedImgIdx] = useState(0)
 
   const line = d.series && typeof d.series === 'object' ? d.series : undefined
   const columns = columnsOf(line)
+
+  const jumpTo = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    event.preventDefault()
+    scrollToSectionHeading(id, '.pro-nav-bar-wrap')
+  }
+
+  // 带 hash 刷新/分享时浏览器与 Next 都会按 section 顶边落位，标题会被吸顶栏挡住，这里校正。
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    if (id) settleAtSectionHeading(id, '.pro-nav-bar-wrap')
+  }, [])
 
   // 参数表展示同系列全部型号（与原型一致），当前型号高亮。
   const specRows = models.length ? models : [d]
@@ -99,8 +110,16 @@ export default function Product({ d, applications = [], documents = [], models =
     ? line.platforms.map((platform, index) => ({ no: String(index + 1).padStart(2, '0'), name: platform.name, vendor: platform.vendor || '' }))
     : []
 
-  const publicDocs = documents.filter((doc) => doc.distribution === 'public' && doc.url)
-  const requestDocs = documents.filter((doc) => doc.distribution !== 'public' || !doc.url)
+  const model = d.modelNumber?.trim() || ''
+  // 型号页只列覆盖本料号的资料；料号缺失时退回展示全部关联资料，避免把系列资料整批藏起来。
+  const matched = model ? documents.filter((doc) => (doc.modelNumbers ?? []).includes(model)) : documents
+  const publicDocs = matched.filter((doc) => doc.distribution === 'public' && doc.url)
+  const requestDocs = matched.filter((doc) => doc.distribution !== 'public' || !doc.url)
+  const docModels = (doc: CatalogDoc) => {
+    const list = (doc.modelNumbers ?? []).slice(0, 3)
+    const rest = Math.max((doc.modelNumbers?.length ?? 0) - list.length, 0)
+    return [list.join(' / '), rest > 0 ? `+${rest}` : ''].filter(Boolean).join(' · ')
+  }
 
   return (
     <div className="product-detail-page">
@@ -172,11 +191,11 @@ export default function Product({ d, applications = [], documents = [], models =
           </Link>
 
           <nav className="pro-nav-tabs">
-            <a href="#section-specs">{t('pd.nav_specs', '产品参数')}</a>
-            <a href="#section-features">{t('pd.nav_features', '产品特性')}</a>
-            <a href="#section-applications">{t('pd.nav_apps', '应用领域')}</a>
-            <a href="#section-downloads">{t('pd.nav_downloads', '资料下载')}</a>
-            <a href="#section-platforms">{t('pd.nav_platforms', '兼容平台')}</a>
+            <a href="#section-specs" onClick={(event) => jumpTo(event, 'section-specs')}>{t('pd.nav_specs', '产品参数')}</a>
+            <a href="#section-features" onClick={(event) => jumpTo(event, 'section-features')}>{t('pd.nav_features', '产品特性')}</a>
+            <a href="#section-applications" onClick={(event) => jumpTo(event, 'section-applications')}>{t('pd.nav_apps', '应用领域')}</a>
+            <a href="#section-platforms" onClick={(event) => jumpTo(event, 'section-platforms')}>{t('pd.nav_platforms', '兼容平台')}</a>
+            <a href="#section-downloads" onClick={(event) => jumpTo(event, 'section-downloads')}>{t('pd.nav_downloads', '资料下载')}</a>
           </nav>
         </div>
       </div>
@@ -267,59 +286,9 @@ export default function Product({ d, applications = [], documents = [], models =
             )
           })}
         </div>
-
-        {!!applications.length && (
-          <div className="pro-app-links">
-            {applications.slice(0, 6).map((app) => (
-              <Link key={app.id} href={`/applications/${app.slug}`}>
-                {app.title} <ArrowUpRight size={14} />
-              </Link>
-            ))}
-          </div>
-        )}
       </section>
 
-      {/* 6. Section 4: 资料下载 (Download) */}
-      <section id="section-downloads" className="pro-section">
-        <div className="pro-sec-header">
-          <h2 className="pro-sec-title">{t('pd.nav_downloads', '资料下载')}</h2>
-          <p className="pro-sec-sub">Download</p>
-        </div>
-
-        {documents.length ? (
-          <div className="pro-downloads">
-            {publicDocs.map((doc) => (
-              <div className="pro-download-row" key={doc.id}>
-                <div>
-                  <span className="pro-download-name"><FileText size={16} /> {doc.title}</span>
-                  <small>{doc.version} · {t('pd.doc_public', '公开下载')}</small>
-                </div>
-                <a className="pro-download-btn" href={doc.url ?? '#'} download>
-                  <Download size={16} /> {t('pd.doc_download', '下载')}
-                </a>
-              </div>
-            ))}
-            {requestDocs.map((doc) => (
-              <div className="pro-download-row" key={doc.id}>
-                <div>
-                  <span className="pro-download-name"><ShieldCheck size={16} /> {doc.title}</span>
-                  <small>{doc.version} · {t('pd.doc_request', '需提交申请，审核通过后由工程师发送')} · {doc.summary || ''}</small>
-                </div>
-                <Link className="pro-download-btn is-ghost" href={`/inquiry?document=${doc.id}&documentTitle=${encodeURIComponent(doc.title)}`}>
-                  {t('pd.doc_apply', '申请资料')} <ArrowRight size={15} />
-                </Link>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="pro-downloads pro-downloads-empty">
-            <p>{t('pd.doc_none', '该型号的完整规格书与设计指南正在整理，可先向工程师索取。')}</p>
-            <Link className="pro-download-btn" href={inquiryUrl}>{t('pd.doc_apply', '申请资料')} <ArrowRight size={15} /></Link>
-          </div>
-        )}
-      </section>
-
-      {/* 7. Section 5: 兼容平台 (Compatible Platforms) */}
+      {/* 6. Section 4: 兼容平台 (Compatible Platforms) */}
       <section id="section-platforms" className="pro-section">
         <div className="pro-sec-header">
           <h2 className="pro-sec-title">{t('pd.sec_platforms_title', '兼容平台')}</h2>
@@ -344,6 +313,46 @@ export default function Product({ d, applications = [], documents = [], models =
           <div className="pro-platform-contact">
             <span>{t('pd.plat_more', '如需更多接口的主流平台验证报告，')}</span>
             <Link href={inquiryUrl}>{t('pd.plat_contact_link', '由此处联系我们')}</Link>
+          </div>
+        )}
+      </section>
+
+      {/* 7. Section 5: 资料下载 (Download) */}
+      <section id="section-downloads" className="pro-section">
+        <div className="pro-sec-header">
+          <h2 className="pro-sec-title">{t('pd.nav_downloads', '资料下载')}</h2>
+          <p className="pro-sec-sub">Download</p>
+        </div>
+
+        {matched.length ? (
+          <div className="pro-downloads">
+            {publicDocs.map((doc) => (
+              <div className="pro-download-row" key={doc.id}>
+                <div>
+                  <span className="pro-download-name"><FileText size={16} /> {doc.title}</span>
+                  {docModels(doc) && <small>{t('pd.doc_for', '适用型号')} · {docModels(doc)}</small>}
+                </div>
+                <a className="pro-download-btn" href={doc.url ?? '#'} download>
+                  <Download size={16} /> {t('pd.doc_download', '下载')}
+                </a>
+              </div>
+            ))}
+            {requestDocs.map((doc) => (
+              <div className="pro-download-row" key={doc.id}>
+                <div>
+                  <span className="pro-download-name"><ShieldCheck size={16} /> {doc.title}</span>
+                  <small>{[docModels(doc) && `${t('pd.doc_for', '适用型号')} · ${docModels(doc)}`, t('pd.doc_request', '需提交申请，审核通过后由工程师发送')].filter(Boolean).join(' · ')}</small>
+                </div>
+                <Link className="pro-download-btn is-ghost" href={`/inquiry?document=${doc.id}&documentTitle=${encodeURIComponent(doc.title)}`}>
+                  {t('pd.doc_apply', '申请资料')} <ArrowRight size={15} />
+                </Link>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="pro-downloads pro-downloads-empty">
+            <p>{t('pd.doc_none', '该料号暂无公开规格书；在此提交申请，我们核对后发送给你。')}</p>
+            <Link className="pro-download-btn" href={`${inquiryUrl}&intent=datasheet`}>{t('pd.doc_request_apply', '申请补充规格书')} <ArrowRight size={15} /></Link>
           </div>
         )}
       </section>

@@ -61,7 +61,7 @@ export default function ApplicationShowcase({
               related.map((p) => (
                 <Link key={p.id} href={'/products/' + p.slug}>
                   {p.category}
-                  {p.isSample ? ` · ${t('apps.sample_badge', '示例')}` : ''}{' '}
+                  {p.isSample ? ` · ${t('apps.sample_badge', '参考配置')}` : ''}{' '}
                   <ArrowUpRight size={14} />
                 </Link>
               ))

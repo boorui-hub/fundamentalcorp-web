@@ -15,20 +15,20 @@ function getScenarioDetails(slug: string, locale: string) {
     'smart-car': {
       en: {
         title: 'Smart Cockpit & In-Vehicle Infotainment',
-        desc: 'AEC-Q100 Grade 2 certified UFS & eMMC storage engineered for instrument clusters, navigation, and infotainment systems.',
+        desc: 'Wide-temperature UFS and eMMC storage for instrument clusters, navigation and infotainment systems, with the operating temperature range stated per ordering code.',
         eyebrow: 'AUTOMOTIVE',
         needs: [
-          { title: 'Automotive Compliance', description: 'AEC-Q100 Grade 2 (-40°C ~ +105°C) and IATF 16949 certified.' },
+          { title: 'Temperature grades', description: 'Automotive codes are listed with their confirmed operating range, up to -40°C ~ +105°C; qualification documents are provided per model on request.' },
           { title: 'Power-Loss Immunity', description: 'Hardware-level protection preventing data corruption during engine cranks.' },
           { title: 'High Read Throughput', description: 'Up to 2100 MB/s sequential read for instant OS boot-up.' }
         ]
       },
       vi: {
         title: 'Buồng lái thông minh & Giải trí ô tô',
-        desc: 'Bộ nhớ UFS và eMMC đạt chuẩn AEC-Q100 Grade 2 cho bảng điều khiển, điều hướng và hệ thống giải trí.',
+        desc: 'Bộ nhớ UFS và eMMC dải nhiệt rộng cho bảng điều khiển, điều hướng và hệ thống giải trí, dải nhiệt độ ghi rõ theo từng mã hàng.',
         eyebrow: 'CHUẨN Ô TÔ',
         needs: [
-          { title: 'Tiêu chuẩn ô tô', description: 'Đạt chuẩn AEC-Q100 Grade 2 (-40°C ~ +105°C) và IATF 16949.' },
+          { title: 'Cấp nhiệt độ', description: 'Mã hàng ô tô ghi rõ dải nhiệt hoạt động đã xác nhận, tới -40°C ~ +105°C; tài liệu kiểm định cung cấp theo yêu cầu.' },
           { title: 'Bảo vệ mất điện', description: 'Bảo vệ cấp phần cứng chống hỏng dữ liệu khi khởi động xe.' },
           { title: 'Tốc độ đọc cao', description: 'Tốc độ đọc tuần tự lên đến 2100 MB/s cho khởi động tức thì.' }
         ]
@@ -93,9 +93,7 @@ export default function Application({d,slug,products=[]}:ComponentProps<Template
   const eyebrow = localized?.eyebrow || d.eyebrow || 'APPLICATION'
   const needs = localized?.needs || d.needs || [{title: locale === 'zh' ? '系统适配' : 'System Compatibility', description: locale === 'zh' ? '确认接口、容量、负载与运行条件。' : 'Confirm interface, capacity, workload and operating conditions.'}]
 
-  const tbdInterface = locale === 'zh' ? '接口待确认' : (locale === 'vi' ? 'Giao tiếp chờ xác nhận' : 'Interface TBD')
-  const tbdCapacity = locale === 'zh' ? '容量待确认' : (locale === 'vi' ? 'Dung lượng chờ xác nhận' : 'Capacity TBD')
-  const sampleNote = locale === 'zh' ? '系列示例 · 参数与适配范围待确认' : (locale === 'vi' ? 'Mẫu tham khảo · Tham số chờ xác nhận' : 'Sample Item · Specs to confirm')
+  const sampleNote = locale === 'zh' ? '参考配置 · 具体参数以规格书为准' : (locale === 'vi' ? 'Cấu hình tham khảo · thông số cuối căn cứ datasheet' : 'Reference configuration · final parameters per datasheet')
   const sysVerifyNote = locale === 'zh' ? '具体适配需结合系统验证' : (locale === 'vi' ? 'Cần xác minh hệ thống thực tế' : 'Requires system verification')
 
   return (
@@ -152,7 +150,9 @@ export default function Application({d,slug,products=[]}:ComponentProps<Template
               <span>{p.category}</span>
               <div>
                 <h3>{p.name}</h3>
-                <p>{p.interface||tbdInterface} · {p.capacity||tbdCapacity}</p>
+                {!![p.interface, p.capacity].filter(Boolean).length && (
+                  <p>{[p.interface, p.capacity].filter(Boolean).join(' · ')}</p>
+                )}
                 <small>{p.isSample ? sampleNote : sysVerifyNote}</small>
               </div>
               <ArrowUpRight/>

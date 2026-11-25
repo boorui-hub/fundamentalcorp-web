@@ -6,13 +6,14 @@ import {ArrowUpRight, Download, FileText, Search, ShieldCheck, X} from 'lucide-r
 import type {ComponentProps} from 'react'
 import type {CatalogDoc, TemplatePages} from '../contracts'
 import type {Product, Series} from '@/payload-types'
-import {DEFAULT_SPEC_COLUMNS, resolveSpecCell, type SpecColumn} from '@/lib/product-catalog'
+import {DEFAULT_SPEC_COLUMNS, comparisonSpecColumns, paginateRows, resolveSpecCell, type SpecColumn} from '@/lib/product-catalog'
 import {useI18n} from './i18n'
 import './spec-catalog-light.css'
 
 type Filters = {q: string; capacity: string; temperature: string; package: string}
 
 const COMPARE_LIMIT = 4
+const PAGE_SIZE = 20
 
 const seriesIdOf = (product: Product): number | undefined => {
   if (typeof product.series === 'number') return product.series
@@ -62,6 +63,7 @@ export default function Catalog({products,query,series=[],documents=[],scenarios
   })
   const [filters, setFilters] = useState<Filters>({q: query.q ?? '', capacity: query.capacity ?? '', temperature: query.temperature ?? '', package: ''})
   const [selected, setSelected] = useState<number[]>([])
+  const [page, setPage] = useState(() => Number(query.page) || 1)
   const [exporting, setExporting] = useState(false)
   const [exportNote, setExportNote] = useState('')
 
@@ -106,21 +108,25 @@ export default function Catalog({products,query,series=[],documents=[],scenarios
     [scoped, filters]
   )
 
-  const chosen = useMemo(() => rows.filter((p) => selected.includes(p.id)), [rows, selected])
+  const chosen = useMemo(() => selected.map((id) => products.find((product) => product.id === id)).filter((product): product is Product => !!product), [products, selected])
+  const paged = useMemo(() => paginateRows(rows, page, PAGE_SIZE), [rows, page])
+  const pageRows = paged.rows
   // 对比表最多并列 4 列，再多就只能横向滚动；其余所选仍会进入 Excel 导出。
   const compared = chosen.slice(0, COMPARE_LIMIT)
-  const compareColumns = compared.length > 1 ? columnsFor(series.find((item) => item.id === seriesIdOf(compared[0]))) : []
+  const compareColumns = compared.length > 1 ? comparisonSpecColumns(compared, series) : []
 
   function toggle(id: number) {
     setSelected((current) => (current.includes(id) ? current.filter((x) => x !== id) : [...current, id]))
   }
   function setFilter(key: keyof Filters, value: string) {
     setFilters((current) => ({...current, [key]: value}))
+    setPage(1)
   }
   function resetFilters() {
     setFilters({q: '', capacity: '', temperature: '', package: ''})
     setActiveSeries('')
     setSelected([])
+    setPage(1)
   }
 
   const inquiryHref = (() => {
@@ -169,17 +175,22 @@ export default function Catalog({products,query,series=[],documents=[],scenarios
   }
 
   const docLabel = (doc: CatalogDoc) => (doc.distribution === 'public' ? t('catalog.doc_public', '规格书') : t('catalog.doc_request', '申请下载'))
+  const rangeStart = rows.length ? (paged.page - 1) * PAGE_SIZE + 1 : 0
+  const rangeEnd = Math.min(paged.page * PAGE_SIZE, rows.length)
+  const firstPage = Math.max(1, Math.min(paged.page - 2, paged.totalPages - 4))
+  const lastPage = Math.min(paged.totalPages, firstPage + 4)
+  const paginationPages = Array.from({length: Math.max(0, lastPage - firstPage + 1)}, (_, index) => firstPage + index)
 
   return (
     <section className="spec-catalog" aria-label={t('catalog.title', '产品选型目录')}>
       <div className="spec-catalog-inner">
         <nav className="spec-catalog-tabs" aria-label={t('catalog.tabs', '产品系列')}>
-          <button type="button" className={!activeSeries ? 'is-active' : ''} onClick={() => setActiveSeries('')}>
+          <button type="button" className={!activeSeries ? 'is-active' : ''} onClick={() => {setActiveSeries('');setPage(1)}}>
             {t('catalog.tab_all', '全部系列')}
             <small>{products.length}</small>
           </button>
           {series.map((item) => (
-            <button type="button" key={item.id} className={activeSeries === item.slug ? 'is-active' : ''} onClick={() => setActiveSeries(item.slug)}>
+            <button type="button" key={item.id} className={activeSeries === item.slug ? 'is-active' : ''} onClick={() => {setActiveSeries(item.slug);setPage(1)}}>
               {item.name}
               <small>{products.filter((p) => seriesIdOf(p) === item.id).length}</small>
             </button>
@@ -197,7 +208,7 @@ export default function Catalog({products,query,series=[],documents=[],scenarios
               {t('catalog.select_none', '清空')}
             </button>
             <span aria-live="polite">
-              {t('catalog.selected', `已选 ${selected.length} / ${rows.length} 项`).replace('{n}', String(selected.length))}
+              {t('catalog.selected_count', '已选 {n} 项').replace('{n}', String(selected.length))}
             </span>
           </div>
           <div className="spec-catalog-search">
@@ -254,7 +265,7 @@ export default function Catalog({products,query,series=[],documents=[],scenarios
                       <input
                         type="checkbox"
                         aria-label={t('catalog.select_all', '全选')}
-                        checked={!!rows.length && rows.every((p) => selected.includes(p.id))}
+                        checked={!!pageRows.length && pageRows.every((p) => selected.includes(p.id))}
                         onChange={(event) => setSelected(event.target.checked ? rows.map((p) => p.id) : [])}
                       />
                     </th>
@@ -265,7 +276,7 @@ export default function Catalog({products,query,series=[],documents=[],scenarios
                   </tr>
                 </thead>
                 <tbody>
-                  {rows.map((p) => {
+                  {pageRows.map((p) => {
                     const docs = docsOf(p)
                     return (
                       <tr key={p.id} className={selected.includes(p.id) ? 'is-chosen' : ''} onClick={(event) => {
@@ -318,10 +329,25 @@ export default function Catalog({products,query,series=[],documents=[],scenarios
               </table>
             </div>
 
-            <p className="spec-catalog-count">
-              {t('catalog.row_count', `共 ${rows.length} 项`).replace('{n}', String(rows.length))}
+            <p className="spec-catalog-count" aria-live="polite">
+              {t('catalog.page_range', '显示 {start}-{end} / 共 {n} 项').replace('{start}', String(rangeStart)).replace('{end}', String(rangeEnd)).replace('{n}', String(rows.length))}
               {activeSeries && ` · ${line?.name ?? ''}`}
             </p>
+            {paged.totalPages > 1 && (
+              <nav className="spec-catalog-pagination" aria-label={t('catalog.pagination', '目录分页')}>
+                <button type="button" className="spec-quiet" disabled={paged.page === 1} onClick={() => {setPage(paged.page - 1);document.querySelector('.spec-catalog-tablewrap')?.scrollIntoView({block:'start'})}}>
+                  {t('catalog.prev_page', '上一页')}
+                </button>
+                {paginationPages.map((pageNumber) => (
+                  <button type="button" key={pageNumber} className={paged.page === pageNumber ? 'is-current' : ''} aria-current={paged.page === pageNumber ? 'page' : undefined} onClick={() => {setPage(pageNumber);document.querySelector('.spec-catalog-tablewrap')?.scrollIntoView({block:'start'})}}>
+                    {pageNumber}
+                  </button>
+                ))}
+                <button type="button" className="spec-quiet" disabled={paged.page === paged.totalPages} onClick={() => {setPage(paged.page + 1);document.querySelector('.spec-catalog-tablewrap')?.scrollIntoView({block:'start'})}}>
+                  {t('catalog.next_page', '下一页')}
+                </button>
+              </nav>
+            )}
             <p className="spec-catalog-footnote">{line?.note || t('catalog.sample_note', '*数据来源于内部测试，实际性能随设备配置与测试环境可能有所不同。')}</p>
           </>
         ) : (

@@ -7,6 +7,11 @@ import type {ComponentProps} from 'react'
 import type {TemplatePages} from '../contracts'
 import {useI18n, NEWS_CATEGORY_KEYS} from './i18n'
 
+function cardDate(value?: string | null){
+  if(!value)return ''
+  return value.slice(0,10).replaceAll('-','/')
+}
+
 export default function News({docs}:ComponentProps<TemplatePages['News']>){
   const {t, locale} = useI18n()
 
@@ -27,25 +32,32 @@ export default function News({docs}:ComponentProps<TemplatePages['News']>){
         eyebrow={introEyebrow}
         description={introDesc}
       />
-      <section className="page-content news-grid">
-        {docs.map(d=>{
-          const category = d.category ? t(NEWS_CATEGORY_KEYS[d.category] || '', d.category) : ''
+      <section className="page-content insight-section">
+        <div className="insight-grid">
+          {docs.map(d=>{
+            const category = d.category ? t(NEWS_CATEGORY_KEYS[d.category] || '', d.category) : ''
+            const date = cardDate(d.publishedAt)
 
-          return (
-            <article className="news-story editorial-story" key={d.id}>
-              <ContentImage image={d.image}/>
-              <span className="eyebrow">{category}</span>
-              <h2><Link href={`/blog/${d.slug}`}>{d.title}</Link></h2>
-              <p>{d.summary}</p>
-              <Link className="text-link" href={`/blog/${d.slug}`}>
-                {t('news.read_more', '阅读全文')} →
+            return (
+              <Link className="insight-card" href={`/blog/${d.slug}`} key={d.id}>
+                <div className="insight-card-body">
+                  <div className="insight-card-meta">
+                    {category && <span className="insight-card-category">{category}</span>}
+                    {date && <time dateTime={d.publishedAt || undefined}>{date}</time>}
+                  </div>
+                  <h2>{d.title}</h2>
+                  {d.summary && <p>{d.summary}</p>}
+                </div>
+                <div className="insight-card-visual">
+                  <ContentImage image={d.image} fallback/>
+                  {d.isSample && (
+                    <small>{locale === 'zh' ? '技术参考' : (locale === 'vi' ? 'Tham khảo kỹ thuật' : 'Technical Reference')}</small>
+                  )}
+                </div>
               </Link>
-              {d.isSample && (
-                <small>{locale === 'zh' ? '技术内容示例' : (locale === 'vi' ? 'Nội dung kỹ thuật mẫu' : 'Sample Article')}</small>
-              )}
-            </article>
-          )
-        })}
+            )
+          })}
+        </div>
         {!docs.length && (
           <p className="empty-state">{t('news.empty', '技术内容整理中。')}</p>
         )}

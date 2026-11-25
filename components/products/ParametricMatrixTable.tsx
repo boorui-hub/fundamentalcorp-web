@@ -25,7 +25,7 @@ export const DEFAULT_PARAMETRIC_DATA: Record<string, ParametricRow[]> = {
       capacity: '4GB',
       interfaceProtocol: 'eMMC 5.1 (JESD84-B51 HS400)',
       packageType: 'FBGA 153 Ball (11.5x13x1.0mm)',
-      temperature: '-40°C ~ +105°C (AEC-Q100 Grade 2)',
+      temperature: '-40°C ~ +105°C',
       seqReadWrite: 'Up to 140 / 40 MB/s (pSLC Mode)',
       voltage: 'VCC: 3.3V, VCCQ: 1.8V/3.3V',
       enduranceGrade: 'Automotive',
@@ -36,7 +36,7 @@ export const DEFAULT_PARAMETRIC_DATA: Record<string, ParametricRow[]> = {
       capacity: '8GB',
       interfaceProtocol: 'eMMC 5.1 (JESD84-B51 HS400)',
       packageType: 'FBGA 153 Ball (11.5x13x1.0mm)',
-      temperature: '-40°C ~ +105°C (AEC-Q100 Grade 2)',
+      temperature: '-40°C ~ +105°C',
       seqReadWrite: 'Up to 260 / 60 MB/s (pSLC Mode)',
       voltage: 'VCC: 3.3V, VCCQ: 1.8V/3.3V',
       enduranceGrade: 'Automotive',
@@ -47,7 +47,7 @@ export const DEFAULT_PARAMETRIC_DATA: Record<string, ParametricRow[]> = {
       capacity: '16GB',
       interfaceProtocol: 'eMMC 5.1 (JESD84-B51 HS400)',
       packageType: 'FBGA 153 Ball (11.5x13x1.0mm)',
-      temperature: '-40°C ~ +105°C (AEC-Q100 Grade 2)',
+      temperature: '-40°C ~ +105°C',
       seqReadWrite: 'Up to 280 / 80 MB/s',
       voltage: 'VCC: 3.3V, VCCQ: 1.8V/3.3V',
       enduranceGrade: 'Automotive',
@@ -58,7 +58,7 @@ export const DEFAULT_PARAMETRIC_DATA: Record<string, ParametricRow[]> = {
       capacity: '32GB',
       interfaceProtocol: 'eMMC 5.1 (JESD84-B51 HS400)',
       packageType: 'FBGA 153 Ball (11.5x13x1.0mm)',
-      temperature: '-40°C ~ +105°C (AEC-Q100 Grade 2)',
+      temperature: '-40°C ~ +105°C',
       seqReadWrite: 'Up to 310 / 140 MB/s',
       voltage: 'VCC: 3.3V, VCCQ: 1.8V/3.3V',
       enduranceGrade: 'Automotive',
@@ -69,7 +69,7 @@ export const DEFAULT_PARAMETRIC_DATA: Record<string, ParametricRow[]> = {
       capacity: '64GB',
       interfaceProtocol: 'eMMC 5.1 (JESD84-B51 HS400)',
       packageType: 'FBGA 153 Ball (11.5x13x1.2mm)',
-      temperature: '-40°C ~ +105°C (AEC-Q100 Grade 2)',
+      temperature: '-40°C ~ +105°C',
       seqReadWrite: 'Up to 320 / 220 MB/s',
       voltage: 'VCC: 3.3V, VCCQ: 1.8V/3.3V',
       enduranceGrade: 'Automotive',
@@ -80,7 +80,7 @@ export const DEFAULT_PARAMETRIC_DATA: Record<string, ParametricRow[]> = {
       capacity: '128GB',
       interfaceProtocol: 'eMMC 5.1 (JESD84-B51 HS400)',
       packageType: 'FBGA 153 Ball (11.5x13x1.2mm)',
-      temperature: '-40°C ~ +85°C (AEC-Q100 Grade 3)',
+      temperature: '-40°C ~ +85°C',
       seqReadWrite: 'Up to 330 / 240 MB/s',
       voltage: 'VCC: 3.3V, VCCQ: 1.8V/3.3V',
       enduranceGrade: 'Automotive',
@@ -126,7 +126,7 @@ export const DEFAULT_PARAMETRIC_DATA: Record<string, ParametricRow[]> = {
       capacity: '64GB',
       interfaceProtocol: 'UFS 2.1 Gear3 2L (JESD220C)',
       packageType: 'FBGA 153 Ball (11.5x13x1.2mm)',
-      temperature: '-40°C ~ +105°C (AEC-Q100 Grade 2)',
+      temperature: '-40°C ~ +105°C',
       seqReadWrite: 'Up to 950 / 600 MB/s',
       voltage: 'VCC: 3.3V, VCCQ: 1.8V',
       enduranceGrade: 'Automotive',
@@ -137,7 +137,7 @@ export const DEFAULT_PARAMETRIC_DATA: Record<string, ParametricRow[]> = {
       capacity: '128GB',
       interfaceProtocol: 'UFS 2.1 Gear3 2L (JESD220C)',
       packageType: 'FBGA 153 Ball (11.5x13x1.2mm)',
-      temperature: '-40°C ~ +105°C (AEC-Q100 Grade 2)',
+      temperature: '-40°C ~ +105°C',
       seqReadWrite: 'Up to 1050 / 650 MB/s',
       voltage: 'VCC: 3.3V, VCCQ: 1.8V',
       enduranceGrade: 'Automotive',
@@ -148,7 +148,7 @@ export const DEFAULT_PARAMETRIC_DATA: Record<string, ParametricRow[]> = {
       capacity: '128GB',
       interfaceProtocol: 'UFS 3.1 Gear4 2L (JESD220E)',
       packageType: 'FBGA 153 Ball (11.5x13x1.2mm)',
-      temperature: '-40°C ~ +105°C (AEC-Q100 Grade 2)',
+      temperature: '-40°C ~ +105°C',
       seqReadWrite: 'Up to 1950 / 1200 MB/s',
       voltage: 'VCC: 2.5V, VCCQ: 1.2V',
       enduranceGrade: 'Automotive',
@@ -159,7 +159,7 @@ export const DEFAULT_PARAMETRIC_DATA: Record<string, ParametricRow[]> = {
       capacity: '256GB',
       interfaceProtocol: 'UFS 3.1 Gear4 2L (JESD220E)',
       packageType: 'FBGA 153 Ball (11.5x13x1.2mm)',
-      temperature: '-40°C ~ +105°C (AEC-Q100 Grade 2)',
+      temperature: '-40°C ~ +105°C',
       seqReadWrite: 'Up to 2100 / 1600 MB/s',
       voltage: 'VCC: 2.5V, VCCQ: 1.2V',
       enduranceGrade: 'Automotive',
@@ -205,7 +205,7 @@ export const DEFAULT_PARAMETRIC_DATA: Record<string, ParametricRow[]> = {
       capacity: '1Gb (128MB)',
       interfaceProtocol: 'Quad SPI (108MHz Clock)',
       packageType: 'WSON 8-pad (8x6mm)',
-      temperature: '-40°C ~ +105°C (AEC-Q100 Grade 2)',
+      temperature: '-40°C ~ +105°C',
       seqReadWrite: 'Max 108MHz Quad-IO (Up to 54MB/s)',
       voltage: '1.7V ~ 1.95V (Low Power)',
       enduranceGrade: 'Automotive',
@@ -238,7 +238,7 @@ export const DEFAULT_PARAMETRIC_DATA: Record<string, ParametricRow[]> = {
       capacity: '4Gb (512MB)',
       interfaceProtocol: 'Quad SPI (108MHz Clock)',
       packageType: 'WSON 8-pad (8x6mm)',
-      temperature: '-40°C ~ +105°C (AEC-Q100 Grade 2)',
+      temperature: '-40°C ~ +105°C',
       seqReadWrite: 'Max 108MHz Quad-IO (Up to 54MB/s)',
       voltage: '1.7V ~ 1.95V (Low Power)',
       enduranceGrade: 'Automotive',
@@ -321,7 +321,7 @@ export function ParametricMatrixTable({ product }: { product: Product }) {
             className={`filter-pill ${filterGrade === 'Automotive' ? 'active' : ''}`}
             onClick={() => setFilterGrade('Automotive')}
           >
-            {isEn ? 'Auto Grade (AEC-Q100)' : '车规级 (AEC-Q100)'}
+            {isEn ? 'Wide temperature' : '车规宽温'}
           </button>
         </div>
       </div>
@@ -348,8 +348,8 @@ export function ParametricMatrixTable({ product }: { product: Product }) {
                   <div className="mpn-badge-wrapper">
                     <strong className="mpn-text">{row.mpn}</strong>
                     {row.enduranceGrade === 'Automotive' && (
-                      <span className="badge-auto" title="AEC-Q100 Grade Qualified">
-                        AEC-Q100
+                      <span className="badge-auto" title="-40°C~+105°C 宽温区间，按型号核对">
+                        宽温
                       </span>
                     )}
                   </div>
@@ -406,11 +406,11 @@ export function ParametricMatrixTable({ product }: { product: Product }) {
             <CheckCircle2 size={16} />
           </span>
           <div className="notes-text">
-            <strong>{isEn ? 'Quality & Standards Compliance:' : '合规标准与质量认证：'}</strong>
+            <strong>{isEn ? 'Standards and confirmed parameters:' : '标准与已确认参数：'}</strong>
             <span>
               {isEn
-                ? 'All embedded memory modules adhere strictly to JEDEC JESD84-B51 / JESD220 standards, IATF 16949 certified manufacturing, ISO 9001, RoHS & REACH compliant. Customizable pSLC endurance and customer-specific firmware profiling available upon request.'
-                : '所有模组严格遵循 JEDEC JESD84-B51 / JESD220 规范，通过 IATF 16949 汽车质量体系认证制造，符合 ISO 9001、RoHS 与 REACH 环保要求。支持定制 pSLC 高耐久模式与深度固件调优。'}
+                ? 'Interface standards are public JEDEC specifications (for example JESD84-B51 for eMMC 5.1 and JESD220 for UFS). This table lists the parameters confirmed for each ordering code; pSLC endurance modes and firmware tuning are quoted per project.'
+                : '接口标准来自公开的 JEDEC 规范（如 eMMC 5.1 对应 JESD84-B51，UFS 对应 JESD220）。本表按料号列出已确认的参数；pSLC 高耐久模式与固件调优按项目单独确认。'}
             </span>
           </div>
         </div>

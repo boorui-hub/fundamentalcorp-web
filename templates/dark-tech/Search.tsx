@@ -117,7 +117,7 @@ export default function Search({results}:{results:SearchResults}) {
 
 function ResultRow({item, terms, label}:{item:SearchItem; terms:string[]; label:string}) {
   return (
-    <Link href={item.href} className="search-result">
+    <Link href={item.href} className="search-result" data-group={item.group}>
       <span className="search-result-group">{label}</span>
       <h2><Hit text={item.title} terms={terms} /></h2>
       {item.meta && <p className="search-result-meta">{item.meta}</p>}

@@ -97,12 +97,14 @@
   width: 100%;
   max-width: 1500px;
   margin: 0 auto;
-  padding: clamp(32px, 4vw, 54px) clamp(20px, 4vw, 56px) clamp(32px, 3.6vw, 46px);
+  /* 顶部留白压缩：整块内容紧贴头部下沿 */
+  padding: clamp(14px, 1.6vw, 22px) clamp(20px, 4vw, 56px) clamp(28px, 3.2vw, 40px);
 }
 
 .sc-hero-copy {
+  /* 撑满内容宽度，标题区才能相对整页居中（面包屑与徽标仍靠左） */
   width: 100%;
-  max-width: 880px;
+  max-width: none;
   min-width: 0;
 }
 
@@ -110,7 +112,7 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  margin-bottom: 22px;
+  margin-bottom: 16px;
   color: #6f83a1;
   font-size: 12.5px;
   line-height: 1.4;
@@ -158,14 +160,18 @@
 
 .sc-title {
   margin: 18px 0 12px !important;
+  text-align: center;
   font-size: clamp(34px, 3.6vw, 50px) !important;
   font-weight: 800 !important;
   line-height: 1.1 !important;
   letter-spacing: -1.6px;
 }
 
-.sc-intro {
+/* .sc-page p 的 margin 重置优先级更高，这里必须提级才能水平居中 */
+.sc-page .sc-intro {
   max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
   color: #4b6080;
   font-size: 15.5px;
   line-height: 1.75;
@@ -181,6 +187,8 @@
   max-width: 780px;
   min-height: 60px;
   margin-top: 26px;
+  margin-left: auto;
+  margin-right: auto;
   padding: 0 8px 0 17px;
   border: 1px solid #d3e3f7;
   border-radius: 15px;
@@ -285,7 +293,7 @@
 
 .sc-filter-row {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto auto;
   gap: 12px;
   align-items: center;
 }
@@ -340,6 +348,227 @@
 .sc-reset:hover {
   background: #f1f6fd !important;
   color: var(--sc-blue) !important;
+}
+
+/* ---------- 视图切换（平铺表格 / 型号+参数） ---------- */
+
+.sc-view-toggle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid #dfe8f5;
+  border-radius: 11px;
+  background: #fbfdff;
+}
+
+.sc-view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 8px !important;
+  color: #617694 !important;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.sc-view-btn:hover {
+  background: #eef4fd !important;
+  color: var(--sc-blue) !important;
+}
+
+.sc-view-btn.is-active {
+  background: var(--sc-blue) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 10px rgba(23, 103, 245, 0.22);
+}
+
+/* ---------- 型号 / 参数 双栏视图 ---------- */
+
+.sc-split {
+  display: grid;
+  grid-template-columns: 268px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.sc-split-parts {
+  position: sticky;
+  top: calc(var(--header-height) + 14px);
+  max-height: calc(100vh - var(--header-height) - 40px);
+  overflow: auto;
+  padding: 14px;
+  border: 1px solid var(--sc-line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--sc-shadow);
+}
+
+.sc-split-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  color: #6f83a1;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+
+.sc-split-head b {
+  color: var(--sc-blue);
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+.sc-split-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sc-split-part {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid transparent !important;
+  border-radius: 10px !important;
+  text-align: left;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.sc-split-part:hover {
+  background: #f4f8fe !important;
+  border-color: #e2ecf9 !important;
+}
+
+.sc-split-part.is-active {
+  background: #eef5ff !important;
+  border-color: #bcd6ff !important;
+}
+
+.sc-split-part-no {
+  color: var(--sc-ink);
+  font-size: 12.5px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.sc-split-part-name {
+  color: #7b8ca6;
+  font-size: 11.5px;
+}
+
+.sc-split-hint {
+  margin: 0 0 12px;
+  color: #8296b3;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.sc-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(288px, 1fr));
+  gap: 14px;
+}
+
+.sc-spec-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--sc-line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--sc-shadow);
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.sc-spec-card:hover {
+  border-color: #bcd6ff;
+}
+
+.sc-spec-card.is-active {
+  border-color: var(--sc-blue);
+  box-shadow: 0 0 0 3px rgba(23, 103, 245, 0.12), var(--sc-shadow);
+}
+
+.sc-card-head {
+  display: grid;
+  gap: 3px;
+}
+
+.sc-card-no {
+  color: var(--sc-ink);
+  font-size: 15px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.sc-card-name {
+  color: #617694;
+  font-size: 12px;
+}
+
+.sc-card-specs {
+  display: grid;
+  margin: 0;
+  border-top: 1px solid #eef3fa;
+}
+
+.sc-card-spec {
+  display: flex;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid #f3f7fc;
+}
+
+.sc-card-spec dt {
+  flex: 0 0 92px;
+  color: #8296b3;
+  font-size: 11.5px;
+}
+
+.sc-card-spec dd {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: #26405f;
+  font-size: 12.5px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.sc-card-empty {
+  margin: 0;
+  color: #94a6bf;
+  font-size: 12px;
+}
+
+.sc-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: auto;
+  color: var(--sc-blue);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.sc-split-part-no.is-pending,
+.sc-card-no.is-pending {
+  color: #587093;
+  font-family: inherit;
+  font-weight: 700;
 }
 
 .sc-filter-hint {
@@ -1620,6 +1849,20 @@
     justify-self: start;
   }
 
+  .sc-view-toggle {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .sc-split {
+    grid-template-columns: 1fr;
+  }
+
+  .sc-split-parts {
+    position: static;
+    max-height: none;
+  }
+
   .sc-fallback-grid {
     grid-template-columns: 1fr;
   }
@@ -1643,11 +1886,11 @@
 
 @media (max-width: 760px) {
   .sc-hero-inner {
-    padding: 26px 18px 30px;
+    padding: 18px 18px 26px;
   }
 
   .sc-crumb {
-    margin-bottom: 17px;
+    margin-bottom: 14px;
   }
 
   .sc-title {

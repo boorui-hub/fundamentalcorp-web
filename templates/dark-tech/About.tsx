@@ -21,6 +21,7 @@ import {
   Headphones,
   LayoutTemplate,
   Layers,
+  Mail,
   MapPin,
   Microscope,
   Network,
@@ -69,8 +70,7 @@ export default function About({ settings }: { settings?: SiteSetting }) {
   const copy = ABOUT_COPY[locale]
   const root = useRef<HTMLDivElement>(null)
   const sitePhone = settings?.phone?.trim()
-  const phoneText = sitePhone || copy.commitment.phoneLabel
-  const phoneHref = `tel:${(sitePhone || copy.commitment.phone).replace(/[^\d+]/g, '')}`
+  const siteEmail = settings?.contactEmail?.trim()
 
   useEffect(() => {
     const page = root.current
@@ -448,10 +448,17 @@ export default function About({ settings }: { settings?: SiteSetting }) {
               {copy.commitment.primary}
               <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
-            <a href={phoneHref} className="ab-btn ab-btn-secondary">
-              <PhoneCall size={17} aria-hidden="true" />
-              {phoneText}
-            </a>
+            {sitePhone ? (
+              <a href={`tel:${sitePhone.replace(/[^\d+]/g, '')}`} className="ab-btn ab-btn-secondary">
+                <PhoneCall size={17} aria-hidden="true" />
+                {sitePhone}
+              </a>
+            ) : siteEmail ? (
+              <a href={`mailto:${siteEmail}`} className="ab-btn ab-btn-secondary">
+                <Mail size={17} aria-hidden="true" />
+                {siteEmail}
+              </a>
+            ) : null}
           </div>
         </div>
       </section>

@@ -2,12 +2,67 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import {useCallback,useEffect,useRef,useState,type KeyboardEvent as ReactKeyboardEvent} from 'react'
-import {ArrowRight,ArrowUpRight,Pause,Play,Sliders} from 'lucide-react'
+import {ArrowRight,ArrowUpRight,Pause,Play} from 'lucide-react'
 import HeroMedia from './HeroMedia'
 import type {Media,SiteSetting} from '@/payload-types'
 import {useI18n} from './i18n'
 
 const AUTOPLAY_MS=6500
+// Payload 的 /api/media/file 响应不带 Cache-Control/ETag，浏览器会启发式缓存同名 URL。
+// 换过素材必须同时上调这个版本号，否则客户端仍看到旧图。
+const ASSET_V='20261023-1'
+const withVersion=(url:string)=>`${url}${url.includes('?') ? '&' : '?'}v=${ASSET_V}`
+const LEGACY_POSTER_FALLBACK='/images/industry/circuit.jpg'
+const WEARABLE_POSTER_URL=withVersion('/api/media/file/hero-wearable-epop.jpg')
+const WEARABLE_RING_POSTER_URL=withVersion('/api/media/file/hero-wearable-ring.jpg')
+const SET_TOP_BOX_POSTER_URL=withVersion('/api/media/file/hero-set-top-box.jpg')
+// 2.36:1 母版只在超宽窗口（>2.36）下产生纵向裁切。贴顶对齐把全部裁切让给画面底部——
+// 那里本来就是页签条带和底部渐隐覆盖的区域，而电视机顶部必须尽量避开吸顶导航。
+const TOP_ANCHORED_POSTERS=new Set([SET_TOP_BOX_POSTER_URL])
+
+type SlideSpec={title:string;description:string}
+
+const WEARABLE_SPECS_ZH:SlideSpec[]=[
+  {title:'3D 立体封装 · 极致节省空间',description:'高度集成的 ePOP 架构，PCB 占用面积锐减，兼顾轻薄设计与功能拓展。'},
+  {title:'微安级超低功耗待机',description:'深度优化睡眠电流，静态功耗极低，大幅延长穿戴设备续航周期。'},
+  {title:'高频低延迟数据读写',description:'高速双通道传输，即时处理高采样率心率、血氧及 GPS 传感数据。'},
+  {title:'严苛工规级可靠性测试',description:'耐冲击、抗震动、宽温域运行，专为极限运动与严苛日常工况打造。'},
+]
+
+const WEARABLE_SPECS_EN:SlideSpec[]=[
+  {title:'3D Stacked Package',description:'Highly integrated ePOP architecture maximizes PCB space savings for thinner designs and more features.'},
+  {title:'Ultra-Low µA Standby',description:'Deep-optimized sleep current extends battery life between charges.'},
+  {title:'High-Speed, Low-Latency I/O',description:'Dual-channel throughput handles high-sample-rate heart rate, SpO₂ and GPS data in real time.'},
+  {title:'Rugged Reliability',description:'Shock, vibration and wide-temperature operation for extreme sports and harsh daily use.'},
+]
+
+const RING_SPECS_ZH:SlideSpec[]=[
+  {title:'Ultra-Compact BGA / ePOP 架构',description:'超小外形尺寸（Small Form Factor），大幅降低主板布线难度与空间占用，专为穿戴指环与微型设备严苛空间打造。'},
+  {title:'微安级（μA）超低静态功耗',description:'支持深度睡眠与极速微秒唤醒，显著延长微型电池设备的整体续航周期。'},
+  {title:'高耐用度与确定性写入',description:'内置先进坏块管理与损耗均衡算法（Wear Leveling），满足全天候 24/7 高频健康数据不间断采样与写入需求。'},
+  {title:'工规级严苛可靠性与宽温支持',description:'支持宽温域运行与抗震抗跌落测试，确保日常佩戴、运动汗液与剧烈工况下的数据完整性与零丢失。'},
+]
+
+const RING_SPECS_EN:SlideSpec[]=[
+  {title:'3D Stacked Micro-Packaging',description:'Ultra-small footprint designed to maximize internal space for batteries and advanced biosensor arrays.'},
+  {title:'Ultra-Low Standby Power & Deep Sleep',description:'Optimized sleep/standby modes consume micro-amps of power to dramatically extend battery life.'},
+  {title:'Deterministic Endurance & Wear-Leveling',description:'Enhanced endurance with built-in bad block management for continuous 24/7 biometrics and telemetry logging.'},
+  {title:'Industrial-Grade Quality & Reliability',description:'Certified for robust thermal performance and physical resilience, ensuring zero data corruption in motion.'},
+]
+
+const SET_TOP_BOX_SPECS_ZH:SlideSpec[]=[
+  {title:'eMMC 5.1 系统主存储',description:'8GB / 16GB / 32GB，入门 4GB、旗舰 64GB；FEMDNN / NCEMAS 系列 BGA 153-ball 封装，搭载自研 WM6000 或成熟商用主控，支持 LDPC 纠错与 PLP 掉电保护。'},
+  {title:'SPI / Parallel NAND 启动盘',description:'1Gb / 2Gb / 4Gb（128MB / 256MB / 512MB）；F35SQA / F35UQA 系列 8-pin WSON8 8×6mm 或 6×5mm 封装，内置硬件 ECC，引脚更少，节省 PCB 与 BOM。'},
+  {title:'DDR3L / DDR4 运行内存',description:'1GB / 2GB 低延迟系统内存，与 eMMC 或 NAND 组合，为 Android TV 应用运行与 4K 码流解码提供稳定缓存。'},
+  {title:'主流 SoC 平台兼容',description:'适配晶晨 Amlogic S905、海思 HiSilicon Hi3798、瑞芯微 Rockchip RK3528 / RK3328、全志 Allwinner H6 / H616 等主控平台。'},
+]
+
+const SET_TOP_BOX_SPECS_EN:SlideSpec[]=[
+  {title:'eMMC 5.1 System Storage',description:'8GB / 16GB / 32GB, with 4GB entry and 64GB flagship options; FEMDNN / NCEMAS BGA 153-ball packages with WM6000 or qualified commercial controllers, LDPC ECC and PLP.'},
+  {title:'SPI / Parallel NAND Boot',description:'1Gb / 2Gb / 4Gb (128MB / 256MB / 512MB); F35SQA / F35UQA in 8-pin WSON8 8×6mm or 6×5mm, with hardware ECC for fewer pins and lower PCB/BOM cost.'},
+  {title:'DDR3L / DDR4 Working Memory',description:'1GB / 2GB low-latency DRAM pairs with eMMC or NAND to buffer Android TV apps and 4K stream decoding.'},
+  {title:'Mainstream SoC Compatibility',description:'Validated with Amlogic S905, HiSilicon Hi3798, Rockchip RK3528 / RK3328 and Allwinner H6 / H616 platforms.'},
+]
 
 type Slide={
   key:string
@@ -20,6 +75,10 @@ type Slide={
   description:string
   ctaLabel:string
   ctaHref:string
+  poster?:string
+  specs?:SlideSpec[]
+  secondaryCtaLabel?:string
+  secondaryCtaHref?:string
 }
 
 export default function Hero({
@@ -66,11 +125,11 @@ export default function Hero({
       key:'aios',
       tab:'智能汽车',
       tabTitle:'智能汽车 · 车规级存储',
-      tabSubtitle:'AEC-Q100 UFS 3.1 & eMMC 5.1',
+      tabSubtitle:'UFS 3.1 & eMMC 5.1',
       titleLine1:'全场景智能车规存储',
       titleLine2:'智能座舱核心记忆',
       titleHighlight:'为智慧出行而生',
-      description:'面向智能座舱、车路协同与高阶辅助驾驶，以 AEC-Q100 严苛车规标准，提供零延迟读取与极端工况下的数据安全。',
+      description:'面向智能座舱、车路协同与高阶辅助驾驶，按型号标注温度区间与接口标准，参数与文件可在选型时逐项核对。',
       ctaLabel:'探索车规存储',
       ctaHref:'/products?category=UFS'
     },
@@ -115,11 +174,11 @@ export default function Hero({
       key:'aios',
       tab:'Ô tô thông minh',
       tabTitle:'Ô tô thông minh · Chuẩn ô tô',
-      tabSubtitle:'AEC-Q100 UFS 3.1 & eMMC 5.1',
+      tabSubtitle:'UFS 3.1 & eMMC 5.1',
       titleLine1:'Bộ nhớ nhúng ô tô thông minh',
       titleLine2:'Kiến trúc xe hơi toàn diện',
       titleHighlight:'Sinh ra cho di chuyển thông minh',
-      description:'Dành cho buồng lái thông minh, V2X và ADAS cao cấp. Đạt chuẩn AEC-Q100 đảm bảo truy xuất không độ trễ và an toàn dữ liệu.',
+      description:'Dành cho buồng lái thông minh, V2X và ADAS cao cấp. Dải nhiệt độ và chuẩn giao tiếp được ghi rõ theo từng mã hàng.',
       ctaLabel:'Khám phá bộ nhớ ô tô',
       ctaHref:'/products?category=UFS'
     },
@@ -150,51 +209,63 @@ export default function Hero({
   ] : [
     {
       key:'industrial',
-      tab:'eMMC & UFS',
-      tabTitle:'Industrial & Automotive Flash',
-      tabSubtitle:'-40°C~+105°C & AEC-Q100 Qualified',
-      titleLine1:'High-Reliability',
-      titleLine2:'Embedded Storage Solutions',
-      titleHighlight:'Industrial & Automotive Grade',
-      description:'Industrial & Automotive Grade eMMC 5.1 | UFS 2.2 / 3.1 | ePOP stacked memory. -40°C to 105°C extreme environment survival with hardware PLP and extended P/E endurance.',
-      ctaLabel:'Explore Products',
-      ctaHref:'/products'
+      tab:'Industrial Tablets',
+      tabTitle:'Industrial Flash & eMMC',
+      tabSubtitle:'-40°C~+85°C/105°C & Wide-Temp Qualified',
+      titleLine1:'High-Reliability Embedded Storage',
+      titleLine2:'for Industrial Tablets & Rugged Handhelds',
+      titleHighlight:'Industrial-Grade eMMC 5.1 / UFS 3.1 & LPDDR4x/5 Solutions',
+      description:'Engineered for industrial tablet PCs, rugged handheld terminals, and smart warehouse devices. Delivering deterministic write endurance, zero-latency high-speed boot, and rock-solid reliability under extreme temperature shifts and continuous multi-task loads.',
+      ctaLabel:'View Storage Specs',
+      ctaHref:'/products/selection'
     },
     {
-      key:'aios',
-      tab:'Automotive UFS',
-      tabTitle:'Automotive UFS 3.1 & eMMC 5.1',
-      tabSubtitle:'AEC-Q100 Grade 2 & Zero-Defect Quality',
-      titleLine1:'Mission-Critical Automotive',
-      titleLine2:'Storage Architecture',
-      titleHighlight:'AEC-Q100 Qualified Flash',
-      description:'Engineered for smart cockpits, V2X telematics, and ADAS domain controllers. AEC-Q100 Grade 2 certified with zero-latency random read and deterministic write endurance.',
-      ctaLabel:'View Automotive Specs',
-      ctaHref:'/products?category=UFS'
+      key:'wearable',
+      tab:'Wearable ePOP',
+      tabTitle:'Wearable ePOP · 3D Stacked',
+      tabSubtitle:'µA Standby & High-Speed I/O',
+      titleLine1:'Ultra-Compact Architecture',
+      titleLine2:'Limitless Potential',
+      titleHighlight:'Next-Gen Flagship Wearables · Highly Integrated ePOP Storage',
+      description:'Break through the size and power limits of wearable devices. Our highly integrated ePOP (Embedded Package on Package) 3D stacked packaging vertically integrates high-performance eMMC/UFS and LPDDR storage cores in a micron-scale architecture, freeing up to 60% of valuable PCB space for larger batteries and high-precision biometric sensors. Ultra-low quiescent power and millisecond instant wake-up provide a solid foundation for professional-grade health monitoring, standalone cellular connectivity, and fluid interaction.',
+      ctaLabel:'View ePOP Specs & Selection Guide',
+      ctaHref:'/products/series/epop',
+      poster:WEARABLE_POSTER_URL,
+      specs:WEARABLE_SPECS_EN,
+      secondaryCtaLabel:'Request Samples & Dev Kits',
+      secondaryCtaHref:'/inquiry'
     },
     {
-      key:'iot',
-      tab:'ePOP Wearable',
-      tabTitle:'ePOP & Compact BGA/WSON',
-      tabSubtitle:'Ultra-Low µA Standby Power',
-      titleLine1:'High-Density ePOP',
-      titleLine2:'Stacked Memory for IoT',
-      titleHighlight:'Ultra-Low Power Standby',
-      description:'Cost-effective, compact ePOP and LPDDR solutions in BGA and WSON footprints. Ideal for edge AI vision, smart meters, robotics, and battery-constrained IoT devices.',
-      ctaLabel:'Explore ePOP',
-      ctaHref:'/products/series/epop'
+      key:'smart_ring',
+      tab:'Micro Storage',
+      tabTitle:'Smart Ring · Micro Packaging',
+      tabSubtitle:'ePOP / BGA eMMC / SPI NAND',
+      titleLine1:'Micro-Engineered Storage',
+      titleLine2:'for Next-Gen Wearables',
+      titleHighlight:'Ultra-Compact Embedded Storage Solutions for Smart Wearables & Micro-IoT',
+      description:'Engineered for smart rings, advanced hearables, and compact form factors with ultra-low standby power and high-density 3D integration. Delivering uncompromising performance and density to the world’s most compact wearable form factors. Our portfolio—spanning ultra-low-power ePOP, miniature BGA eMMC, and high-reliability SPI NAND/NOR Flash—is engineered to fit extreme PCB constraints without sacrificing capacity or endurance. Utilizing advanced 3D packaging and multi-chip stacking technologies, our embedded memory solutions optimize board space by up to 50% while operating on ultra-low micro-amp (µA) standby power. Designed to empower uninterrupted multi-sensor bio-logging, real-time edge processing, and extended battery cycles for next-generation smart rings and IoT innovations.',
+      ctaLabel:'View Wearable Spec Guide',
+      ctaHref:'/products/selection',
+      poster:WEARABLE_RING_POSTER_URL,
+      specs:RING_SPECS_EN,
+      secondaryCtaLabel:'Request Samples & Reference Designs',
+      secondaryCtaHref:'/inquiry'
     },
     {
-      key:'ai_cloud',
-      tab:'Custom Storage & FAE',
-      tabTitle:'Custom Firmware & Direct FAE',
-      tabSubtitle:'pSLC Mode & Pin-to-Pin Replacement',
-      titleLine1:'Custom Firmware Tuning',
-      titleLine2:'& Engineering Support',
-      titleHighlight:'Tailored for Your Hardware',
-      description:'Direct support from senior field application engineers (FAE). Customizable pSLC endurance mode, customized CID/register profiling, and pin-to-pin replacement for EOL parts.',
-      ctaLabel:'Request Engineering Quote',
-      ctaHref:'/inquiry'
+      key:'smart_stb',
+      tab:'Smart STB',
+      tabTitle:'Smart STB · Full-Stack Storage',
+      tabSubtitle:'eMMC 5.1 / SPI NAND / DDR3L·DDR4',
+      titleLine1:'Full-Stack Storage',
+      titleLine2:'for Smart Set-Top Boxes',
+      titleHighlight:'Android TV System Drive · IPTV Boot Flash · Low-Latency DRAM',
+      description:'Built for Android TV and custom-OS set-top boxes running apps with local caches: FORESEE eMMC 5.1 provides 8–64GB of reliable system storage with LDPC ECC and power-loss protection. Entry Linux/IPTV boxes pair SPI or Parallel NAND for boot and stream buffering, while DDR3L/DDR4 delivers low-latency working memory across Amlogic, HiSilicon, Rockchip and Allwinner SoC platforms.',
+      ctaLabel:'View STB Storage Selection',
+      ctaHref:'/products/selection',
+      poster:SET_TOP_BOX_POSTER_URL,
+      specs:SET_TOP_BOX_SPECS_EN,
+      secondaryCtaLabel:'Request Samples & Technical Support',
+      secondaryCtaHref:'/inquiry'
     }
   ]
 
@@ -209,7 +280,11 @@ export default function Hero({
         titleHighlight: s.titleHighlight || '',
         description: s.description || '',
         ctaLabel: s.ctaLabel || t('common.learn_more'),
-        ctaHref: s.ctaHref || '/products'
+        ctaHref: s.ctaHref || '/products',
+        poster: idx === 1 ? WEARABLE_POSTER_URL : idx === 2 ? WEARABLE_RING_POSTER_URL : idx === 3 ? SET_TOP_BOX_POSTER_URL : undefined,
+        specs: idx === 1 ? WEARABLE_SPECS_ZH : idx === 2 ? RING_SPECS_ZH : idx === 3 ? SET_TOP_BOX_SPECS_ZH : undefined,
+        secondaryCtaLabel: idx === 1 ? '申请样品与开发套件' : idx === 2 ? '索取样品与测试套件' : idx === 3 ? '申请样品与技术支持' : undefined,
+        secondaryCtaHref: idx >= 1 && idx <= 3 ? '/inquiry' : undefined
       }))
     : defaultSlides
 
@@ -217,9 +292,6 @@ export default function Hero({
   const [animKey,setAnimKey]=useState(0)
   const [playing,setPlaying]=useState(true)
   const [interacting,setInteracting]=useState(false)
-  const [blurMode,setBlurMode]=useState<'sharp'|'cinematic'|'soft'>('cinematic')
-  const blurPx=blurMode==='sharp'?0:blurMode==='cinematic'?5:14
-  const blurBrightness=blurMode==='sharp'?0.86:blurMode==='cinematic'?0.74:0.62
   const total=slides.length
 
   const go=useCallback((nextIdx:number)=>{
@@ -246,6 +318,11 @@ export default function Hero({
   },[next,prev])
 
   const current=slides[index]
+  const slidePosterURL=current.poster||(index===0?(activePosterURL||LEGACY_POSTER_FALLBACK):LEGACY_POSTER_FALLBACK)
+  const posterAnchor=TOP_ANCHORED_POSTERS.has(slidePosterURL)?'object-top':'object-center'
+  const highlightWeight=[...current.titleHighlight].reduce((n,ch)=>n+(/[\u3400-\u9fff]/.test(ch)?2:1),0)
+  const secondaryCtaLabel=current.secondaryCtaLabel||(locale==='zh'&&sAny?.heroSecondaryCtaLabel)||t('hero.secondary_cta')
+  const secondaryCtaHref=current.secondaryCtaHref||sAny?.heroSecondaryCtaHref||'/inquiry'
 
   return (
     <section
@@ -256,55 +333,59 @@ export default function Hero({
       onMouseEnter={()=>setInteracting(true)}
       onMouseLeave={()=>setInteracting(false)}
     >
-      {/* 晶体科技动态背景视频/动图层 (铺满首屏，符合主流网站视频播放与景深模糊标准) */}
+      {/* 背景大图/视频层（铺满首屏，保持素材原始清晰度） */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         {activeVideoURL ? (
-          <video
-            src={activeVideoURL}
-            poster={activePosterURL || undefined}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            className="w-full h-full object-cover object-center will-change-transform scale-[1.03]"
-            style={{
-              filter: `blur(${blurPx}px) brightness(${blurBrightness}) contrast(1.15) saturate(1.1)`,
-              opacity: 0.88,
-              transition: 'filter 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease'
-            }}
-          >
-            {captionsText && (
-              <track
-                kind="captions"
-                srcLang="zh"
-                label={t('hero.captions_label')}
-                src={'data:text/vtt;charset=utf-8,' + encodeURIComponent(captionsText)}
-              />
-            )}
-          </video>
-        ) : activePosterURL ? (
+          <>
+            <Image
+              key={slidePosterURL}
+              src={slidePosterURL}
+              alt={locale === 'zh' ? '芯片晶体动力背景' : 'Chip Dynamic Background'}
+              fill
+              priority
+              sizes="100vw"
+              data-hero-poster
+              className={`${posterFit === 'contain' ? 'object-contain' : 'object-cover'} ${posterAnchor}`}
+            />
+            <video
+              src={activeVideoURL}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              className={`w-full h-full object-cover ${posterAnchor}`}
+            >
+              {captionsText && (
+                <track
+                  kind="captions"
+                  srcLang="zh"
+                  label={t('hero.captions_label')}
+                  src={'data:text/vtt;charset=utf-8,' + encodeURIComponent(captionsText)}
+                />
+              )}
+            </video>
+          </>
+        ) : (
           <Image
-            src={activePosterURL}
+            key={slidePosterURL}
+            src={slidePosterURL}
             alt={locale === 'zh' ? '芯片晶体动力背景' : 'Chip Dynamic Background'}
             fill
-            unoptimized
             priority
             sizes="100vw"
-            className={`${posterFit === 'contain' ? 'object-contain' : 'object-cover'} object-center will-change-transform scale-[1.03]`}
-            style={{
-              filter: `blur(${blurPx}px) brightness(${blurBrightness}) contrast(1.15) saturate(1.1)`,
-              opacity: 0.82,
-              transition: 'filter 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease'
-            }}
+            data-hero-poster
+            className={`${posterFit === 'contain' ? 'object-contain' : 'object-cover'} ${posterAnchor}`}
           />
-        ) : (
-          <div className="absolute inset-0 bg-gradient-to-br from-[#060D1A] via-[#0B1E38] to-[#040C18]" />
         )}
 
-        {/* 电影级微渐变与景深压暗（确保文字极致可读、芯片立体突出） */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#07182D]/90 via-[#07182D]/55 to-[#040D1A]/80 mix-blend-multiply" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#040D1A] via-transparent to-[#07182D]/75" />
+        {/* 底部渐隐：只压暗页签条带，画面主体保持素材原始亮度 */}
+        <div
+          data-hero-scrim="bottom"
+          className="absolute inset-x-0 bottom-0 h-[26%] pointer-events-none"
+          style={{background:'linear-gradient(to top, rgba(4,13,26,.86), rgba(4,13,26,0))'}}
+          aria-hidden="true"
+        />
 
         {/* 动态极光氛围呼吸光晕 */}
         <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-blue-500/20 rounded-full blur-[130px] animate-aurora-glow" aria-hidden="true"/>
@@ -321,18 +402,26 @@ export default function Hero({
         />
       </div>
 
-      {/* 如果配置了自定义视频或大图封面 */}
-      {hasCustomMedia && (
+      {/* 自定义视频层：背景大图已由上方 z-0 层直出，这里只补视频与其播放开关。
+          无视频时不再叠一份 mix-blend 副本，避免二次编码与裁切位置不一致产生重影。 */}
+      {hasCustomMedia && !!activeVideoURL && (
         <div className="absolute inset-0 z-0 opacity-30 mix-blend-luminosity pointer-events-none">
           <HeroMedia
             videoURL={(video?.url)||videoURL||null}
-            poster={media?.url||'/images/industry/circuit.jpg'}
+            poster={slidePosterURL}
             alt={media?.alt||t('hero.alt_fallback')}
-            mobilePoster={typeof settings?.heroMobilePoster==='object'?settings.heroMobilePoster?.url:null}
+            mobilePoster={index===0&&typeof settings?.heroMobilePoster==='object'?settings.heroMobilePoster?.url:null}
             captions={video?.captions}
           />
         </div>
       )}
+
+      {/* 文案遮罩：桌面压在左侧文案列，52% 处已完全透明，主体画面不受影响 */}
+      <div
+        data-hero-scrim="text"
+        className="ts-hero-scrim-text absolute inset-0 z-[1] pointer-events-none"
+        aria-hidden="true"
+      />
 
       {/* 首屏主体内容：纯净高冲击力文案排版（响应式适配各种高度与分辨率） */}
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 relative z-10 my-auto py-3 sm:py-6 lg:py-10 flex-1 flex flex-col justify-center">
@@ -346,10 +435,22 @@ export default function Hero({
             <span>{current.titleLine1}</span>
             {current.titleLine2 && <br />}
             {current.titleLine2 && <span>{current.titleLine2}</span>}
-            <br />
-            <span className="text-[#00a2ff] drop-shadow-[0_0_24px_rgba(0,162,255,0.4)]" data-builder-field="titleHighlight">
-              {current.titleHighlight}
-            </span>
+            {highlightWeight > 32 ? (
+              <span
+                className="mt-2 sm:mt-3 block font-semibold leading-snug text-[#00a2ff] drop-shadow-[0_0_18px_rgba(0,162,255,0.35)]"
+                style={{ fontSize: 'clamp(14px, min(1.7vw, 2.6vh), 27px)', letterSpacing: '0.01em' }}
+                data-builder-field="titleHighlight"
+              >
+                {current.titleHighlight}
+              </span>
+            ) : (
+              <>
+                <br />
+                <span className="text-[#00a2ff] drop-shadow-[0_0_24px_rgba(0,162,255,0.4)]" data-builder-field="titleHighlight">
+                  {current.titleHighlight}
+                </span>
+              </>
+            )}
           </h1>
 
           {/* 简介正文：自适应紧凑字号与间距 */}
@@ -372,16 +473,46 @@ export default function Hero({
               <ArrowRight size={15} />
             </Link>
             <Link
-              href={sAny?.heroSecondaryCtaHref || "/inquiry"}
+              href={secondaryCtaHref}
               data-builder-field="secondaryButtonLabel"
               className="rounded-full border border-sky-400/50 hover:border-sky-400 bg-[#07192f]/70 hover:bg-[#0c2444] text-white px-5 sm:px-8 py-2 sm:py-3.5 font-medium text-xs sm:text-sm lg:text-base backdrop-blur-md transition-all flex items-center gap-2 focus:outline-none shadow-lg shadow-sky-950/40 hover:scale-[1.02]"
             >
-              <span>{(locale === 'zh' && sAny?.heroSecondaryCtaLabel) || t('hero.secondary_cta')}</span>
+              <span>{secondaryCtaLabel}</span>
               <ArrowUpRight size={15} className="text-sky-300" />
             </Link>
           </div>
+          {current.specs && (
+            <div className="mt-4 sm:mt-5 grid grid-cols-2 gap-x-4 gap-y-2 xl:hidden" data-hero-specs="compact">
+              {current.specs.map((spec, i) => (
+                <div key={spec.title} className="flex items-start gap-1.5 text-[10px] sm:text-[11px] leading-snug text-white/70 font-medium">
+                  <span className="text-[#00a2ff] font-bold">0{i + 1}</span>
+                  <span>{spec.title}</span>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
+
+      {current.specs && (
+        <aside
+          data-hero-specs="rail"
+          className="hidden xl:flex absolute right-5 top-1/2 -translate-y-1/2 z-10 w-[260px] flex-col gap-3 rounded-2xl border border-white/15 bg-[#04101f]/70 p-4 backdrop-blur-md shadow-2xl shadow-black/40"
+        >
+          <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-sky-300/80">
+            {locale === 'zh' ? '核心参数' : 'Core Specs'}
+          </div>
+          {current.specs.map((spec, i) => (
+            <div key={spec.title} className={i === 0 ? 'pt-0' : 'border-t border-white/10 pt-2.5'}>
+              <div className="flex items-center gap-2">
+                <span className="h-1 w-1 rounded-full bg-[#00a2ff]" />
+                <span className="text-[11px] font-semibold tracking-wide text-white">{spec.title}</span>
+              </div>
+              <p className="mt-1 pl-3 text-[10px] leading-relaxed text-white/55">{spec.description}</p>
+            </div>
+          ))}
+        </aside>
+      )}
 
       {/* 首屏底栏：新一代旗舰产品进度条轮播矩阵（自适应所有高度与屏幕） */}
       <div className="w-full relative z-20 border-t border-white/10 bg-[#040c18]/85 backdrop-blur-xl py-2 sm:py-3 lg:py-3.5">
@@ -445,8 +576,8 @@ export default function Hero({
             })}
           </div>
 
-          {/* 右侧控制区：播放/暂停控制 + 视效模糊胶囊 */}
-          <div className="flex items-center justify-between md:justify-end gap-3 pt-2 md:pt-0 border-t md:border-t-0 border-white/10 md:border-l md:border-white/10 md:pl-5 flex-shrink-0">
+          {/* 右侧控制区：播放/暂停控制 */}
+          <div className="flex items-center justify-end gap-3 pt-2 md:pt-0 border-t md:border-t-0 border-white/10 md:border-l md:border-white/10 md:pl-5 flex-shrink-0">
             {/* 播放 / 暂停切换 */}
             <button
               type="button"
@@ -456,38 +587,6 @@ export default function Hero({
             >
               {playing ? <Pause size={14} /> : <Play size={14} className="ml-0.5" />}
             </button>
-
-            {/* 视效模糊胶囊 */}
-            <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0a1829]/90 border border-white/20 backdrop-blur-md text-xs shadow-lg">
-              <Sliders size={12} className="text-[#E60012] mr-0.5" />
-              <span className="text-[11px] text-white/70 select-none mr-1">{t('hero.blur_label', '视效模糊：')}</span>
-              {(['sharp', 'cinematic', 'soft'] as const).map((m) => {
-                const labels = {
-                  sharp: t('hero.blur_sharp', '清晰'),
-                  cinematic: t('hero.blur_normal', '标准'),
-                  soft: t('hero.blur_soft', '柔和')
-                }
-                const isActive = blurMode === m
-                return (
-                  <button
-                    key={m}
-                    type="button"
-                    onClick={() => setBlurMode(m)}
-                    style={{
-                      backgroundColor: isActive ? '#E60012' : 'transparent',
-                      color: isActive ? '#ffffff' : 'rgba(255, 255, 255, 0.7)',
-                      fontWeight: isActive ? 600 : 400,
-                    }}
-                    className={`px-2 py-0.5 rounded-full text-[11px] transition-all cursor-pointer ${
-                      isActive ? 'shadow-md shadow-red-600/30 ring-1 ring-red-400/40' : 'hover:text-white hover:bg-white/10'
-                    }`}
-                    aria-pressed={isActive}
-                  >
-                    {labels[m]}
-                  </button>
-                )
-              })}
-            </div>
           </div>
 
         </div>
