@@ -25,6 +25,11 @@ checks:
     required: true
     reason: 架构不变量未被违反
 
+  - name: template_release
+    command: npm run check:templates
+    required: true
+    reason: 四套模板关键页面、搭建器字段消费与内容真实性必须可机械验证
+
   - name: scope
     command: node scripts/check-scope.mjs
     required: true

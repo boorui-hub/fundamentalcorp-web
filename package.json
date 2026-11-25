@@ -16,6 +16,7 @@
     "baseline": "node scripts/update-baseline.mjs",
     "check:test-integrity": "node scripts/check-test-integrity.mjs",
     "check:invariants": "node scripts/check-invariants.mjs",
+    "check:templates": "node scripts/check-template-release.mjs",
     "check:scope": "node scripts/check-scope.mjs",
     "phase": "node scripts/phase.mjs",
     "templates:build": "node scripts/build-templates.mjs",
