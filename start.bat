@@ -1,14 +1,9 @@
 @echo off
-rem One-click start for the IC project: PostgreSQL + Next.js (dev server)
-rem Keeps running as long as this window stays open. Close the window to stop.
+rem One-click launcher: PostgreSQL + Next.js, then open the default browser.
 cd /d "%~dp0"
-
-echo [1/2] Starting PostgreSQL (127.0.0.1:5432) ...
-".runtime\postgres\pgsql\bin\pg_ctl.exe" -D ".runtime\postgres\data" -l ".runtime\postgres\server.log" -w start
-
-echo [2/2] Starting Next.js (dev) at http://127.0.0.1:3100 ...
-call npm run dev -- -p 3100
-
-echo.
-echo Server stopped. Press any key to exit.
-pause >nul
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0start-project.ps1"
+if errorlevel 1 (
+  echo.
+  echo Startup failed. See the message above.
+  pause >nul
+)
