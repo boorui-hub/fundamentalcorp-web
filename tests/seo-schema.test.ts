@@ -51,7 +51,7 @@ test('articleSchema：BlogPosting 带日期、作者与绝对图片地址', () =
   assert.deepEqual(schema.image, [`${BASE}/images/industry/circuit.jpg`])
   assert.equal(schema.datePublished, '2026-09-01T08:00:00.000Z')
   assert.equal(schema.dateModified, '2026-10-01T08:00:00.000Z')
-  assert.equal(schema.publisher.name, 'IC 芯存科技')
+  assert.equal(schema.publisher.name, 'Fundamental')
 })
 
 test('articleSchema：外部图片原样保留，缺失日期不编造', () => {

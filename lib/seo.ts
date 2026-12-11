@@ -7,12 +7,12 @@ export type {BreadcrumbItem, ArticleInput} from './schema'
 /* Open Graph / Twitter 的站点级默认值。
    实测：Next 对 openGraph 是「子级整体替换父级」而非逐字段合并，
    因此每个页面都必须自带完整字段，不能依赖 layout 继承。 */
-export const OG_SITE_NAME='IC 芯存科技'
+export const OG_SITE_NAME='Fundamental'
 export const OG_DEFAULT_IMAGE='/images/industry/circuit.jpg'
 export function publicOrigin(){const value=process.env.SITE_URL;if(!value)return null;try{const url=new URL(value);return url.protocol==='https:'&&!['localhost','127.0.0.1'].includes(url.hostname)?url.origin:null}catch{return null}}
 export function productMetadata(d:Product,locale:SiteLocale):Metadata{const base=publicOrigin(),path=`/products/${encodeURIComponent(d.slug)}`,title=d.seoTitle||d.name,description=d.seoDescription||d.description||d.tagline||'';const image=(typeof d.image==='object'?d.image?.url:null)||OG_DEFAULT_IMAGE;return {title,description,alternates:base?{canonical:base+path}:undefined,robots:{index:!!base&&!d.noIndex&&!d.isSample,follow:true},openGraph:{type:'website',siteName:siteMeta(locale).name,locale:ogLocale(locale),title,description,...(base?{url:base+path}:{}),images:[{url:image,alt:title}]},twitter:{card:'summary_large_image',title,description,images:[image]}}}
 export function productSchema(d: Product) {
-  const base = publicOrigin() || 'https://www.ic-storage.com'
+  const base = publicOrigin() || 'https://www.fundamentalcorp.com'
   const productUrl = `${base}/products/${encodeURIComponent(d.slug)}`
   const imageUrl = (typeof d.image === 'object' ? d.image?.url : null) || OG_DEFAULT_IMAGE
   const fullImageUrl = imageUrl.startsWith('http') ? imageUrl : `${base}${imageUrl}`

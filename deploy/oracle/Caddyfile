@@ -1,0 +1,14 @@
+{
+  email sales@fundamentalcorp.com
+}
+
+# Cloudflare 的橙色云（代理）开启时，Caddy 的 HTTP-01 证书申请会失败。
+# 首次上线先把 www 的解析设为「仅 DNS」（灰云），证书签发成功后再决定是否开回代理。
+www.fundamentalcorp.com {
+	encode zstd gzip
+	reverse_proxy app:8080
+}
+
+fundamentalcorp.com {
+	redir https://www.fundamentalcorp.com{uri} permanent
+}

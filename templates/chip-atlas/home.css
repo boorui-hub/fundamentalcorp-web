@@ -1,8 +1,6 @@
 /* Thundersoft Visual System Clone - IC Embedded Memory */
 
 :root {
-  --ts-red: #E60012;
-  --ts-red-dark: #CC0010;
   --ts-navy: #07182D;
   --ts-navy-deep: #051120;
   --ts-navy-light: #0D223D;
@@ -159,9 +157,9 @@ body.stage-active > #main + footer {
 }
 
 .stage-dot.active {
-  background: #E60012;
-  border-color: #E60012;
-  box-shadow: 0 0 12px rgba(230, 0, 18, 0.85);
+  background: #0066FF;
+  border-color: #0066FF;
+  box-shadow: 0 0 12px rgba(0, 102, 255, 0.85);
   height: 22px;
   border-radius: 5px;
 }

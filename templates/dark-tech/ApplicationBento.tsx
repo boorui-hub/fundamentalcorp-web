@@ -53,10 +53,10 @@ const ICONS: Record<string, typeof Car> = {
 
 const TONES: Record<string, Tone> = {
   'smart-car': {
-    icon: 'from-[#E60012] to-rose-600',
-    glow: 'from-red-500 to-rose-600',
-    border: 'hover:border-[#E60012]/40',
-    text: 'group-hover:text-red-100'
+    icon: 'from-[#0066FF] to-cyan-600',
+    glow: 'from-blue-500 to-cyan-600',
+    border: 'hover:border-[#0066FF]/40',
+    text: 'group-hover:text-cyan-100'
   },
   'industrial-pc': {
     icon: 'from-amber-500 to-orange-600',
@@ -89,10 +89,10 @@ const TONES: Record<string, Tone> = {
     text: 'group-hover:text-emerald-100'
   },
   security: {
-    icon: 'from-rose-500 to-pink-600',
-    glow: 'from-rose-500 to-pink-600',
-    border: 'hover:border-rose-500/40',
-    text: 'group-hover:text-rose-100'
+    icon: 'from-cyan-500 to-teal-600',
+    glow: 'from-cyan-500 to-teal-600',
+    border: 'hover:border-cyan-500/40',
+    text: 'group-hover:text-cyan-100'
   },
   industrial: {
     icon: 'from-sky-500 to-blue-600',
@@ -119,16 +119,16 @@ const TONES: Record<string, Tone> = {
     text: 'group-hover:text-teal-100'
   },
   consumer: {
-    icon: 'from-fuchsia-500 to-pink-600',
-    glow: 'from-fuchsia-500 to-pink-600',
-    border: 'hover:border-fuchsia-500/40',
-    text: 'group-hover:text-fuchsia-100'
+    icon: 'from-teal-500 to-blue-600',
+    glow: 'from-teal-500 to-blue-600',
+    border: 'hover:border-teal-500/40',
+    text: 'group-hover:text-teal-100'
   },
   medical: {
-    icon: 'from-rose-500 to-red-600',
-    glow: 'from-rose-500 to-red-600',
-    border: 'hover:border-rose-500/40',
-    text: 'group-hover:text-rose-100'
+    icon: 'from-teal-500 to-emerald-600',
+    glow: 'from-teal-500 to-emerald-600',
+    border: 'hover:border-teal-500/40',
+    text: 'group-hover:text-teal-100'
   },
   automotive: {
     icon: 'from-slate-500 to-slate-700',
@@ -186,7 +186,7 @@ export default function ApplicationBento({ applications = [] }: Props) {
     >
       <GradientWaves
         horizonColor="#061A3D"
-        waveColor="#E60012"
+        waveColor="#0066FF"
         crestColor="#FF6B7A"
         speed={0.25}
         amplitude={2.4}
@@ -208,7 +208,7 @@ export default function ApplicationBento({ applications = [] }: Props) {
 
       <div className="pointer-events-none absolute top-1/4 -left-20 h-96 w-96 rounded-full bg-purple-600/15 blur-[130px] animate-aurora-glow" aria-hidden="true" />
       <div className="pointer-events-none absolute bottom-10 -right-20 h-96 w-96 rounded-full bg-blue-600/15 blur-[140px] animate-aurora-glow" style={{ animationDelay: '-4s' }} aria-hidden="true" />
-      <div className="pointer-events-none absolute top-1/2 left-1/3 h-[300px] w-[500px] rounded-full bg-red-500/10 blur-[160px] animate-aurora-glow" style={{ animationDelay: '-7s' }} aria-hidden="true" />
+      <div className="pointer-events-none absolute top-1/2 left-1/3 h-[300px] w-[500px] rounded-full bg-blue-500/10 blur-[160px] animate-aurora-glow" style={{ animationDelay: '-7s' }} aria-hidden="true" />
 
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.03]"
@@ -223,8 +223,8 @@ export default function ApplicationBento({ applications = [] }: Props) {
       <div className="container relative z-10 mx-auto w-full max-w-7xl px-4">
         <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
-            <div className="mb-1 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#E60012]">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-[#E60012]" />
+            <div className="mb-1 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0066FF]">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-[#0066FF]" />
               <span>{t('sol.tag')}</span>
             </div>
             <h2 className="text-2xl font-extrabold tracking-tight text-white lg:text-3xl">
@@ -245,21 +245,21 @@ export default function ApplicationBento({ applications = [] }: Props) {
 
             <div>
               <div className="mb-4 flex items-start justify-between">
-                <div className={`flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br ${featuredTone.icon} shadow-lg shadow-red-500/25 transition-transform duration-300 group-hover:rotate-3 group-hover:scale-110`}>
+                <div className={`flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br ${featuredTone.icon} shadow-lg shadow-blue-500/25 transition-transform duration-300 group-hover:rotate-3 group-hover:scale-110`}>
                   {(() => {
                     const Icon = ICONS[featured.slug] || Car
                     return <Icon className="h-5 w-5 text-white" />
                   })()}
                 </div>
-                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/60 transition-colors group-hover:text-red-300">
+                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/60 transition-colors group-hover:text-cyan-300">
                   <span>{t('sol.view_detail')}</span>
                   <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
                 </div>
               </div>
 
               <div className="mb-2 flex items-center gap-2">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-[#E60012]" />
-                <span className="text-[11px] font-bold uppercase tracking-widest text-[#E60012]">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-[#0066FF]" />
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#0066FF]">
                   {featured.eyebrow || (featured.industry || '').toUpperCase()}
                 </span>
               </div>

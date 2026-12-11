@@ -1,3 +1,72 @@
+# 新模板 kowin：工程导向首页（料号搜索优先）
+
+## 2026-12-04 改版：按 anker.com 首页信息架构重做
+
+用户要求按 anker.com 首页修改。已按其信息架构重排首页（视觉语言仍为浅底 + 深蓝/金属灰，不引入促销、倒计时、价格或生活方式叙事）：
+
+1. 首屏：浅底左文右图，料号搜索胶囊 + RFQ / 技术资料按钮
+2. 信任带：四个可核验计数（已发布型号 / 系列 / 应用场景 / 覆盖类目），替代 Anker 的「全球第一」类宣称
+3. 主力型号：两栏大卡（真实产品图 + 料号 + 容量/接口/温度/封装胶囊）
+4. 类目磁贴：按已发布产品类目聚合，图片取该类目真实素材，无素材时文字占位
+5. 旗舰系列：两栏横幅 + Learn More
+6. 场景入口：四栏图片卡（CMS 真实应用图）
+7. 参数速查表 → 工程支持四入口 → 技术文章 → 询盘 CTA
+
+价格、促销、倒计时、资质与客户一律不出现；未核验内容不写。
+
+---
+
+日期：2026-12-04。用户确认三件事：**新建独立模板 `kowin`**、首屏主入口为**搜索 + RFQ + 系列直达**、文案与数据**全部来自真实 CMS（空态兜底，不编造）**。参考稿为用户上传的 `Fundamental_KOWIN_Style_Interactive_Preview`（分销商风格：芯片照片首屏 + 四大产品族卡片 + 应用场景 + 公司陈述 + 能力 + 洞察 + RFQ），并参考 Anker / UGREEN / Mophie 的**信息层级**（首屏系列收敛、场景入口后置、长期专业身份前置），不移植其消费级视觉语言。
+
+## 目标
+
+1. 新增第五套模板 `templates/kowin`，首页按“工程师/分销商找料号”路径组织：首屏搜索 + RFQ + 系列直达 → 系列索引 → 参数速查表 → 应用场景（克制）→ 工程支持入口 → 技术文章 → 询盘 CTA。
+2. 视觉基底保持深蓝 / 金属灰的工程风格，料号、容量、接口、温度、封装一律等宽字体呈现；不引入生活方式 imagery。
+3. 不改动现有四套模板的页面与样式；`dark-tech` 仍为当前线上模板，kowin 通过后台「主题配置 → 页面模板」切换。
+
+## 关键设计决定
+
+1. **数据只用已发布内容**：系列索引与参数速查表都从 `Home` 的 `products`（已发布）派生，`catalogMenu.series` 仅用于补系列描述；无数据时显示可操作空态，不写占位型号。
+2. **诚实标记**：`isSample` 行显示「示例数据」标记；`specificationsConfirmed !== true` 的字段显示「待确认」而不是留空或猜测。
+3. **首屏数字只用可核验计数**（已发布型号数 / 系列数 / 应用场景数），不写年限、认证、客户、业绩。
+4. **模板隔离**：kowin 自带 `i18n.tsx`、`Chrome.tsx`、`styles.css` 与全部 `TemplatePages`；不引用其他模板的页面或样式。共享组件（`components/forms/InquiryForm` 等）内部依赖 `templates/dark-tech/i18n` 的上下文，kowin 的 Shell 仅为共享组件提供该上下文（`initialLocale` 来自路由传入的 `locale`），不引用其页面与样式。
+5. **样式产物**：只写 `templates/kowin/styles.css`，由 `npm run templates:build` 生成 `public/templates/kowin/style.css`；模板独占图片放 `public/images/kowin/`（`public/templates/` 被 `scripts/check-scope.mjs` 视为构建产物目录，新增非 `style.css` 文件会被判违规）。
+6. **不新增运行时依赖**，不改 `templates/contracts.ts`、不改任何 Collection。
+
+## 影响面
+
+| 文件 | 改什么 |
+|---|---|
+| `templates/kowin/**`（新） | `index.tsx`、`i18n.tsx`、`Chrome.tsx`、`Home.tsx`、`Products/Product/Applications/Application/News/Article/Inquiry/About/Privacy.tsx`、`styles.css` |
+| `templates/catalog.ts`、`templates/registry.ts` | 登记 `kowin` 与安全加载器 |
+| `scripts/build-templates.mjs` | `TEMPLATE_IDS` 增加 `kowin` |
+| `globals/index.ts`、`globals/site-builder.ts` | 模板 select 增加 `kowin` 选项（仅枚举扩展，无新字段、无迁移） |
+| `payload-types.ts` | 由 `npm run payload -- generate:types` 生成，不手改 |
+| `scripts/check-scope.mjs`、`scripts/check-template-release.mjs`、`scripts/check-invariants.mjs` | 把 `kowin` 纳入既有机械校验（只扩大覆盖，不放宽判据） |
+| `public/images/kowin/**`（新） | 模板独占图片（用户上传的芯片首屏与产品照片） |
+| `app/(kowin-preview)/layout.tsx`、`app/(kowin-preview)/preview/home-kowin/page.tsx`（新） | 不改数据库的内部预览入口：自带根布局与 kowin 样式，数据与正式首页一致，noindex |
+| `scripts/activate-kowin-template.ts`、`scripts/verify-kowin-home.ts`（新） | 本地切换模板与真实浏览器验收 |
+
+## 数据库枚举现状（未执行任何迁移）
+
+`theme_config.active_template`、`site_builder.template` 及其版本表在 Postgres 中是枚举类型，新增 `kowin` 需要 `ALTER TYPE ... ADD VALUE 'kowin'`（三处）。用户 2026-12-04 明确选择**不动数据库**，因此本轮不激活 kowin，改用 `/preview/home-kowin` 预览；正式启用前需先执行 `scripts/backup-db.ps1` 再做上述枚举扩展。
+
+## 验收标准
+
+1. `/preview/home-kowin`（数据库未改，模板未激活时的预览入口）下：首屏含料号搜索表单（`GET /products?q=`）、RFQ 入口（`/inquiry`）与系列直达；系列索引、参数速查表、应用、技术文章均来自 CMS，无数据时显示空态引导。
+2. 1440 / 1024 / 390 三档视口无整页横向溢出；首屏图片加载成功；浏览器控制台无报错。
+3. 示例数据与未确认参数有明确标记；页面不出现未核验的资质、认证、年限、客户或业绩表述。
+4. `npm test`、`npm run typecheck`、`npm run gate` 全部通过；`scripts/verify-kowin-home.ts` 真实运行记录随交付给出。
+5. 其余四套模板的关键页面与样式不受影响。
+
+## 明确不做
+
+- 不修改 `.env.local`、`.runtime/`、`backups/`、`private/`；不执行初始迁移；不写业务数据（仅本地切换 `theme-config.activeTemplate` 以便验收）。
+- 不删除或弱化已有测试断言；不手改 `public/templates/*/style.css`。
+- 不引入新的运行时依赖；不改 `templates/contracts.ts` 与任何 Collection schema。
+
+---
+
 # UI 评审整改：当前界面断点 → 正确性与性能 → 模板发布门禁
 
 日期：2026-11-24。用户确认“按顺序整改”。本轮只修改本地代码与测试，不发布、不切换线上模板、不写业务数据库。

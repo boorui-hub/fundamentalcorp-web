@@ -79,7 +79,7 @@ export const SiteBuilder:GlobalConfig={
  }]},
  fields:[{type:'tabs',tabs:[
   {label:'首页区块',fields:[{name:'enabled',label:'启用区块编排',type:'checkbox',defaultValue:true,admin:{description:'启用后按下方拖拽顺序与属性呈现首页各个区块。'}},{name:'layout',label:'首页区块（拖动排序）',type:'blocks',blocks,maxRows:30,defaultValue:defaultLayout}]},
-  {label:'模板与样式',fields:[{name:'template',label:'整站模板',type:'select',defaultValue:'inherit',options:[{label:'沿用主题配置',value:'inherit'},{label:'芯片影像 · 图片优先',value:'chip-atlas'},{label:'工业影像',value:'dark-tech'},{label:'经典品牌',value:'default'},{label:'简洁产品',value:'minimal'}]},
+  {label:'模板与样式',fields:[{name:'template',label:'整站模板',type:'select',defaultValue:'inherit',options:[{label:'沿用主题配置',value:'inherit'},{label:'芯片影像 · 图片优先',value:'chip-atlas'},{label:'工业影像',value:'dark-tech'},{label:'工程选型 · 料号优先',value:'kowin'},{label:'经典品牌',value:'default'},{label:'简洁产品',value:'minimal'}]},
 
    {name:'customStyles',label:'启用以下样式',type:'checkbox',defaultValue:false},
    {name:'styles',label:'样式设置',type:'group',fields:[color('primary','主色','#0065a8'),color('accent','强调色','#eab44d'),color('background','页面背景','#ffffff'),{name:'fontSize',label:'正文字号（px）',type:'number',min:14,max:20,defaultValue:16},{name:'headingScale',label:'区块标题大小',type:'select',defaultValue:'normal',options:[{label:'紧凑',value:'small'},{label:'标准',value:'normal'},{label:'大标题',value:'large'}]},{name:'contentWidth',label:'内容最大宽度（px）',type:'number',min:960,max:1600,defaultValue:1320},{name:'sectionSpacing',label:'区块默认上下间距（px）',type:'number',min:32,max:144,defaultValue:80},{name:'font',label:'字体',type:'select',defaultValue:'sans',options:[{label:'现代无衬线',value:'sans'},{label:'宋体 / 衬线',value:'serif'}]}]}]},

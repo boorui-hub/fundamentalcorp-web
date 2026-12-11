@@ -166,7 +166,7 @@ export default function Product({ d, documents = [], models = [] }: ComponentPro
             {d.description || line?.description || d.tagline || (locale === 'zh' ? '高性能嵌入式存储芯片' : 'High-performance embedded storage.')}
           </p>
 
-          <div className="pro-red-divider" />
+          <div className="pro-accent-divider" />
 
           <div className="pro-advantages">
             <div className="pro-adv-heading">{t('pd.adv_title', 'Product Advantages / 产品优势')}</div>

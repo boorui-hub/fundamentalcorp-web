@@ -48,24 +48,24 @@ export interface FaqCopy {
 const CATEGORIES = {
   zh: [
     {id: 'all', label: '全部问题'},
-    {id: 'procurement', label: '采购与 MOQ'},
-    {id: 'samples', label: '工程样品与 EVB'},
-    {id: 'customization', label: '固件与定制规格'},
-    {id: 'quality', label: 'RMA 与质量'}
+    {id: 'procurement', label: '采购与起订量'},
+    {id: 'samples', label: '样品与验证'},
+    {id: 'customization', label: '替代与技术支持'},
+    {id: 'quality', label: '品质与追溯'}
   ],
   en: [
     {id: 'all', label: 'All Questions'},
     {id: 'procurement', label: 'Procurement & MOQ'},
-    {id: 'samples', label: 'Engineering Samples & EVB'},
-    {id: 'customization', label: 'Firmware & Custom Specs'},
-    {id: 'quality', label: 'RMA & Certifications'}
+    {id: 'samples', label: 'Samples & Validation'},
+    {id: 'customization', label: 'Alternatives & Support'},
+    {id: 'quality', label: 'Quality & Traceability'}
   ],
   vi: [
     {id: 'all', label: 'Tất cả câu hỏi'},
     {id: 'procurement', label: 'Mua sắm & MOQ'},
-    {id: 'samples', label: 'Mẫu kỹ thuật & EVB'},
-    {id: 'customization', label: 'Firmware & Thông số tùy chỉnh'},
-    {id: 'quality', label: 'RMA & Chứng nhận'}
+    {id: 'samples', label: 'Mẫu & xác minh'},
+    {id: 'customization', label: 'Thay thế & hỗ trợ'},
+    {id: 'quality', label: 'Chất lượng & truy xuất'}
   ]
 } as const
 
@@ -75,36 +75,36 @@ export const FAQ_COPY: Record<FaqLocale, FaqCopy> = {
     titleLead: '采购与',
     titleAccent: '工程常见问题',
     subtitle:
-      '由销售团队与现场应用工程师（FAE）团队整理的采购流程、样品寄送、宽温与可靠性、固件定制常见问题。',
+      '由销售团队与现场应用工程师（FAE）整理：起订量与供货、样品验证、Pin-to-Pin 替代评估与品质追溯的常见问题。',
     categories: CATEGORIES.zh,
     items: [
       {
         id: 'faq-1',
         index: '01',
         category: 'procurement',
-        tag: '采购',
+        tag: '供货',
         question: '最小起订量（MOQ）是多少？',
         blocks: [
           {
             kind: 'cards',
-            intro: 'MOQ 取决于元器件的定制程度与封装生产要求：',
+            intro: '起订量取决于品牌、料号与包装形式，按实际合作清单及订单确认：',
             cards: [
               {
                 title: '标准现货',
-                value: '1 卷 / 1,000 颗',
-                text: '仓库现货，支持快速自动化出库。',
+                value: '按最小包装',
+                text: '常见以整卷或最小包装为单位，具体数量以库存与订单确认为准。',
                 tone: 'cyan'
               },
               {
-                title: '定制镭雕 / 编带',
-                value: '3,000 - 5,000 颗',
-                text: '可按需定制卷标、编带包装或防伪标识。',
+                title: '多料号配套',
+                value: '同一窗口合并',
+                text: 'BOM 内多个料号可在同一供应链窗口内合并采购与交付，减少多供应商沟通成本。',
                 tone: 'purple'
               },
               {
-                title: '专属定制 ASIC',
-                value: '可协商（试产约 500 颗）',
-                text: '为优质战略伙伴提供灵活的爬坡量产支持。',
+                title: '长期项目',
+                value: '可协商',
+                text: '可根据实际采购计划协商安全库存、分批交付与持续供货安排。',
                 tone: 'emerald'
               }
             ]
@@ -115,25 +115,25 @@ export const FAQ_COPY: Record<FaqLocale, FaqCopy> = {
         id: 'faq-2',
         index: '02',
         category: 'samples',
-        tag: '评估',
-        question: '企业客户可以申请免费工程样品吗？',
+        tag: '样品',
+        question: '可以申请工程样品吗？',
         blocks: [
           {
             kind: 'checks',
-            strong: '可以。通过资质审核的一级客户与企业设计公司可获得免费工程样品套件。',
-            intro: '经我们现场工程团队确认您的系统架构需求或原理图设计后：',
+            strong: '可以。对于有明确项目需求的产品，我们可配合提供样品及相关技术资料。',
+            intro: '样品与验证按以下方式推进：',
             items: [
               {
-                lead: '交付周期',
-                text: '通过优先国际航空快递，在 24–48 小时内从区域枢纽发出。'
+                lead: '提交需求',
+                text: '提供应用平台、存储容量、性能要求与目标验证时间，便于先做选型匹配。'
               },
               {
-                lead: '样品包',
-                text: '最多包含 10 颗 IC、参考原理图与 PCB 设计指南、驱动 SDK 及散热参数。'
+                lead: '样品与资料',
+                text: '协调样品申请、规格书、选型资料与应用说明；涉及驱动或平台适配的项目，协调品牌方技术资源参与前期沟通。'
               },
               {
-                lead: 'FAE 支持',
-                text: '调试期间可通过专属 Slack/Teams 通道与专属 FAE 沟通。'
+                lead: '后续衔接',
+                text: '验证通过后衔接小批量采购与批量供货，减少物料准备对研发及验证进度的影响。'
               }
             ]
           }
@@ -143,23 +143,23 @@ export const FAQ_COPY: Record<FaqLocale, FaqCopy> = {
         id: 'faq-3',
         index: '03',
         category: 'procurement',
-        tag: '物流',
-        question: '标准交期是多久？旺季会延长吗？',
+        tag: '交期',
+        question: '库存与交期怎么确认？',
         blocks: [
           {
             kind: 'p',
-            text: '标准编带包装产品的基准交期为 2 至 4 周。在第三、四季度汽车与工业旺季，标准交期可能延长至 6 至 8 周。'
+            text: '具体供货品牌、产品型号、库存和交期，以实际合作清单及订单确认为准。'
           },
           {
             kind: 'pipeline',
-            title: '生产与物流流程',
-            badge: '滚动安全库存可用',
+            title: '从确认到交付',
+            badge: '按订单确认',
             steps: [
-              {label: '第 0 - 1 周', title: '晶圆测试与制造', text: ''},
-              {label: '第 2 - 3 周', title: '封装与老化', text: ''},
-              {label: '第 4 周', title: '质量检验与快速发运', text: ''}
+              {label: '第 1 步', title: '确认料号与数量', text: ''},
+              {label: '第 2 步', title: '核对库存与批次', text: ''},
+              {label: '第 3 步', title: '安排出库与物流', text: ''}
             ],
-            note: '*战略客户可建立寄售安全库存或滚动 12 个月需求预测，实现零天释放锁定。'
+            note: '*长期项目及关键物料，可根据实际采购计划协商安全库存、分批交付与持续供货安排。'
           }
         ]
       },
@@ -167,35 +167,35 @@ export const FAQ_COPY: Record<FaqLocale, FaqCopy> = {
         id: 'faq-4',
         index: '04',
         category: 'customization',
-        tag: '核心工程',
-        question: '支持客制化（非标）定制开发吗？',
+        tag: '选型替代',
+        question: '可以做 Pin-to-Pin 兼容性评估与国产化替代吗？',
         blocks: [
           {
             kind: 'p',
-            text: '全面支持定制：专属固件调校（分区方案、PLP 掉电保护等级、磨损均衡算法）、激光打标，以及在 FAE 直接监督下的特殊封装尺寸。'
+            text: '可以。针对原有供应链中的成本、交期或供应稳定性问题，可根据现有物料型号寻找潜在替代方案。'
           },
           {
             kind: 'features',
             intro: '',
             cards: [
               {
-                title: '固件调校',
-                text: '定制分区架构、掉电保护（PLP）时序校准与关键任务磨损均衡算法。'
+                title: '参数匹配',
+                text: '结合封装、引脚定义、电气参数、接口协议及工作时序做初步匹配和兼容性评估。'
               },
               {
-                title: '定制封装',
-                text: '高精度激光 QR/2D Datamatrix 雕刻、保形涂层公差与基板厚度适配。'
+                title: '免改板优先',
+                text: '在符合设计条件的情况下，优先评估无需修改 PCB 的替代方案。'
               },
               {
-                title: 'FAE 直接监督',
-                text: '从规格定义、DVT（设计验证）到大批量量产，全程配备专属资深 FAE。'
+                title: '联合验证',
+                text: '涉及固件、驱动或电路调整的项目，配合客户进行进一步验证。'
               }
             ]
           },
           {
             kind: 'prompt',
-            text: '需要特定的固件寄存器映射或 BGA 植球方案？',
-            link: '提交规格需求 →'
+            text: '具体替代效果及成本变化，需根据实际料号、应用平台和测试结果确认。',
+            link: '提交替代需求 →'
           }
         ]
       },
@@ -203,36 +203,38 @@ export const FAQ_COPY: Record<FaqLocale, FaqCopy> = {
         id: 'faq-5',
         index: '05',
         category: 'quality',
-        tag: '质量与 RMA',
-        question: '质保政策与失效分析（RMA）流程是怎样的？',
+        tag: '品质',
+        question: '品质与批次如何把关？',
         blocks: [
           {
             kind: 'rich',
             parts: [
-              {text: '标准商用产品提供 '},
-              {text: '3 年质保', strong: true},
-              {text: '，标注为车规/工业宽温等级的产品提供 '},
-              {text: '5 至 7 年延长更换保证', strong: true},
+              {text: '我们从物料来源、来料检查到批次留档逐层把关，并对交付物料执行 '},
+              {text: '外观、X-Ray 与电性三级质检', strong: true},
               {text: '。'}
             ]
           },
           {
             kind: 'timeline',
-            title: '标准 8D 失效分析（FA）SLA',
+            title: '三级质检',
             steps: [
               {
-                label: '第 1 步（24 小时）',
-                text: 'RMA 授权、初步分类受理与初始电性能筛选测试。'
+                label: 'Level 1',
+                text: '外观与丝印检查：激光刻字、表面打磨痕迹、引脚氧化与共面性、编带密封完整度。'
               },
               {
-                label: '第 2 步（72 小时）',
-                text: '无损 X 射线检查、SAM 声学扫描成像及初步 3D 报告。'
+                label: 'Level 2',
+                text: 'X-Ray 无损检测：晶圆尺寸、引线框架键合完整性与气孔率，识别空壳件与打磨翻新。'
               },
               {
-                label: '第 3 步（10 天）',
-                text: '完整 8D 根因报告，包含开封装、FIB 截面分析及纠正措施矩阵。'
+                label: 'Level 3',
+                text: '电性验证：静态功耗、二极管压降曲线与关键引脚阻抗比对，确认符合原厂规格书。'
               }
             ]
+          },
+          {
+            kind: 'p',
+            text: '标准产品提供 1 年品质保障，自交付日起计；具体条款以订单确认为准。'
           }
         ]
       },
@@ -258,9 +260,9 @@ export const FAQ_COPY: Record<FaqLocale, FaqCopy> = {
       }
     ],
     cta: {
-      title: '没有找到您需要的技术方案答案？',
-      body: '我们的资深 FAE 每天都会评估定制引脚、电源状态与固件规格。',
-      action: '咨询首席工程师'
+      title: '没有找到需要的信息？',
+      body: '把应用平台、目标料号与项目进度发给我们，由选型与供应链同事一起回复。',
+      action: '与我们沟通'
     }
   },
   en: {
@@ -268,36 +270,36 @@ export const FAQ_COPY: Record<FaqLocale, FaqCopy> = {
     titleLead: 'Procurement & ',
     titleAccent: 'Engineering FAQ',
     subtitle:
-      'Frequently asked procurement protocols, sample dispatches, automotive certifications, and custom firmware architecture compiled by our Sales and FAE engineering teams.',
+      'MOQ and supply, sample validation, Pin-to-Pin evaluation and lot traceability — compiled by our sales and FAE teams.',
     categories: CATEGORIES.en,
     items: [
       {
         id: 'faq-1',
         index: '01',
         category: 'procurement',
-        tag: 'Procurement',
+        tag: 'Supply',
         question: 'What is the Minimum Order Quantity (MOQ)?',
         blocks: [
           {
             kind: 'cards',
-            intro: 'MOQs depend directly on component specialization and manufacturing package requirements:',
+            intro: 'MOQ depends on brand, part number and packaging, and is confirmed against the actual cooperation list and order:',
             cards: [
               {
-                title: 'Standard Off-the-Shelf',
-                value: '1 Reel / 1,000 pcs',
-                text: 'Ready stock in warehouse; fast automated pickup.',
+                title: 'Standard in stock',
+                value: 'Per minimum pack',
+                text: 'Usually a full reel or the minimum pack; the exact quantity follows stock and order confirmation.',
                 tone: 'cyan'
               },
               {
-                title: 'Custom Laser / Tape',
-                value: '3,000 - 5,000 pcs',
-                text: 'Specific reel labeling, tape packaging or security marking.',
+                title: 'Multi-line BOM',
+                value: 'One supply window',
+                text: 'Several part numbers on one BOM can be purchased and delivered through the same supply window, cutting supplier coordination effort.',
                 tone: 'purple'
               },
               {
-                title: 'Dedicated Custom ASIC',
-                value: 'Negotiable (Pilot ~500)',
-                text: 'Flexible ramp-up volumes for qualified strategic partners.',
+                title: 'Long-term projects',
+                value: 'Negotiable',
+                text: 'Buffer stock, split deliveries and continuous supply can be agreed against the actual purchasing plan.',
                 tone: 'emerald'
               }
             ]
@@ -308,27 +310,25 @@ export const FAQ_COPY: Record<FaqLocale, FaqCopy> = {
         id: 'faq-2',
         index: '02',
         category: 'samples',
-        tag: 'Evaluation',
-        question: 'Can enterprise clients request free engineering samples?',
+        tag: 'Samples',
+        question: 'Can I request engineering samples?',
         blocks: [
           {
             kind: 'checks',
-            strong:
-              'Yes, qualified tier-1 and enterprise design houses receive complimentary engineering sample kits.',
-            intro:
-              'Once your system architecture requirements or schematic designs are verified by our field engineering team:',
+            strong: 'Yes. For products with a defined project requirement, we can supply samples together with related technical documents.',
+            intro: 'Samples and validation move forward as follows:',
             items: [
               {
-                lead: 'Turnaround',
-                text: 'Dispatched via priority international air courier within 24–48 hours from regional hubs.'
+                lead: 'Share the requirement',
+                text: 'Tell us the application platform, storage capacity, performance target and validation timing so selection can be matched first.'
               },
               {
-                lead: 'Package',
-                text: 'Includes up to 10 IC units, reference schematic PCB guidelines, driver SDK, and thermal dissipation metrics.'
+                lead: 'Samples and documents',
+                text: 'We coordinate sample requests, datasheets, selection guides and application notes; for driver or platform adaptation, manufacturer technical resources join the early discussion.'
               },
               {
-                lead: 'FAE Assistance',
-                text: 'Access to private Slack/Teams communication bridge with dedicated FAEs during bring-up.'
+                lead: 'Moving to volume',
+                text: 'Once validated, low-volume purchasing and volume supply follow, so material preparation does not hold up development.'
               }
             ]
           }
@@ -338,23 +338,23 @@ export const FAQ_COPY: Record<FaqLocale, FaqCopy> = {
         id: 'faq-3',
         index: '03',
         category: 'procurement',
-        tag: 'Logistics',
-        question: 'What is the standard lead time? Does it extend in peak season?',
+        tag: 'Lead time',
+        question: 'How are stock and lead time confirmed?',
         blocks: [
           {
             kind: 'p',
-            text: 'Standard tape-and-reel products maintain a baseline lead time of 2 to 4 weeks. During Q3/Q4 automotive and industrial seasonal peaks, standard lead times may shift to 6 to 8 weeks.'
+            text: 'The specific brand, part number, stock and lead time are confirmed against the actual cooperation list and order.'
           },
           {
             kind: 'pipeline',
-            title: 'Production & Logistics Pipeline',
-            badge: 'Rolling Buffer Available',
+            title: 'From confirmation to delivery',
+            badge: 'Confirmed per order',
             steps: [
-              {label: 'Week 0 - 1', title: 'Wafer Sort & Fab', text: ''},
-              {label: 'Week 2 - 3', title: 'Packaging & Burn-in', text: ''},
-              {label: 'Week 4', title: 'QA & Express Freight', text: ''}
+              {label: 'Step 1', title: 'Confirm part numbers and quantity', text: ''},
+              {label: 'Step 2', title: 'Check stock and lots', text: ''},
+              {label: 'Step 3', title: 'Arrange release and logistics', text: ''}
             ],
-            note: '*Strategic accounts can establish a Consignment Safety Buffer or Rolling 12-Month Forecast with zero-day release locks.'
+            note: '*For long-term projects and critical parts, buffer stock, split deliveries and continuous supply can be agreed against the actual purchasing plan.'
           }
         ]
       },
@@ -362,35 +362,35 @@ export const FAQ_COPY: Record<FaqLocale, FaqCopy> = {
         id: 'faq-4',
         index: '04',
         category: 'customization',
-        tag: 'Core Engineering',
-        question: 'Do you support custom and non-standard specifications?',
+        tag: 'Alternatives',
+        question: 'Can you assess Pin-to-Pin compatibility and domestic alternatives?',
         blocks: [
           {
             kind: 'p',
-            text: 'Full customization is fully supported: dedicated firmware tuning (partition schemes, PLP tiers, wear-leveling algorithms), laser marking, and specialized packaging dimensions under direct FAE supervision.'
+            text: 'Yes. Where cost, lead time or supply stability is a problem in the existing supply chain, we look for potential alternatives based on the current part number.'
           },
           {
             kind: 'features',
             intro: '',
             cards: [
               {
-                title: 'Firmware Tuning',
-                text: 'Tailored partition architectures, Power-Loss Protection (PLP) timing calibration, and mission-critical wear-leveling algorithms.'
+                title: 'Parameter matching',
+                text: 'Package, pin-out, electrical parameters, interface protocol and timing are matched to make an initial compatibility assessment.'
               },
               {
-                title: 'Custom Packaging',
-                text: 'High-precision laser QR/2D Datamatrix engraving, conformal coating tolerance, and substrate thickness adaptations.'
+                title: 'No PCB change first',
+                text: 'Where design conditions allow, drop-in alternatives that need no PCB change are evaluated first.'
               },
               {
-                title: 'Direct FAE Supervision',
-                text: 'Dedicated Senior FAE assigned from specification definition, DVT (Design Verification), through high-volume mass production.'
+                title: 'Joint validation',
+                text: 'Projects involving firmware, driver or circuit changes are validated further together with the customer.'
               }
             ]
           },
           {
             kind: 'prompt',
-            text: 'Need specific custom firmware register mappings or BGA re-balling?',
-            link: 'Submit Spec Sheet →'
+            text: 'Actual replacement results and cost changes depend on the part number, application platform and test results.',
+            link: 'Submit a replacement request →'
           }
         ]
       },
@@ -398,36 +398,38 @@ export const FAQ_COPY: Record<FaqLocale, FaqCopy> = {
         id: 'faq-5',
         index: '05',
         category: 'quality',
-        tag: 'Quality & RMA',
-        question: 'What is the warranty policy and RMA failure analysis process?',
+        tag: 'Quality',
+        question: 'How is quality and lot control handled?',
         blocks: [
           {
             kind: 'rich',
             parts: [
-              {text: 'Standard commercial products feature a '},
-              {text: '3-year warranty', strong: true},
-              {text: ', while automotive/industrial AEC-qualified grades carry an extended '},
-              {text: '5 to 7-year replacement guarantee', strong: true},
-              {text: '.'}
+              {text: 'We control material source, incoming inspection and lot records level by level, and run '},
+              {text: 'visual, X-ray and electrical QC', strong: true},
+              {text: ' on delivered material.'}
             ]
           },
           {
             kind: 'timeline',
-            title: 'Standard 8D Failure Analysis (FA) SLA',
+            title: 'Three-level QC',
             steps: [
               {
-                label: 'Step 1 (24 Hours)',
-                text: 'RMA authorization, triage intake, and initial electrical screening test.'
+                label: 'Level 1',
+                text: 'Visual and marking inspection: laser marking, surface grinding marks, lead oxidation and coplanarity, tape-and-reel seal integrity.'
               },
               {
-                label: 'Step 2 (72 Hours)',
-                text: 'Non-destructive X-ray inspection, SAM acoustic tomography, and provisional 3D report.'
+                label: 'Level 2',
+                text: 'X-ray non-destructive inspection: die size, lead-frame bond integrity and void rate, identifying empty packages and re-surfaced parts.'
               },
               {
-                label: 'Step 3 (10 Days)',
-                text: 'Full 8D root-cause report containing decapsulation, FIB cross-section, and corrective action matrix.'
+                label: 'Level 3',
+                text: 'Electrical verification: static power, diode drop curves and key-pin impedance compared against the original datasheet.'
               }
             ]
+          },
+          {
+            kind: 'p',
+            text: 'Standard products carry a one-year quality warranty from the delivery date; the exact terms follow the order confirmation.'
           }
         ]
       },
@@ -453,9 +455,9 @@ export const FAQ_COPY: Record<FaqLocale, FaqCopy> = {
       }
     ],
     cta: {
-      title: "Can't find your technical architecture answer?",
-      body: 'Our Senior FAEs review custom pinouts, power states, and firmware specifications daily.',
-      action: 'Consult Lead Engineer'
+      title: 'Cannot find what you need?',
+      body: 'Send us your platform, target part numbers and project timing, and our selection and supply chain colleagues will reply together.',
+      action: 'Talk to our team'
     }
   },
   vi: {
@@ -463,36 +465,36 @@ export const FAQ_COPY: Record<FaqLocale, FaqCopy> = {
     titleLead: 'Mua sắm & ',
     titleAccent: 'Kỹ thuật FAQ',
     subtitle:
-      'Các câu hỏi thường gặp về quy trình mua sắm, gửi mẫu, tài liệu ô tô và kiến trúc firmware tùy chỉnh do đội ngũ Kinh doanh và FAE tổng hợp.',
+      'MOQ và cung ứng, xác minh mẫu, đánh giá Pin-to-Pin và truy xuất theo lô — do đội ngũ kinh doanh và FAE tổng hợp.',
     categories: CATEGORIES.vi,
     items: [
       {
         id: 'faq-1',
         index: '01',
         category: 'procurement',
-        tag: 'Mua sắm',
+        tag: 'Cung ứng',
         question: 'Số lượng đặt hàng tối thiểu (MOQ) là bao nhiêu?',
         blocks: [
           {
             kind: 'cards',
-            intro: 'MOQ phụ thuộc trực tiếp vào mức độ tùy chỉnh linh kiện và yêu cầu đóng gói sản xuất:',
+            intro: 'MOQ phụ thuộc thương hiệu, mã hàng và hình thức đóng gói, được xác nhận theo danh mục hợp tác và đơn hàng thực tế:',
             cards: [
               {
-                title: 'Tiêu chuẩn có sẵn',
-                value: '1 cuộn / 1.000 pcs',
-                text: 'Hàng có sẵn trong kho; xuất kho tự động nhanh chóng.',
+                title: 'Hàng có sẵn tiêu chuẩn',
+                value: 'Theo đóng gói tối thiểu',
+                text: 'Thường tính theo cuộn hoặc đóng gói nhỏ nhất; số lượng cụ thể theo tồn kho và xác nhận đơn hàng.',
                 tone: 'cyan'
               },
               {
-                title: 'Laser / Đóng cuộn tùy chỉnh',
-                value: '3.000 - 5.000 pcs',
-                text: 'Nhãn cuộn, đóng gói hoặc dấu bảo mật theo yêu cầu.',
+                title: 'Nhiều mã hàng cùng BOM',
+                value: 'Một cửa sổ cung ứng',
+                text: 'Nhiều mã hàng trong cùng một BOM có thể mua và giao trong cùng cửa sổ cung ứng, giảm công điều phối nhà cung cấp.',
                 tone: 'purple'
               },
               {
-                title: 'ASIC tùy chỉnh riêng',
-                value: 'Thương lượng (thử nghiệm ~500)',
-                text: 'Sản lượng linh hoạt cho đối tác chiến lược đủ điều kiện.',
+                title: 'Dự án dài hạn',
+                value: 'Có thể thương lượng',
+                text: 'Có thể thỏa thuận tồn kho an toàn, giao hàng chia lô và cung ứng liên tục theo kế hoạch mua thực tế.',
                 tone: 'emerald'
               }
             ]
@@ -503,26 +505,25 @@ export const FAQ_COPY: Record<FaqLocale, FaqCopy> = {
         id: 'faq-2',
         index: '02',
         category: 'samples',
-        tag: 'Đánh giá',
-        question: 'Khách hàng doanh nghiệp có thể yêu cầu mẫu kỹ thuật miễn phí không?',
+        tag: 'Mẫu',
+        question: 'Có thể yêu cầu mẫu kỹ thuật không?',
         blocks: [
           {
             kind: 'checks',
-            strong: 'Có. Các khách hàng tier-1 và nhà thiết kế doanh nghiệp đủ điều kiện sẽ nhận được bộ mẫu kỹ thuật miễn phí.',
-            intro:
-              'Sau khi đội ngũ kỹ thuật hiện trường xác minh yêu cầu kiến trúc hệ thống hoặc thiết kế sơ đồ nguyên lý của bạn:',
+            strong: 'Có. Với sản phẩm có yêu cầu dự án rõ ràng, chúng tôi có thể cung cấp mẫu kèm tài liệu kỹ thuật liên quan.',
+            intro: 'Mẫu và xác minh được triển khai như sau:',
             items: [
               {
-                lead: 'Thời gian',
-                text: 'Gửi bằng chuyển phát hàng không quốc tế ưu tiên trong vòng 24–48 giờ từ các trung tâm khu vực.'
+                lead: 'Gửi yêu cầu',
+                text: 'Cho chúng tôi biết nền tảng ứng dụng, dung lượng, yêu cầu hiệu năng và thời điểm xác minh để đối chiếu chọn linh kiện trước.'
               },
               {
-                lead: 'Gói mẫu',
-                text: 'Tối đa 10 IC, hướng dẫn sơ đồ nguyên lý PCB tham chiếu, SDK trình điều khiển và thông số tản nhiệt.'
+                lead: 'Mẫu và tài liệu',
+                text: 'Điều phối yêu cầu mẫu, datasheet, tài liệu chọn linh kiện và hướng dẫn ứng dụng; với dự án cần driver hoặc thích ứng nền tảng, nguồn lực kỹ thuật của thương hiệu sẽ tham gia trao đổi ban đầu.'
               },
               {
-                lead: 'Hỗ trợ FAE',
-                text: 'Truy cập kênh Slack/Teams riêng với FAE chuyên trách trong quá trình bring-up.'
+                lead: 'Chuyển sang hàng loạt',
+                text: 'Sau khi xác minh, chuyển sang mua số lượng nhỏ và cung ứng hàng loạt, giảm ảnh hưởng của khâu chuẩn bị vật tư đến tiến độ R&D.'
               }
             ]
           }
@@ -532,23 +533,23 @@ export const FAQ_COPY: Record<FaqLocale, FaqCopy> = {
         id: 'faq-3',
         index: '03',
         category: 'procurement',
-        tag: 'Hậu cần',
-        question: 'Thời gian giao hàng tiêu chuẩn là bao lâu? Có kéo dài vào mùa cao điểm không?',
+        tag: 'Thời gian giao',
+        question: 'Tồn kho và thời gian giao được xác nhận thế nào?',
         blocks: [
           {
             kind: 'p',
-            text: 'Sản phẩm đóng cuộn tiêu chuẩn có thời gian giao hàng cơ bản từ 2 đến 4 tuần. Vào mùa cao điểm Q3/Q4 của ngành ô tô và công nghiệp, thời gian giao hàng tiêu chuẩn có thể kéo dài từ 6 đến 8 tuần.'
+            text: 'Thương hiệu, mã hàng, tồn kho và thời gian giao cụ thể được xác nhận theo danh mục hợp tác và đơn hàng thực tế.'
           },
           {
             kind: 'pipeline',
-            title: 'Quy trình sản xuất & hậu cần',
-            badge: 'Có sẵn bộ đệm lưu kho',
+            title: 'Từ xác nhận đến giao hàng',
+            badge: 'Xác nhận theo đơn',
             steps: [
-              {label: 'Tuần 0 - 1', title: 'Phân loại wafer & chế tạo', text: ''},
-              {label: 'Tuần 2 - 3', title: 'Đóng gói & burn-in', text: ''},
-              {label: 'Tuần 4', title: 'QA & vận chuyển nhanh', text: ''}
+              {label: 'Bước 1', title: 'Xác nhận mã hàng và số lượng', text: ''},
+              {label: 'Bước 2', title: 'Đối chiếu tồn kho và lô', text: ''},
+              {label: 'Bước 3', title: 'Sắp xếp xuất kho và logistics', text: ''}
             ],
-            note: '*Khách hàng chiến lược có thể thiết lập bộ đệm an toàn ký gửi hoặc dự báo cuộn 12 tháng với thời gian giải phóng bằng không.'
+            note: '*Với dự án dài hạn và vật tư quan trọng, có thể thỏa thuận tồn kho an toàn, giao hàng chia lô và cung ứng liên tục theo kế hoạch mua thực tế.'
           }
         ]
       },
@@ -556,35 +557,35 @@ export const FAQ_COPY: Record<FaqLocale, FaqCopy> = {
         id: 'faq-4',
         index: '04',
         category: 'customization',
-        tag: 'Kỹ thuật cốt lõi',
-        question: 'Có hỗ trợ tùy chỉnh và thông số phi tiêu chuẩn không?',
+        tag: 'Thay thế',
+        question: 'Có đánh giá tương thích Pin-to-Pin và phương án thay thế nội địa không?',
         blocks: [
           {
             kind: 'p',
-            text: 'Hỗ trợ đầy đủ tùy chỉnh: tinh chỉnh firmware riêng (sơ đồ phân vùng, cấp PLP, thuật toán cân bằng hao mòn), khắc laser và kích thước đóng gói chuyên dụng dưới sự giám sát trực tiếp của FAE.'
+            text: 'Có. Với vấn đề chi phí, thời gian giao hoặc độ ổn định nguồn cung trong chuỗi cung ứng hiện tại, chúng tôi tìm phương án thay thế tiềm năng dựa trên mã hàng hiện có.'
           },
           {
             kind: 'features',
             intro: '',
             cards: [
               {
-                title: 'Tinh chỉnh firmware',
-                text: 'Kiến trúc phân vùng may đo, hiệu chuẩn thời gian Bảo vệ mất điện (PLP) và thuật toán cân bằng hao mòn cho nhiệm vụ trọng yếu.'
+                title: 'Đối chiếu thông số',
+                text: 'Đối chiếu đóng gói, định nghĩa chân, thông số điện, giao thức giao tiếp và timing để đánh giá tương thích ban đầu.'
               },
               {
-                title: 'Đóng gói tùy chỉnh',
-                text: 'Khắc laser QR/2D Datamatrix độ chính xác cao, dung sai phủ conformal và điều chỉnh độ dày chất nền.'
+                title: 'Ưu tiên không sửa PCB',
+                text: 'Trong điều kiện thiết kế cho phép, ưu tiên đánh giá phương án thay thế không cần sửa PCB.'
               },
               {
-                title: 'Giám sát trực tiếp của FAE',
-                text: 'FAE cấp cao chuyên trách từ định nghĩa thông số, DVT (Xác minh thiết kế) đến sản xuất hàng loạt.'
+                title: 'Xác minh cùng khách hàng',
+                text: 'Dự án cần điều chỉnh firmware, driver hoặc mạch sẽ được xác minh thêm cùng khách hàng.'
               }
             ]
           },
           {
             kind: 'prompt',
-            text: 'Cần ánh xạ thanh ghi firmware hoặc đóng lại bi BGA cụ thể?',
-            link: 'Gửi yêu cầu thông số →'
+            text: 'Hiệu quả thay thế và thay đổi chi phí phụ thuộc mã hàng, nền tảng ứng dụng và kết quả kiểm thử.',
+            link: 'Gửi yêu cầu thay thế →'
           }
         ]
       },
@@ -592,36 +593,38 @@ export const FAQ_COPY: Record<FaqLocale, FaqCopy> = {
         id: 'faq-5',
         index: '05',
         category: 'quality',
-        tag: 'Chất lượng & RMA',
-        question: 'Chính sách bảo hành và quy trình phân tích lỗi RMA như thế nào?',
+        tag: 'Chất lượng',
+        question: 'Chất lượng và lô hàng được kiểm soát thế nào?',
         blocks: [
           {
             kind: 'rich',
             parts: [
-              {text: 'Sản phẩm thương mại tiêu chuẩn có '},
-              {text: 'bảo hành 3 năm', strong: true},
-              {text: ', trong khi các cấp nhiệt rộng cho ô tô/công nghiệp được '},
-              {text: 'bảo hành thay thế mở rộng từ 5 đến 7 năm', strong: true},
-              {text: '.'}
+              {text: 'Chúng tôi kiểm soát nguồn vật tư, kiểm tra đầu vào và lưu hồ sơ lô theo từng cấp, đồng thời thực hiện '},
+              {text: 'kiểm định ba cấp: ngoại quan, X-Ray và điện tính', strong: true},
+              {text: ' trên vật tư giao hàng.'}
             ]
           },
           {
             kind: 'timeline',
-            title: 'SLA phân tích lỗi 8D tiêu chuẩn (FA)',
+            title: 'Kiểm định ba cấp',
             steps: [
               {
-                label: 'Bước 1 (24 giờ)',
-                text: 'Ủy quyền RMA, tiếp nhận phân loại và kiểm tra sàng lọc điện ban đầu.'
+                label: 'Cấp 1',
+                text: 'Kiểm tra ngoại quan và ký tự: khắc laser, vết mài bề mặt, oxy hóa chân, độ đồng phẳng, độ kín cuộn băng.'
               },
               {
-                label: 'Bước 2 (72 giờ)',
-                text: 'Kiểm tra X-quang không phá hủy, chụp cắt lớp âm học SAM và báo cáo 3D tạm thời.'
+                label: 'Cấp 2',
+                text: 'Kiểm tra X-Ray không phá hủy: kích thước die, độ toàn vẹn mối liên kết khung dẫn và tỷ lệ rỗng.'
               },
               {
-                label: 'Bước 3 (10 ngày)',
-                text: 'Báo cáo nguyên nhân gốc 8D đầy đủ bao gồm mở vỏ, cắt ngang FIB và ma trận hành động khắc phục.'
+                label: 'Cấp 3',
+                text: 'Xác minh điện tính: công suất tĩnh, đường cong sụt áp diode và trở kháng chân chính so với datasheet gốc.'
               }
             ]
+          },
+          {
+            kind: 'p',
+            text: 'Sản phẩm tiêu chuẩn có bảo hành chất lượng 1 năm kể từ ngày giao hàng; điều khoản cụ thể theo xác nhận đơn hàng.'
           }
         ]
       },
@@ -647,9 +650,9 @@ export const FAQ_COPY: Record<FaqLocale, FaqCopy> = {
       }
     ],
     cta: {
-      title: 'Không tìm thấy câu trả lời cho vấn đề kỹ thuật của bạn?',
-      body: 'Các FAE cấp cao của chúng tôi xem xét pinout tùy chỉnh, trạng thái nguồn và thông số firmware hàng ngày.',
-      action: 'Tư vấn kỹ sư trưởng'
+      title: 'Không tìm thấy thông tin bạn cần?',
+      body: 'Gửi cho chúng tôi nền tảng, mã hàng mục tiêu và tiến độ dự án; đội ngũ chọn linh kiện và chuỗi cung ứng sẽ phản hồi cùng nhau.',
+      action: 'Liên hệ với chúng tôi'
     }
   }
 }

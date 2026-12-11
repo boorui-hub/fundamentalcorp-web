@@ -37,7 +37,7 @@ export default function ThundersoftStats(){
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 divide-y sm:divide-y-0 sm:divide-x divide-gray-100">
           {stats.map((s,i)=>(
             <div key={s.label} className={`flex items-start gap-4 ${i>0?'sm:pl-6 pt-4 sm:pt-0':''}`}>
-              <div className="h-10 w-10 shrink-0 rounded-xl bg-red-500/10 text-[#E60012] flex items-center justify-center">
+              <div className="h-10 w-10 shrink-0 rounded-xl bg-blue-500/10 text-[#0066FF] flex items-center justify-center">
                 <s.icon size={20}/>
               </div>
               <div>

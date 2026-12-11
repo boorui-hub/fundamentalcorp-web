@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url'
 import postcss from 'postcss'
 import tailwindcss from '@tailwindcss/postcss'
 
-const TEMPLATE_IDS = ['default', 'minimal', 'dark-tech', 'chip-atlas']
+const TEMPLATE_IDS = ['default', 'minimal', 'dark-tech', 'chip-atlas', 'kowin']
 
 export async function compileTemplateStylesheet(id, root = process.cwd()) {
   const from = path.resolve(root, `templates/${id}/styles.css`)
@@ -13,6 +13,7 @@ export async function compileTemplateStylesheet(id, root = process.cwd()) {
   if (['dark-tech', 'chip-atlas'].includes(id)) css += `\n${await fs.readFile(path.resolve(root, `templates/${id}/industry.css`), 'utf8')}`
   if (id === 'chip-atlas') css += `\n${await fs.readFile(path.resolve(root, 'templates/chip-atlas/atlas.css'), 'utf8')}`
   if (id === 'dark-tech') css += `\n${await fs.readFile(path.resolve(root, 'templates/dark-tech/about-page.css'), 'utf8')}`
+  if (id === 'dark-tech') css += `\n${await fs.readFile(path.resolve(root, 'templates/dark-tech/partnership-page.css'), 'utf8')}`
   const result = await postcss([tailwindcss({ base: root })]).process(css, { from, to })
   return { file: to, css: result.css, bytes: Buffer.byteLength(result.css) }
 }

@@ -96,813 +96,817 @@ export type AboutCopy = {
 
 const ZH: AboutCopy = {
   hero: {
-    kicker: 'ABOUT IC STORAGE',
+    kicker: 'ABOUT FUNDAMENTAL',
     kickerNative: '关于我们',
-    titleLead: '从元器件到解决方案，芯存科技',
-    titleAccent: '全程以赴，不负每一次托付。',
+    titleLead: '立足香港，依托深圳供应链资源',
+    titleAccent: '专注嵌入式存储与标准存储供应',
     subtitle: [
-      '深耕电子元器件分销，立足深圳，服务中国与亚太。',
-      '依托深圳保税区物流中心仓与香港神铭仓（香港神铭环球有限公司），以全流程数字化品控、全天候 FAE 方案支持与真实的现货储备，赋能中国智造稳健前行。'
+      'FUNDAMENTAL INNOVATION LIMITED 是以香港为业务平台、依托深圳供应链资源的电子元器件分销与供应链服务商。',
+      '围绕产品选型、样品验证、批量采购与持续供货，提供相应的产品供应与技术协作支持——不只关注物料能否采购到，更关注产品是否适用于实际应用、后续供货能否保持稳定。'
     ],
     team: {
-      tag: '充满生机与活力的芯存团队',
-      title: '不仅是供货商，更是研发工程师的坚实后盾',
-      body: '汇聚半导体原厂资深技术专家、资深 FAE 方案工程师与国际采购精英，以敏捷协同消除供应链断点，助推终端产品加速量产。',
-      alt: '芯存科技工程团队研讨'
+      tag: '供应链与工程协作团队',
+      title: '不只是供货商，更是研发与采购团队的协作伙伴',
+      body: '整合品牌渠道、库存资源与技术支持，从前期选型一直到量产采购，让商务与技术信息始终衔接。',
+      alt: 'FUNDAMENTAL 团队协作场景'
     },
     logistics: {
-      label: '深港双仓无缝协同',
-      title: '深圳保税区物流中心仓 · 香港神铭仓',
-      meta: '50,000+ 原装现货 SKU · 支持美金与 13% 增票结算',
-      alt: '深港双枢纽现代化仓储'
+      label: '深港两地资源协同',
+      title: '香港业务平台 · 深圳供应链资源',
+      meta: '现货采购 · 库存协同 · 国内物流配送',
+      alt: '深港两地供应链协同'
     },
     lab: {
-      label: '工业级三级检测防线',
-      title: '金相显微检测 + X-Ray 无损探伤 + 电性能验证',
-      meta: '100% 正品保障 · 原厂批次溯源',
-      alt: '三级质量检验实验室'
+      label: '三级质检 · 来源可追溯',
+      title: '外观检查 + X-Ray 检测 + 电性验证',
+      meta: '来料检查 · 第三方检测 · 批次留档',
+      alt: '元器件来料检查与检测'
     },
     metrics: [
-      { value: '50,000+', label: '现货储备 SKU 种类', tone: 'blue' },
-      { value: '2 小时', label: 'BOM 极速完整齐套报价', tone: 'emerald' },
-      { value: '100%', label: '原厂批次可追溯承诺', tone: 'indigo' },
-      { value: '3,200+', label: '深度合作制造与研发客户', tone: 'amber' }
+      { value: '3 级', label: '端到端质检：外观 · X-Ray · 电性', tone: 'blue' },
+      { value: '24H', label: 'BOM 齐套比价与成本优化', tone: 'emerald' },
+      { value: '2 条', label: 'FORESEE 嵌入式 + H-FLASN 标准存储', tone: 'indigo' },
+      { value: '1 年', label: '品质保障承诺', tone: 'amber' }
     ]
   },
   pillars: {
     eyebrow: 'CORE CAPABILITIES',
-    title: '三大核心价值支柱 · 诠释专业分销的硬核底蕴',
-    desc: '超越常规元器件买卖的传统贸易商界限。我们以真实深厚的基础设施、全链路技术创新赋能与工业级严苛质检，构筑高壁垒供应链护城河。',
+    title: '三个价值支柱 · 从货源到交付的确定性',
+    desc: '产品线只是起点。我们以供应链整合为基础、以技术协作为延伸、以品质管理为底线，把三者做成可以验证的闭环。',
     overview: {
       index: '01',
-      label: 'COMPANY OVERVIEW & HERITAGE',
+      label: 'COMPANY OVERVIEW',
       title: '公司简介',
-      intro: '扎根深圳硬科技产业核心，辐射大湾区与亚太自由贸易港，构建兼具重资产现货实力与数字化调配能力的现代化元器件综合服务商。',
-      highlights: ['深港双枢纽仓储自主运营', '全球顶级晶圆与原厂直连渠道', '境内外双币种透明结汇体系'],
-      lead: '芯存科技（IC Storage）立足中国电子信息产业重镇深圳，是一家专注于高性能芯片与高端电子元器件分销的综合性数字化供应链服务商。我们依托全球半导体产业核心资源与长期沉淀的原厂渠道网络，构建了覆盖主控微处理器（MCU/MPU）、存储芯片（Flash/DRAM/SRAM）、电源管理（PMIC）、射频模组及车规级功率器件等数万种产品的强大现货储备体系。',
+      intro: '以香港为业务平台，依托深圳电子产业集群与本地供应链网络，服务中国及亚太市场的嵌入式存储与标准存储采购需求。',
+      highlights: ['深港两地供应链资源协同', 'FORESEE 嵌入式 + H-FLASN 标准存储', '从选型到量产的全周期供货协作'],
+      lead: 'FUNDAMENTAL INNOVATION LIMITED 专注于嵌入式存储及相关电子元器件产品，以品牌合作、渠道分销和供应链整合为基础，围绕客户的产品选型、样品验证、批量采购及持续供货需求，提供产品供应与技术协作支持。',
       network: {
-        title: '深港双核驱动的战略物流网络',
-        intro: '为彻底解决跨国物流周期长与关税合规痛点，芯存科技战略布局并运营两大核心枢纽：',
+        title: '深港两地资源协同的供应网络',
+        intro: '两个节点各司其职，按客户的采购数量、交付地点和供货要求灵活安排货源及物流方案：',
         hubs: [
           {
-            name: '深圳保税区物流中心仓',
-            body: '依托海关监管保税区政策，专注境内高端制造，实现极速清关、合法合规开具 13% 增值税发票、珠三角 2~4 小时快配与全国核心城市次日达。'
+            name: '深圳 · 供应链与仓配',
+            body: '依托深圳电子产业集群及本地供应链网络，开展现货采购、供应商协调、订单处理和国内物流配送，满足客户日常采购及项目交付需求。'
           },
           {
-            name: '香港神铭仓（香港神铭环球有限公司 SHEN MING GLOBAL CO LIMITED）',
-            body: '立足国际自由贸易港与全球航空枢纽，承担海外原厂物料汇集、美金（USD/HKD/EUR）自由结算、全球空运中转及原厂包装保税暂存，实现全球现货物料 48 小时极速调拨。'
+            name: '香港 · 渠道与神铭仓',
+            body: '通过香港渠道及合作仓储资源，整合海外原厂和渠道物料，支持不同品牌、不同批次及多种规格产品的采购与调拨；香港神铭仓（SHEN MING GLOBAL CO LIMITED）可配合物料接收、库存管理及跨区域调拨。'
           }
         ]
       },
-      closingLead: '从单一的元器件贸易，升级为集“授权分销、紧缺物料调配、技术方案赋能、现代仓配管理”于一体的综合平台，',
-      closingStrong: '正品保障是我们坚守的生命线，也是客户每一次托付的信任基石。'
+      closingLead: '我们不仅关注物料能否采购到，更关注产品是否适用于客户的实际应用、供货能否保持稳定，',
+      closingStrong: '以稳定的供应能力承接每一次托付。'
     },
     innovation: {
       index: '02',
-      label: 'ACCELERATE INNOVATION & DESIGN',
-      title: '加速创新',
-      intro: '跳出常规买卖关系，深入研发前端。我们是设计工程师的同盟军，助力研发攻坚，缩短产品上市周期（Time-to-Market）。',
-      highlights: ['全职资深 FAE 方案工程师团队', '成熟 Pin-to-Pin 国产替代选型库', 'NPI 试产小批量样片绿色通道'],
-      lead: '在硬科技竞争白热化的今天，硬件迭代的速度直接决定企业的生死存亡。无论您是初创研发团队的硬件工程师、大型制造基地的采购专家，还是行业龙头终端制造商，',
-      leadStrong: '芯存科技都能深度同频，全力跟上并加速您的创新节奏。',
+      label: 'PRODUCT SYSTEM',
+      title: '产品体系',
+      intro: '嵌入式存储与标准存储两条产品线协同，客户可在同一供应链窗口内采购 eMMC、UFS、LPDDR、SSD、内存条及存储卡，减少多供应商沟通与采购协调成本。',
+      highlights: [
+        'FORESEE：eMMC / UFS / LPDDR / ePoP / SPI NAND',
+        'H-FLASN：SSD / 内存条 / TF·SD 存储卡',
+        '按平台配置、容量、性能与应用环境选型'
+      ],
+      lead: '产品可依据客户的平台配置、存储容量、性能要求和应用环境进行选型；',
+      leadStrong: '对于有明确项目需求的客户，可配合提供产品资料、规格参数、样品及相关技术信息。',
       features: [
         {
-          title: 'Pin-to-Pin 国产化替代方案',
-          body: '面对欧美芯片交期不稳或成本压力，FAE 团队精准评估电气参数与时序匹配，提供无需改版 PCB 的软硬件无缝兼容替代方案，综合降本 20%~45%。'
+          title: '嵌入式存储 · eMMC / UFS',
+          body: 'eMMC 5.1；UFS 2.2 / 3.1 / 4.0，覆盖从入门到旗舰的容量与性能档位。'
         },
         {
-          title: '软硬件参考设计与评估',
-          body: '提供经过验证的底层驱动 Demo、电源树参考拓扑及热阻仿真建议，规避设计阶段隐性缺陷，显著降低重板打样风险与测试成本。'
+          title: '嵌入式存储 · LPDDR / 集成封装',
+          body: 'LPDDR4 / LPDDR4X / LPDDR5，以及 ePoP 等集成封装产品；SPI NAND 依据具体料号及合作范围提供。'
         },
         {
-          title: 'NPI 新产品试产小批量快线',
-          body: '打破传统大厂“非大单不接、无样片排期”的壁垒，设立专享样片工程仓，满足 1~500 片样片拆零配料，24 小时内发出，让研发验证永不停摆。'
+          title: '标准存储 · SSD / 内存条',
+          body: 'SSD 涵盖 2.5-inch SATA / M.2 / PCIe；内存条涵盖 DDR3 / DDR4 / DDR5 与 SO-DIMM / UDIMM 规格。'
         },
         {
-          title: '生命周期与供货预警 (EOL / PCN)',
-          body: '前瞻性监控器件停产公告（EOL）与设计变更通知（PCN），为客户提供关键物料安全库存（Buffer Stock）锁定与长线平滑过渡规划。'
+          title: '标准存储 · TF / SD 存储卡',
+          body: 'TF（microSD）/ SD 存储卡，容量覆盖 8GB–1TB，视具体产品型号而定。'
         }
       ],
-      outro: '我们不仅提供物料清单，更致力于为工业互联、智能座舱、新能源汽车、医疗电子等高精尖领域量身打造端到端的电子技术解决方案。'
+      outro: '两条产品线的组合，让客户在同一供应窗口内完成多品类采购。具体供货品牌、产品型号、库存和交期，以实际合作清单及订单确认为准。'
     },
     quality: {
       index: '03',
-      label: 'QUALITY & DEDICATED SERVICE',
-      title: '品质与服务',
-      intro: '视品质如生命，视信誉为基石。以不妥协的实验室品控与极致的响应效率，构筑起采购决策的确定性。',
-      highlights: ['三级严苛防伪质检闭环', '出具原厂 COC 检验质保书', '1对1 资深客户经理 + FAE 极速响应'],
-      leadStart: '芯存科技始终秉持',
-      leadStrong: '“品质第一，客户至上”',
-      leadEnd: '的立身原则。假冒、翻新或氧化次品一旦流入产线，将为客户带来难以承受的召回损失与信誉崩塌。为此，我们在深圳与香港两大仓储中心全面导入遵循国际 IDEA-STD-1010-B 标准的专业元器件检测实验室。',
+      label: 'QUALITY & ENGINEERING SUPPORT',
+      title: '品质与技术支持',
+      intro: '电子元器件的品质与来源直接关系到客户产品的稳定性。我们从物料来源、来料检查到批次留档逐层把关，并把技术协作延伸到项目全周期。',
+      highlights: ['品牌合作渠道优先，保留原厂标签与批次资料', '三级质检：外观 / X-Ray / 电性验证', 'Pin-to-Pin 替代评估与 NPI 样品支持'],
+      leadStart: 'FUNDAMENTAL 重视物料来源、批次信息及交付过程中的品质管理，',
+      leadStrong: '并以技术支持配合客户的选型与验证',
+      leadEnd: '，让供应与工程在同一窗口内衔接。',
       inspection: {
-        title: '三级全景质检拦截流程（Zero Defect Policy）',
+        title: '三级质检 · 逐层拦截不同类别的风险',
         levels: [
           {
-            title: 'Level 1 外观微距目检',
-            body: '高倍金相显微镜检测激光刻字深度、表面磨打痕迹、引脚氧化、管脚共面性与编带密封完整度。'
+            title: 'Level 1 外观与丝印检查',
+            body: '高倍检查激光刻字、表面打磨痕迹、引脚氧化与共面性、编带密封完整度，排除翻新与再刻字风险。'
           },
           {
-            title: 'Level 2 X-Ray 无损探伤',
-            body: '穿透式透视内部晶圆尺寸（Die Size）、引线框架键合完整性、气孔率，杜绝空壳件与打磨翻新。'
+            title: 'Level 2 X-Ray 无损检测',
+            body: '透视检查晶圆尺寸、引线框架键合完整性与气孔率，识别空壳件与打磨翻新。'
           },
           {
-            title: 'Level 3 电性抽检验证',
-            body: '静态功耗测试、二极管压降导通曲线比对及关键引脚阻抗分析，确保物料性能符合原厂规格书标准。'
+            title: 'Level 3 电性验证',
+            body: '静态功耗、二极管压降曲线与关键引脚阻抗比对，确认性能符合原厂规格书。'
           }
         ]
       },
       services: {
-        title: '极致敏捷的服务交付体系：',
+        title: '工程技术支持：',
         items: [
           {
-            title: '2小时极速 BOM 齐套核价',
-            body: '成熟算法匹配深港现货及全球一手渠道，迅速锁定最优批次与报价。'
+            title: 'Pin-to-Pin 兼容性评估与国产化替代',
+            body: '结合封装、引脚定义、电气参数、接口协议及工作时序做初步匹配，优先评估无需修改 PCB 的替代方案。'
           },
           {
-            title: '恒温恒湿与 ESD 防静电标准',
-            body: '全仓 20±3°C / 湿度 30%~60% 动态受控，严格执行 ANSI/ESD S20.20-2021。'
+            title: 'NPI 试产与样品支持',
+            body: '协调样品申请、小批量采购与后续批量供货，减少物料准备对研发及验证进度的影响。'
           },
           {
-            title: '专属铁三角服务制',
-            body: '每位签约客户配置“商务经理 + 采购买手 + 方案FAE”，实现需求即提即办。'
+            title: '参考设计与技术资料',
+            body: '协助获取规格书、选型资料、应用说明及参考设计，并协调技术资源参与前期沟通。'
           },
           {
-            title: '全程追溯与保险承保',
-            body: '出库条码直联原厂批次，支持正品保险承保与长线品质追溯。'
+            title: '项目全周期协作',
+            body: '从需求沟通、选型、样品到验证、批量采购及持续供货，保持商务与技术信息的衔接。'
           }
         ]
       }
     }
   },
   warehouses: {
-    eyebrow: 'STRATEGIC DUAL-HUB',
-    title: '深港双核心自营枢纽仓 · 贯通亚太现货血脉',
-    desc: '深圳保税区物流中心仓与香港神铭仓（香港神铭环球有限公司）数据同步互联，兼备国内增票合规与国际自由港自由转配双重优势。',
+    eyebrow: 'SUPPLY NETWORK',
+    title: '深港两地供应网络 · 货源与交付的协同',
+    desc: '深圳侧负责现货采购、供应商协调与国内配送；香港侧通过渠道与合作仓储整合海外物料，支持多品牌、多批次、多规格的采购与调拨。',
     hubs: [
       {
         tone: 'blue',
-        badge: '深圳保税区仓',
-        overlay: '支持 13% 增值税专票 · 极速清关',
-        title: '深圳保税区物流中心仓',
-        tag: 'DOMESTIC HUB',
-        operator: '运营主体：深圳市芯存科技有限公司 · 专注中国境内高科技智造',
-        body: '专为国内大型 EMS 制造企业、工业物联网厂商、汽车电子与医疗装备企业量身打造。依托海关特殊监管区域政策红利，境内出库全程阳光合规，可随时根据生产计划分批出库发运。',
+        badge: '深圳 · 供应链与仓配',
+        overlay: '现货采购 · 供应商协调 · 国内配送',
+        title: '深圳供应链与仓配',
+        tag: 'DOMESTIC SUPPLY',
+        operator: '依托深圳电子产业集群及本地供应链网络',
+        body: '开展现货采购、供应商协调、订单处理和国内物流配送，满足客户日常采购及项目交付需求，并可按采购数量与交付地点灵活安排发运。',
         specs: [
-          '大湾区专车 2~4 小时直达车间',
-          '全国 300+ 核心城市顺丰空运次日达',
-          '恒温 20±3°C / 恒湿防潮 MSL 管理',
-          'WMS 智能系统批次防混淆管理'
+          '现货采购与供应商协调',
+          '订单处理与国内物流配送',
+          '按交付计划分批安排',
+          '库存与批次信息配合客户追溯'
         ],
-        coverage: '主要覆盖：国内 OEM、ODM 及自主研发品牌工厂',
-        action: '深圳仓现货排查',
-        alt: '深圳保税区物流中心仓'
+        coverage: '主要服务：国内电子制造商、方案公司与 EMS 厂商',
+        action: '咨询深圳现货',
+        alt: '深圳供应链与仓配'
       },
       {
         tone: 'emerald',
-        badge: '香港神铭仓',
-        overlay: '美金结算 · 免税自由港中转',
-        title: '香港神铭仓',
-        tag: 'GLOBAL TRANSIT HUB',
-        operator: '运营主体：香港神铭环球有限公司（SHEN MING GLOBAL CO LIMITED）',
-        body: '香港神铭仓是芯存科技连接欧美半导体晶圆直发、原厂全球免税流转与跨国供应链协同的桥头堡。紧邻香港国际机场货运区，支持多种国际主流货币清算，免税中转直达全球主要电子制造基地。',
+        badge: '香港 · 渠道与神铭仓',
+        overlay: '海外原厂与渠道物料整合',
+        title: '香港渠道与神铭仓',
+        tag: 'GLOBAL SOURCING',
+        operator: '合作仓储：香港神铭仓（SHEN MING GLOBAL CO LIMITED）',
+        body: '通过香港渠道及合作仓储资源，整合海外原厂和渠道物料，支持不同品牌、不同批次及多种规格产品的采购与调拨；神铭仓可配合物料接收、库存管理及跨区域调拨。',
         specs: [
-          'USD / HKD / EUR 国际原币种快捷直结',
-          '欧美原厂航运直达 · 48H 紧急调配',
-          '原厂无菌原包密封 · 严格静电防护',
-          'DHL / FedEx 国际航空直发直抵全球'
+          '海外原厂与授权渠道物料汇集',
+          '多品牌 / 多批次 / 多规格调拨',
+          '原厂包装与标签信息留存',
+          '跨区域交付协同'
         ],
-        coverage: '主要覆盖：跨国制造集团、出海中资企业及海外采购商',
-        action: '香港神铭仓现货排查',
+        coverage: '主要服务：海外采购需求与跨境交付项目',
+        action: '咨询香港货源',
         alt: '香港神铭仓'
       }
     ]
   },
   process: {
     eyebrow: 'SERVICE WORKFLOW',
-    titleLine1: '四步闭环服务流程',
-    titleLine2: '从 BOM 到产线的确定性交付',
-    desc: '标准化流程配合“商务经理 + 采购买手 + 方案 FAE”铁三角，让每一次询价都有明确的时间刻度与责任归属。',
+    titleLine1: '从需求到量产',
+    titleLine2: '四步衔接，持续供货',
+    desc: '选型、样品、批量采购与持续供货之间不留信息断点，每一步都有明确的责任人与交付物。',
     steps: [
       {
-        title: '需求提交 · BOM 与量产节奏',
-        body: '提交 BOM 清单、年用量与目标交期，专属客户经理 15 分钟内响应，确认封装、批次与结算方式。',
-        meta: '响应 < 15 MIN'
+        title: '需求沟通 · 应用与平台',
+        body: '确认应用场景、主控平台、存储容量与性能要求，明确封装、批次与交付节奏。',
+        meta: '需求澄清'
       },
       {
-        title: '双仓比对 · 现货与替代评估',
-        body: 'WMS 同步比对深圳保税区仓与香港神铭仓在库批次，FAE 同步评估 Pin-to-Pin 国产替代可行性。',
-        meta: '2 HUBS SYNCED'
+        title: '选型与样品 · 验证前置',
+        body: '按平台配置与应用环境匹配产品，协调样品、规格资料与技术支持，支持客户完成验证。',
+        meta: '样品与资料'
       },
       {
-        title: '报价锁定 · 2 小时齐套核价',
-        body: '输出含批次、封装、交期与币种的齐套报价单，同时提供 13% 增值税专票与美金结汇两套方案。',
-        meta: 'QUOTE < 2 HRS'
+        title: '报价与批量采购',
+        body: '按料号、数量与交期输出供货方案；有替代需求时，同步评估 Pin-to-Pin 可行性与风险。',
+        meta: '供货方案'
       },
       {
-        title: '交付追溯 · 出库与批次留档',
-        body: '恒温恒湿仓按 ANSI/ESD S20.20 规范真空打包出库，随货附检验报告与唯一批次追溯码。',
-        meta: '100% TRACEABLE'
+        title: '交付与持续供货',
+        body: '按交付计划安排出库与物流，保留批次与供应链信息；长期项目可协商安全库存与分批交付。',
+        meta: '批次可追溯'
       }
     ],
     industries: {
-      title: '深度服务行业',
-      label: 'INDUSTRIES WE SERVE',
+      title: '应用领域',
+      label: 'APPLICATIONS',
       items: [
-        '工业互联与自动化',
-        '智能座舱与车载电子',
-        '新能源汽车三电',
-        '医疗电子与仪器',
-        '通信与算力设备',
-        '储能与光伏逆变',
-        '安防监控',
-        '消费电子与可穿戴'
+        '智能手机与平板电脑',
+        '智能眼镜与可穿戴设备',
+        '智能电视与机顶盒',
+        '智能家居与物联网设备',
+        '工业计算机与嵌入式设备',
+        '机器人及智能终端',
+        'PC 与通用计算设备',
+        '消费及工业存储设备'
       ]
     }
   },
   team: {
     eyebrow: 'TEAM & CULTURE',
-    title: '生机勃勃的芯存人 · 用热情与专业服务客户',
-    desc: '拒绝冰冷的空洞口号。在芯存科技，有一群年轻、敏锐、充满生机的工程师、采购买手与物流管家，在每一个忙碌的日夜为客户保驾护航。',
+    title: '把供应链每一环做扎实的人',
+    desc: '从选型沟通到出库交付，客户面对的是同一条链路上的选型支持、采购与仓配同事。',
     cards: [
       {
-        tag: '硬件方案研讨室',
-        title: '资深 FAE 工程师团队',
-        body: '针对研发工程师提出的紧缺料与国产化诉求，快速提供引脚兼容、电性相符的替代选型方案，协助排查布线与驱动适配问题。',
-        footLeft: '技术深度介入',
-        footRight: '快速响应',
-        alt: 'FAE 方案与替代选型讨论'
+        tag: '选型与技术支持',
+        title: '产品与技术支持团队',
+        body: '结合封装、引脚定义、电气参数与接口协议评估替代可行性，协助客户判断选型与验证路径。',
+        footLeft: '技术介入选型',
+        footRight: '资料与样品协同',
+        alt: '技术团队讨论选型方案'
       },
       {
-        tag: '全球供应链业务中心',
-        title: '敏捷高效的客户经理与买手',
-        body: '开放平等的办公环境激发团队无限活力，平均 15 分钟内完成物料意向确认，协同全球供应商网络锁定最具竞争力的优势货源。',
-        footLeft: '客户需求第一',
-        footRight: '高效敏捷',
-        alt: '全球供应链商务中心'
+        tag: '供应链与商务',
+        title: '供应链与商务协作团队',
+        body: '对接品牌与渠道资源，按客户采购数量、交付地点与供货要求安排货源及物流方案。',
+        footLeft: '渠道与库存协同',
+        footRight: '交期可沟通',
+        alt: '供应链商务协作'
       },
       {
-        tag: '深港仓配与分拨团队',
-        title: '严谨专注的仓配与质检专员',
-        body: '从静电手环佩戴到抽真空除湿包装，每一个动作都严格遵循半导体仓储作业规程，让每一颗芯片在最优良的状态下交付。',
-        footLeft: '零失误作业',
-        footRight: '品质坚守',
-        alt: '深港双仓操作实拍'
+        tag: '仓储与品质',
+        title: '仓储与品质管理团队',
+        body: '从物料接收到批次留档，按产品类别与客户要求完成来料检查，保留原厂标签与包装信息。',
+        footLeft: '批次留档',
+        footRight: '来源可追溯',
+        alt: '仓储与来料检查作业'
       }
     ]
   },
   commitment: {
-    quoteLead: '“这些承诺，让芯存科技一步步成长为值得信赖的电子元器件分销商。',
-    quoteAccent: '我们的目标清晰而坚定：始终以客户需求为先，努力超越期待，再进一步。”',
+    quoteLead: '“以嵌入式存储和标准存储为核心产品方向，以供应链整合为基础，以技术协作为延伸，',
+    quoteAccent: '为客户提供稳定、灵活的电子元器件供应服务。”',
     primary: '与我们沟通'
   }
 }
 
 const EN: AboutCopy = {
   hero: {
-    kicker: 'ABOUT IC STORAGE',
+    kicker: 'ABOUT FUNDAMENTAL',
     kickerNative: 'About us',
-    titleLead: 'From components to solutions,',
-    titleAccent: 'IC Storage delivers on every promise — all the way.',
+    titleLead: 'A Hong Kong platform drawing on Shenzhen supply chain resources,',
+    titleAccent: 'focused on embedded and standard storage',
     subtitle: [
-      'Electronic component distribution rooted in Shenzhen, serving China and the Asia-Pacific.',
-      'Backed by our Shenzhen bonded-zone logistics hub and the Hong Kong Shen Ming warehouse (Shen Ming Global Co Limited), we combine end-to-end digital quality control, round-the-clock FAE support and real in-stock inventory to help Chinese manufacturing move forward with confidence.'
+      'FUNDAMENTAL INNOVATION LIMITED is an electronic component distributor and supply chain service provider operating from Hong Kong and drawing on supply chain resources in Shenzhen.',
+      'We support product selection, sample validation, volume purchasing and continuity of supply — not only whether a part can be sourced, but whether it suits the application and whether supply stays stable.'
     ],
     team: {
-      tag: 'The people behind IC Storage',
-      title: 'More than a supplier — a dependable partner to design engineers',
-      body: 'Our team brings together seasoned semiconductor technologists, experienced FAE engineers and international sourcing specialists who work in close coordination to remove supply-chain breaks and accelerate volume ramp-up.',
-      alt: 'IC Storage engineering team in discussion'
+      tag: 'Supply chain and engineering team',
+      title: 'More than a supplier — a working partner to design and procurement teams',
+      body: 'Brand channels, inventory resources and technical support are coordinated so that commercial and technical information stay connected from first selection through volume purchasing.',
+      alt: 'The Fundamental team working together'
     },
     logistics: {
-      label: 'Shenzhen and Hong Kong hubs in sync',
-      title: 'Shenzhen bonded-zone logistics hub · Hong Kong Shen Ming warehouse',
-      meta: '50,000+ original in-stock SKUs · USD settlement and 13% VAT invoices',
-      alt: 'Modern warehousing across the Shenzhen and Hong Kong hubs'
+      label: 'Shenzhen and Hong Kong in sync',
+      title: 'Hong Kong platform · Shenzhen supply chain',
+      meta: 'Spot purchasing · inventory coordination · domestic delivery',
+      alt: 'Supply chain coordination across Shenzhen and Hong Kong'
     },
     lab: {
-      label: 'Three-stage industrial inspection',
-      title: 'Metallurgical microscopy + X-ray inspection + electrical verification',
-      meta: '100% genuine products · factory-lot traceability',
-      alt: 'Three-stage quality inspection laboratory'
+      label: 'Three-level QC · traceable origin',
+      title: 'Visual inspection + X-ray inspection + electrical verification',
+      meta: 'Incoming inspection · third-party testing · lot records',
+      alt: 'Incoming inspection and component testing'
     },
     metrics: [
-      { value: '50,000+', label: 'In-stock SKU categories', tone: 'blue' },
-      { value: '2 hours', label: 'Complete BOM quotation turnaround', tone: 'emerald' },
-      { value: '100%', label: 'Factory-lot traceability commitment', tone: 'indigo' },
-      { value: '3,200+', label: 'Manufacturing and R&D customers', tone: 'amber' }
+      { value: '3-level', label: 'End-to-end QC: visual · X-ray · electrical', tone: 'blue' },
+      { value: '24H', label: 'BOM comparison and cost optimisation', tone: 'emerald' },
+      { value: '2 lines', label: 'FORESEE embedded + H-FLASN standard storage', tone: 'indigo' },
+      { value: '1 year', label: 'Quality warranty commitment', tone: 'amber' }
     ]
   },
   pillars: {
     eyebrow: 'CORE CAPABILITIES',
-    title: 'Three pillars of value · the substance behind professional distribution',
-    desc: 'Beyond the traditional boundaries of component trading. Real infrastructure, end-to-end technical enablement and industrial-grade quality inspection form a supply-chain moat that is hard to replicate.',
+    title: 'Three pillars of value · certainty from sourcing to delivery',
+    desc: 'A product line is only the starting point. Supply chain integration is the base, engineering collaboration the extension, quality management the floor — built into one verifiable loop.',
     overview: {
       index: '01',
-      label: 'COMPANY OVERVIEW & HERITAGE',
+      label: 'COMPANY OVERVIEW',
       title: 'Company overview',
-      intro: 'Rooted in Shenzhen’s hard-tech core and reaching across the Greater Bay Area and Asia-Pacific free-trade hubs, we are a modern component service provider combining asset-heavy inventory strength with digital allocation capability.',
+      intro: 'Operating from Hong Kong and drawing on Shenzhen’s electronics cluster and local supply network, we serve embedded and standard storage purchasing needs across China and Asia-Pacific.',
       highlights: [
-        'Self-operated dual-hub warehousing in Shenzhen and Hong Kong',
-        'Direct channels to leading global wafer fabs and manufacturers',
-        'Transparent dual-currency settlement, onshore and offshore'
+        'Shenzhen and Hong Kong resources working as one',
+        'FORESEE embedded + H-FLASN standard storage',
+        'Full-cycle supply support, from selection to volume'
       ],
-      lead: 'IC Storage is headquartered in Shenzhen, China’s electronics manufacturing heartland, and specializes in the distribution of high-performance chips and advanced electronic components. Leveraging core global semiconductor resources and a long-established manufacturer network, we maintain deep in-stock coverage across tens of thousands of products, from MCUs/MPUs, Flash/DRAM/SRAM memory and PMICs to RF modules and automotive-grade power devices.',
+      lead: 'FUNDAMENTAL INNOVATION LIMITED focuses on embedded storage and related electronic components. Built on brand cooperation, channel distribution and supply chain integration, we provide product supply and technical collaboration around our customers’ selection, sample validation, volume purchasing and continuity-of-supply needs.',
       network: {
-        title: 'A strategic logistics network powered by two hubs',
-        intro: 'To eliminate long cross-border lead times and tariff-compliance friction, IC Storage operates two core hubs:',
+        title: 'A supply network built on two coordinated locations',
+        intro: 'Each location has a clear role, so sourcing and logistics can be arranged around order quantity, delivery location and supply requirements:',
         hubs: [
           {
-            name: 'Shenzhen bonded-zone logistics hub',
-            body: 'Leveraging customs-supervised bonded-zone policy, it serves high-end domestic manufacturing with fast clearance, compliant 13% VAT invoices, 2–4 hour delivery across the Pearl River Delta and next-day delivery to major cities nationwide.'
+            name: 'Shenzhen · supply chain and warehousing',
+            body: 'Drawing on Shenzhen’s electronics cluster and local supply network, we handle spot purchasing, supplier coordination, order processing and domestic logistics for routine purchasing and project delivery.'
           },
           {
-            name: 'Hong Kong Shen Ming warehouse (Shen Ming Global Co Limited)',
-            body: 'Located in a free-trade port and global air-freight gateway, it aggregates overseas factory materials, enables settlement in USD/HKD/EUR, handles global air transit and bonded storage in original packaging, and moves in-stock material anywhere within 48 hours.'
+            name: 'Hong Kong · channels and the Shen Ming warehouse',
+            body: 'Through Hong Kong channels and partner warehousing we aggregate overseas factory and channel material, supporting purchasing and transfers across brands, lots and specifications. The Hong Kong Shen Ming warehouse (SHEN MING GLOBAL CO LIMITED) supports material receiving, inventory management and cross-region transfers.'
           }
         ]
       },
-      closingLead: 'We have evolved from a component trader into an integrated platform spanning authorized distribution, shortage allocation, technical solution enablement and modern warehousing. ',
-      closingStrong: 'Genuine products are our lifeline — and the foundation of every customer’s trust.'
+      closingLead: 'We care less about whether a part can be bought, and more about whether it suits the application and whether supply stays stable — ',
+      closingStrong: 'steady supply, on every commitment.'
     },
     innovation: {
       index: '02',
-      label: 'ACCELERATE INNOVATION & DESIGN',
-      title: 'Accelerating innovation',
-      intro: 'We go beyond transactions and work at the front line of R&D — an ally to design engineers, shortening development cycles and time-to-market.',
+      label: 'PRODUCT SYSTEM',
+      title: 'Product system',
+      intro: 'Two product lines work together so that eMMC, UFS, LPDDR, SSD, memory modules and memory cards can be purchased through one supply window — less supplier coordination, lower procurement overhead.',
       highlights: [
-        'Full-time senior FAE solution engineering team',
-        'Proven pin-to-pin domestic replacement library',
-        'Green channel for NPI low-volume sample builds'
+        'FORESEE: eMMC / UFS / LPDDR / ePoP / SPI NAND',
+        'H-FLASN: SSD / DRAM modules / TF·SD cards',
+        'Selected by platform, capacity, performance and environment'
       ],
-      lead: 'In hard tech, hardware iteration speed can decide a company’s future. Whether you are a hardware engineer in a start-up, a procurement specialist at a large manufacturing base or an OEM leading the industry, ',
-      leadStrong: 'IC Storage can match your pace and accelerate your innovation.',
+      lead: 'Products are selected against the customer’s platform configuration, storage capacity, performance requirements and application environment; ',
+      leadStrong: 'for projects with defined requirements we supply product documents, specifications, samples and related technical information.',
       features: [
         {
-          title: 'Pin-to-pin domestic alternatives',
-          body: 'When lead times or costs for US/EU chips become unstable, our FAE team evaluates electrical parameters and timing to deliver software- and hardware-compatible replacements without PCB re-spins, cutting total cost by 20%–45%.'
+          title: 'Embedded storage · eMMC / UFS',
+          body: 'eMMC 5.1; UFS 2.2 / 3.1 / 4.0, covering capacity and performance tiers from entry level to flagship.'
         },
         {
-          title: 'Reference designs and evaluation',
-          body: 'Validated driver demos, power-tree reference topologies and thermal-simulation guidance help avoid hidden design flaws and significantly reduce re-spin and test costs.'
+          title: 'Embedded storage · LPDDR / integrated packages',
+          body: 'LPDDR4 / LPDDR4X / LPDDR5 plus ePoP and similar integrated packages; SPI NAND available depending on part number and cooperation scope.'
         },
         {
-          title: 'NPI low-volume production line',
-          body: 'Breaking the “no large order, no sample slot” barrier of traditional distributors, our dedicated sample warehouse supports 1–500 piece kitting and ships within 24 hours so validation never stalls.'
+          title: 'Standard storage · SSD / DRAM modules',
+          body: 'SSD in 2.5-inch SATA / M.2 / PCIe; DRAM in DDR3 / DDR4 / DDR5 with SO-DIMM / UDIMM form factors.'
         },
         {
-          title: 'Lifecycle and supply alerts (EOL / PCN)',
-          body: 'We proactively track end-of-life notices and product change notifications, helping customers lock in buffer stock for critical parts and plan a smooth long-term transition.'
+          title: 'Standard storage · TF / SD cards',
+          body: 'TF (microSD) and SD cards covering 8GB–1TB, depending on the specific model.'
         }
       ],
-      outro: 'We deliver more than a bill of materials — we build end-to-end electronic solutions for industrial connectivity, smart cockpits, new-energy vehicles, medical electronics and other advanced fields.'
+      outro: 'Combining both lines lets customers cover several storage categories in one supply window. Brand, part number, stock and lead time are confirmed against the actual cooperation list and order.'
     },
     quality: {
       index: '03',
-      label: 'QUALITY & DEDICATED SERVICE',
-      title: 'Quality and service',
-      intro: 'Quality is our lifeblood and reputation our foundation. Uncompromising laboratory control and extreme response speed make every procurement decision more certain.',
+      label: 'QUALITY & ENGINEERING SUPPORT',
+      title: 'Quality and engineering support',
+      intro: 'Component quality and origin directly affect product stability. We control material source, incoming inspection and lot records level by level, and extend technical collaboration across the whole project cycle.',
       highlights: [
-        'Closed-loop three-stage anti-counterfeit inspection',
-        'Factory COC inspection and quality certificates',
-        'Dedicated account manager + rapid FAE response'
+        'Brand and partner channels first, with factory labels and lot data kept',
+        'Three-level QC: visual / X-ray / electrical',
+        'Pin-to-Pin evaluation and NPI sample support'
       ],
-      leadStart: 'IC Storage upholds the principle of ',
-      leadStrong: '“quality first, customer foremost.”',
-      leadEnd: ' Counterfeit, refurbished or oxidized parts reaching a production line can trigger recalls and reputational damage no customer can absorb. That is why both our Shenzhen and Hong Kong warehouses operate professional component-testing laboratories compliant with IDEA-STD-1010-B.',
+      leadStart: 'FUNDAMENTAL manages material source, lot information and quality throughout delivery, ',
+      leadStrong: 'and pairs it with technical support for selection and validation',
+      leadEnd: ', so supply and engineering stay connected in one window.',
       inspection: {
-        title: 'Three-stage full-spectrum inspection (Zero Defect Policy)',
+        title: 'Three-level QC · one class of risk blocked at each level',
         levels: [
           {
-            title: 'Level 1 — Macro visual inspection',
-            body: 'High-magnification metallurgical microscopy checks laser-marking depth, surface grinding marks, lead oxidation, coplanarity and tape-and-reel seal integrity.'
+            title: 'Level 1 — Visual and marking inspection',
+            body: 'High-magnification checks on laser marking, surface grinding marks, lead oxidation and coplanarity, plus tape-and-reel seal integrity, rule out re-marked or refurbished parts.'
           },
           {
             title: 'Level 2 — X-ray non-destructive inspection',
-            body: 'Transmission imaging examines die size, lead-frame bond integrity and void rate to rule out empty packages and re-marked parts.'
+            body: 'Transmission imaging examines die size, lead-frame bond integrity and void rate to identify empty packages and re-surfaced parts.'
           },
           {
-            title: 'Level 3 — Electrical sampling verification',
-            body: 'Static power tests, diode drop curve comparison and key-pin impedance analysis confirm that performance meets the original datasheet.'
+            title: 'Level 3 — Electrical verification',
+            body: 'Static power, diode drop curves and key-pin impedance are compared against the original datasheet.'
           }
         ]
       },
       services: {
-        title: 'An agile service delivery system:',
+        title: 'Engineering support:',
         items: [
           {
-            title: '2-hour complete BOM pricing',
-            body: 'Mature matching logic aligns Shenzhen and Hong Kong stock with first-tier global channels to lock the best batch and quote quickly.'
+            title: 'Pin-to-Pin compatibility and domestic replacement',
+            body: 'Package, pin-out, electrical parameters, interface protocol and timing are matched to assess alternatives, preferring drop-in options that need no PCB change.'
           },
           {
-            title: 'Constant temperature, humidity and ESD control',
-            body: 'All warehouses are maintained at 20±3°C and 30%–60% RH, following ANSI/ESD S20.20-2021.'
+            title: 'NPI pilot builds and samples',
+            body: 'Sample requests, low-volume purchasing and follow-on volume supply are coordinated so that material preparation does not hold up development or validation.'
           },
           {
-            title: 'Dedicated triangle service model',
-            body: 'Every contracted customer gets a commercial manager, a buyer and a solution FAE so requests are handled on the spot.'
+            title: 'Reference designs and technical documents',
+            body: 'We help obtain datasheets, selection guides, application notes and reference designs, and bring technical resources into early discussions.'
           },
           {
-            title: 'End-to-end traceability and insurance',
-            body: 'Outbound barcodes link directly to factory lots, with genuine-product insurance coverage and long-term quality traceability.'
+            title: 'Full project-cycle collaboration',
+            body: 'From requirement discussion and selection through samples, validation, volume purchasing and continuous supply, commercial and technical information stay aligned.'
           }
         ]
       }
     }
   },
   warehouses: {
-    eyebrow: 'STRATEGIC DUAL-HUB',
-    title: 'Two self-operated hubs · connecting Asia-Pacific supply',
-    desc: 'The Shenzhen bonded-zone logistics hub and the Hong Kong Shen Ming warehouse share synchronized data, combining compliant domestic VAT invoicing with free-port international redistribution.',
+    eyebrow: 'SUPPLY NETWORK',
+    title: 'A two-location supply network · sourcing and delivery in step',
+    desc: 'Shenzhen handles spot purchasing, supplier coordination and domestic delivery; Hong Kong aggregates overseas material through channels and partner warehousing, supporting purchasing and transfers across brands, lots and specifications.',
     hubs: [
       {
         tone: 'blue',
-        badge: 'Shenzhen bonded zone',
-        overlay: '13% VAT invoice · expedited customs clearance',
-        title: 'Shenzhen bonded-zone logistics hub',
-        tag: 'DOMESTIC HUB',
-        operator: 'Operating entity: Shenzhen IC Storage Technology Co., Ltd. · Focused on high-tech manufacturing in China',
-        body: 'Designed for large domestic EMS manufacturers, industrial IoT companies, automotive electronics and medical-equipment makers. Under customs-supervised zone policy, domestic outbound shipments are fully compliant and can be released in batches according to production plans.',
+        badge: 'Shenzhen · supply chain',
+        overlay: 'Spot purchasing · supplier coordination · domestic delivery',
+        title: 'Shenzhen supply chain and warehousing',
+        tag: 'DOMESTIC SUPPLY',
+        operator: 'Drawing on Shenzhen’s electronics cluster and local supply network',
+        body: 'Spot purchasing, supplier coordination, order processing and domestic logistics support routine purchasing and project delivery, with shipments scheduled around order quantity and delivery location.',
         specs: [
-          '2–4 hour dedicated trucking to factories in the Greater Bay Area',
-          'Next-day air delivery to 300+ major cities nationwide',
-          '20±3°C constant temperature / MSL-managed humidity control',
-          'WMS batch-confusion prevention'
+          'Spot purchasing and supplier coordination',
+          'Order processing and domestic logistics',
+          'Batch releases to the delivery plan',
+          'Stock and lot data shared for traceability'
         ],
-        coverage: 'Coverage: domestic OEMs, ODMs and own-brand factories',
-        action: 'Check Shenzhen stock',
-        alt: 'Shenzhen bonded-zone logistics hub'
+        coverage: 'Serving: domestic electronics manufacturers, design houses and EMS providers',
+        action: 'Ask about Shenzhen stock',
+        alt: 'Shenzhen supply chain and warehousing'
       },
       {
         tone: 'emerald',
-        badge: 'Hong Kong Shen Ming warehouse',
-        overlay: 'USD settlement · duty-free free-port transit',
-        title: 'Hong Kong Shen Ming warehouse',
-        tag: 'GLOBAL TRANSIT HUB',
-        operator: 'Operating entity: Shen Ming Global Co Limited',
-        body: 'A bridgehead connecting IC Storage with direct wafer shipments from Europe and the US, duty-free global factory circulation and cross-border supply-chain coordination. Adjacent to the Hong Kong International Airport cargo area, it supports settlement in major currencies and duty-free transit to key electronics manufacturing bases worldwide.',
+        badge: 'Hong Kong · channels',
+        overlay: 'Overseas factory and channel material',
+        title: 'Hong Kong channels and the Shen Ming warehouse',
+        tag: 'GLOBAL SOURCING',
+        operator: 'Partner warehousing: SHEN MING GLOBAL CO LIMITED',
+        body: 'Hong Kong channels and partner warehousing aggregate overseas factory and channel material, supporting purchasing and transfers across brands, lots and specifications; the Shen Ming warehouse supports material receiving, inventory management and cross-region transfers.',
         specs: [
-          'Fast settlement in USD / HKD / EUR',
-          'Direct air freight from US and EU factories · 48-hour emergency allocation',
-          'Original sealed packaging · strict ESD protection',
-          'DHL / FedEx international air delivery worldwide'
+          'Overseas factory and authorized channel material',
+          'Multi-brand, multi-lot, multi-specification transfers',
+          'Original packaging and label data retained',
+          'Cross-region delivery coordination'
         ],
-        coverage: 'Coverage: multinational manufacturers, Chinese companies going global and overseas buyers',
-        action: 'Check Hong Kong stock',
-        alt: 'Hong Kong Shen Ming warehouse'
+        coverage: 'Serving: overseas purchasing needs and cross-border projects',
+        action: 'Ask about Hong Kong stock',
+        alt: 'The Hong Kong Shen Ming warehouse'
       }
     ]
   },
   process: {
     eyebrow: 'SERVICE WORKFLOW',
-    titleLine1: 'A four-step closed-loop service process',
-    titleLine2: 'Certain delivery from BOM to production line',
-    desc: 'A standardized workflow and a commercial manager + buyer + solution FAE triangle give every inquiry a clear timeline and owner.',
+    titleLine1: 'From requirement to volume',
+    titleLine2: 'four steps, continuous supply',
+    desc: 'No information gaps between selection, samples, volume purchasing and continuous supply — every step has an owner and a deliverable.',
     steps: [
       {
-        title: 'Requirement submission · BOM and volume plan',
-        body: 'Submit your BOM, annual volume and target delivery date. A dedicated account manager responds within 15 minutes and confirms package, lot and payment terms.',
-        meta: 'RESPONSE < 15 MIN'
+        title: 'Requirement discussion · application and platform',
+        body: 'Application scenario, host platform, storage capacity and performance requirements are confirmed, along with package, lot and delivery rhythm.',
+        meta: 'REQUIREMENTS'
       },
       {
-        title: 'Dual-hub comparison · stock and alternatives',
-        body: 'WMS compares in-stock lots across the Shenzhen bonded-zone and Hong Kong Shen Ming warehouses while FAE evaluates pin-to-pin domestic alternatives.',
-        meta: '2 HUBS SYNCED'
+        title: 'Selection and samples · validation first',
+        body: 'Products are matched to the platform and application environment, with samples, specifications and technical support provided for customer validation.',
+        meta: 'SAMPLES & DATA'
       },
       {
-        title: 'Quote lock · 2-hour complete pricing',
-        body: 'Receive a complete quote with batch, package, lead time and currency, plus two options: 13% VAT invoice or USD settlement.',
-        meta: 'QUOTE < 2 HRS'
+        title: 'Quotation and volume purchasing',
+        body: 'A supply plan is issued by part number, quantity and lead time; where alternatives are needed, Pin-to-Pin feasibility and risk are assessed in parallel.',
+        meta: 'SUPPLY PLAN'
       },
       {
-        title: 'Delivery traceability · outbound and lot records',
-        body: 'Packed in a constant-temperature, humidity-controlled warehouse under ANSI/ESD S20.20, shipped with inspection reports and a unique lot traceability code.',
-        meta: '100% TRACEABLE'
+        title: 'Delivery and continuity',
+        body: 'Shipments and logistics follow the delivery plan with lot and supply chain data retained; buffer stock and split deliveries can be agreed for long-term projects.',
+        meta: 'LOT TRACEABLE'
       }
     ],
     industries: {
-      title: 'Industries we serve',
-      label: 'INDUSTRIES WE SERVE',
+      title: 'Applications',
+      label: 'APPLICATIONS',
       items: [
-        'Industrial IoT & automation',
-        'Smart cockpit & automotive electronics',
-        'New-energy vehicle powertrain',
-        'Medical electronics & instruments',
-        'Communications & computing equipment',
-        'Energy storage & PV inverters',
-        'Security surveillance',
-        'Consumer electronics & wearables'
+        'Smartphones and tablets',
+        'Smart glasses and wearables',
+        'Smart TVs and set-top boxes',
+        'Smart home and IoT devices',
+        'Industrial computers and embedded systems',
+        'Robotics and smart terminals',
+        'PCs and general computing',
+        'Consumer and industrial storage devices'
       ]
     }
   },
   team: {
     eyebrow: 'TEAM & CULTURE',
-    title: 'The people of IC Storage · serving customers with energy and expertise',
-    desc: 'No cold slogans. At IC Storage, a young, sharp and energetic team of engineers, buyers and logistics specialists supports customers through every busy day and night.',
+    title: 'The people who hold every link of the supply chain together',
+    desc: 'From the first selection discussion to outbound delivery, customers work with selection support, purchasing and warehouse colleagues on the same chain.',
     cards: [
       {
-        tag: 'Hardware solution lab',
-        title: 'Senior FAE engineering team',
-        body: 'For shortage and localization requests from R&D engineers, they quickly propose pin-compatible, electrically equivalent alternatives and help troubleshoot layout and driver adaptation.',
-        footLeft: 'Deep technical involvement',
-        footRight: 'Fast response',
-        alt: 'FAE engineers discussing alternative selection'
+        tag: 'Selection and technical support',
+        title: 'Product and technical support team',
+        body: 'Package, pin-out, electrical parameters and interface protocol are assessed to judge replacement feasibility and agree a validation path.',
+        footLeft: 'Technical input to selection',
+        footRight: 'Samples and documents',
+        alt: 'Technical team reviewing selection options'
       },
       {
-        tag: 'Global supply-chain center',
-        title: 'Agile account managers and buyers',
-        body: 'An open, equal workplace brings out the team’s energy. Material intent is confirmed within 15 minutes on average, and the global supplier network is mobilized to secure the most competitive sources.',
-        footLeft: 'Customer needs first',
-        footRight: 'Efficient and agile',
-        alt: 'Global supply-chain business center'
+        tag: 'Supply chain and commercial',
+        title: 'Supply chain and commercial team',
+        body: 'Brand and channel resources are matched to order quantity, delivery location and supply requirements to arrange sourcing and logistics.',
+        footLeft: 'Channel and inventory',
+        footRight: 'Lead time discussed',
+        alt: 'Supply chain and commercial collaboration'
       },
       {
-        tag: 'Shenzhen–Hong Kong warehouse team',
-        title: 'Meticulous warehousing and QC specialists',
-        body: 'From ESD wrist straps to vacuum-sealed moisture-proof packaging, every step follows semiconductor warehousing procedures so every chip is delivered in peak condition.',
-        footLeft: 'Zero-error operations',
-        footRight: 'Uncompromising quality',
-        alt: 'Warehouse operations in Shenzhen and Hong Kong'
+        tag: 'Warehousing and quality',
+        title: 'Warehousing and quality team',
+        body: 'From material receiving to lot records, incoming inspection follows product category and customer requirements, with original labels and packaging kept.',
+        footLeft: 'Lot records',
+        footRight: 'Traceable origin',
+        alt: 'Warehousing and incoming inspection'
       }
     ]
   },
   commitment: {
-    quoteLead: '“These commitments are how IC Storage has grown, step by step, into a trusted electronic component distributor. ',
-    quoteAccent: 'Our goal is clear and firm: always put customer needs first, strive to exceed expectations and go one step further.”',
+    quoteLead: '“Embedded and standard storage as the product focus, supply chain integration as the base, technical collaboration as the extension — ',
+    quoteAccent: 'we provide stable, flexible electronic component supply.”',
     primary: 'Talk to our team'
   }
 }
 
 const VI: AboutCopy = {
   hero: {
-    kicker: 'ABOUT IC STORAGE',
+    kicker: 'ABOUT FUNDAMENTAL',
     kickerNative: 'Về chúng tôi',
-    titleLead: 'Từ linh kiện đến giải pháp,',
-    titleAccent: 'IC Storage đồng hành trọn vẹn, không phụ mỗi sự tin tưởng.',
+    titleLead: 'Nền tảng kinh doanh tại Hồng Kông, dựa trên chuỗi cung ứng Thâm Quyến,',
+    titleAccent: 'tập trung vào bộ nhớ nhúng và bộ nhớ tiêu chuẩn',
     subtitle: [
-      'Phân phối linh kiện điện tử tại Thâm Quyến, phục vụ Trung Quốc và châu Á - Thái Bình Dương.',
-      'Dựa trên kho trung tâm logistics Khu bảo thuế Thâm Quyến và kho Thần Minh Hồng Kông (Shen Ming Global Co Limited), chúng tôi kết hợp kiểm soát chất lượng số hóa toàn quy trình, hỗ trợ FAE 24/7 và hàng tồn kho thực tế để đồng hành cùng ngành sản xuất Trung Quốc.'
+      'FUNDAMENTAL INNOVATION LIMITED là nhà phân phối linh kiện điện tử và cung cấp dịch vụ chuỗi cung ứng, lấy Hồng Kông làm nền tảng kinh doanh và dựa trên nguồn lực chuỗi cung ứng tại Thâm Quyến.',
+      'Chúng tôi đồng hành từ chọn linh kiện, xác minh mẫu, mua hàng loạt đến duy trì nguồn cung — không chỉ quan tâm có mua được hàng hay không, mà còn hàng có phù hợp ứng dụng thực tế và nguồn cung có ổn định hay không.'
     ],
     team: {
-      tag: 'Đội ngũ IC Storage tràn đầy năng lượng',
-      title: 'Không chỉ là nhà cung cấp — mà còn là hậu phương vững chắc của kỹ sư R&D',
-      body: 'Hội tụ các chuyên gia công nghệ bán dẫn, kỹ sư FAE giàu kinh nghiệm và chuyên gia thu mua quốc tế, phối hợp linh hoạt để xóa bỏ điểm đứt gãy chuỗi cung ứng và đẩy nhanh quá trình sản xuất hàng loạt.',
-      alt: 'Đội ngũ kỹ sư IC Storage thảo luận'
+      tag: 'Đội ngũ chuỗi cung ứng và kỹ thuật',
+      title: 'Không chỉ là nhà cung cấp — mà là đối tác của đội ngũ R&D và thu mua',
+      body: 'Kết hợp kênh thương hiệu, nguồn tồn kho và hỗ trợ kỹ thuật, giữ thông tin kinh doanh và kỹ thuật liền mạch từ khâu chọn linh kiện đến mua hàng loạt.',
+      alt: 'Đội ngũ FUNDAMENTAL phối hợp làm việc'
     },
     logistics: {
-      label: 'Hai kho Thâm Quyến – Hồng Kông phối hợp liền mạch',
-      title: 'Kho trung tâm logistics Khu bảo thuế Thâm Quyến · Kho Thần Minh Hồng Kông',
-      meta: '50.000+ SKU chính hãng có sẵn · Thanh toán USD và hóa đơn VAT 13%',
-      alt: 'Hệ thống kho hiện đại tại Thâm Quyến và Hồng Kông'
+      label: 'Thâm Quyến và Hồng Kông phối hợp',
+      title: 'Nền tảng Hồng Kông · chuỗi cung ứng Thâm Quyến',
+      meta: 'Mua hàng có sẵn · phối hợp tồn kho · giao hàng nội địa',
+      alt: 'Phối hợp chuỗi cung ứng Thâm Quyến – Hồng Kông'
     },
     lab: {
-      label: 'Tuyến kiểm tra công nghiệp ba cấp',
-      title: 'Kiểm tra kim tương + X-Ray không phá hủy + xác minh điện tính',
-      meta: '100% hàng chính hãng · Truy xuất nguồn gốc theo lô',
-      alt: 'Phòng thí nghiệm kiểm định chất lượng ba cấp'
+      label: 'Kiểm định ba cấp · truy xuất nguồn gốc',
+      title: 'Kiểm tra ngoại quan + X-Ray + xác minh điện tính',
+      meta: 'Kiểm tra đầu vào · kiểm định bên thứ ba · lưu hồ sơ lô',
+      alt: 'Kiểm tra đầu vào và kiểm định linh kiện'
     },
     metrics: [
-      { value: '50.000+', label: 'Nhóm SKU tồn kho', tone: 'blue' },
-      { value: '2 giờ', label: 'Báo giá BOM trọn bộ', tone: 'emerald' },
-      { value: '100%', label: 'Cam kết truy xuất theo lô', tone: 'indigo' },
-      { value: '3.200+', label: 'Khách hàng sản xuất và R&D', tone: 'amber' }
+      { value: '3 cấp', label: 'Kiểm định trọn quy trình: ngoại quan · X-Ray · điện tính', tone: 'blue' },
+      { value: '24H', label: 'So sánh và tối ưu chi phí BOM', tone: 'emerald' },
+      { value: '2 dòng', label: 'FORESEE nhúng + H-FLASN tiêu chuẩn', tone: 'indigo' },
+      { value: '1 năm', label: 'Cam kết bảo hành chất lượng', tone: 'amber' }
     ]
   },
   pillars: {
     eyebrow: 'CORE CAPABILITIES',
-    title: 'Ba trụ cột giá trị cốt lõi · Nền tảng của phân phối chuyên nghiệp',
-    desc: 'Vượt qua ranh giới của mô hình mua bán linh kiện truyền thống. Hạ tầng thực tế, năng lực công nghệ xuyên suốt và kiểm định công nghiệp khắt khe tạo nên hào bảo vệ chuỗi cung ứng khó sao chép.',
+    title: 'Ba trụ cột giá trị · sự chắc chắn từ nguồn hàng đến giao hàng',
+    desc: 'Danh mục sản phẩm chỉ là điểm khởi đầu. Tích hợp chuỗi cung ứng là nền tảng, hỗ trợ kỹ thuật là phần mở rộng, quản lý chất lượng là giới hạn cuối — ba yếu tố tạo thành một vòng khép kín có thể kiểm chứng.',
     overview: {
       index: '01',
-      label: 'COMPANY OVERVIEW & HERITAGE',
+      label: 'COMPANY OVERVIEW',
       title: 'Giới thiệu công ty',
-      intro: 'Bám rễ tại trung tâm công nghiệp công nghệ cao Thâm Quyến, vươn tới Đồng bằng lớn Vịnh và các trung tâm thương mại tự do châu Á - Thái Bình Dương, chúng tôi là nhà cung cấp linh kiện hiện đại kết hợp thực lực tồn kho và năng lực điều phối số.',
+      intro: 'Lấy Hồng Kông làm nền tảng kinh doanh, dựa trên cụm công nghiệp điện tử và mạng lưới cung ứng địa phương tại Thâm Quyến, phục vụ nhu cầu mua bộ nhớ nhúng và bộ nhớ tiêu chuẩn tại Trung Quốc và châu Á - Thái Bình Dương.',
       highlights: [
-        'Tự vận hành hai kho trung tâm Thâm Quyến – Hồng Kông',
-        'Kênh trực tiếp từ các nhà máy wafer và hãng sản xuất hàng đầu',
-        'Thanh toán hai chiều minh bạch trong và ngoài nước'
+        'Phối hợp nguồn lực Thâm Quyến – Hồng Kông',
+        'FORESEE nhúng + H-FLASN tiêu chuẩn',
+        'Hỗ trợ trọn vòng từ chọn linh kiện đến sản xuất hàng loạt'
       ],
-      lead: 'IC Storage đặt trụ sở tại Thâm Quyến, trung tâm công nghiệp điện tử của Trung Quốc, chuyên phân phối chip hiệu năng cao và linh kiện điện tử cao cấp. Dựa trên nguồn lực bán dẫn toàn cầu và mạng lưới kênh nhà máy lâu năm, chúng tôi xây dựng hệ thống tồn kho sâu rộng hàng chục nghìn sản phẩm, từ MCU/MPU, bộ nhớ Flash/DRAM/SRAM, PMIC đến module RF và linh kiện công suất đạt chuẩn ô tô.',
+      lead: 'FUNDAMENTAL INNOVATION LIMITED tập trung vào bộ nhớ nhúng và các linh kiện điện tử liên quan. Trên nền tảng hợp tác thương hiệu, phân phối qua kênh và tích hợp chuỗi cung ứng, chúng tôi cung cấp sản phẩm và hỗ trợ kỹ thuật cho nhu cầu chọn linh kiện, xác minh mẫu, mua hàng loạt và duy trì nguồn cung của khách hàng.',
       network: {
-        title: 'Mạng lưới logistics chiến lược với hai trung tâm',
-        intro: 'Để giải quyết triệt để thời gian vận chuyển xuyên biên giới kéo dài và các vướng mắc thuế quan, IC Storage bố trí và vận hành hai trung tâm cốt lõi:',
+        title: 'Mạng lưới cung ứng phối hợp giữa hai địa điểm',
+        intro: 'Mỗi đầu mối đảm nhận một vai trò riêng, giúp bố trí nguồn hàng và logistics theo số lượng mua, địa điểm giao và yêu cầu cung ứng:',
         hubs: [
           {
-            name: 'Kho trung tâm logistics Khu bảo thuế Thâm Quyến',
-            body: 'Tận dụng chính sách khu bảo thuế do hải quan giám sát, phục vụ sản xuất cao cấp trong nước với thông quan nhanh, hóa đơn VAT 13% hợp pháp, giao hàng 2–4 giờ tại Đồng bằng sông Châu Giang và giao ngày hôm sau tới các thành phố lớn.'
+            name: 'Thâm Quyến · chuỗi cung ứng và kho vận',
+            body: 'Dựa trên cụm công nghiệp điện tử và mạng lưới cung ứng địa phương tại Thâm Quyến, chúng tôi thực hiện mua hàng có sẵn, điều phối nhà cung cấp, xử lý đơn hàng và giao hàng nội địa, đáp ứng nhu cầu mua thường xuyên và tiến độ dự án.'
           },
           {
-            name: 'Kho Thần Minh Hồng Kông (Shen Ming Global Co Limited)',
-            body: 'Nằm tại cảng thương mại tự do và trung tâm hàng không toàn cầu, đảm nhận tập kết vật tư từ nhà máy nước ngoài, thanh toán tự do bằng USD/HKD/EUR, trung chuyển hàng không và lưu kho bảo thuế nguyên đóng gói, điều phối hàng có sẵn toàn cầu trong 48 giờ.'
+            name: 'Hồng Kông · kênh và kho Thần Minh',
+            body: 'Thông qua kênh Hồng Kông và nguồn kho hợp tác, chúng tôi tập kết vật tư từ nhà máy và kênh nước ngoài, hỗ trợ mua và điều chuyển nhiều thương hiệu, nhiều lô, nhiều quy cách; kho Thần Minh Hồng Kông (SHEN MING GLOBAL CO LIMITED) hỗ trợ tiếp nhận vật tư, quản lý tồn kho và điều chuyển liên khu vực.'
           }
         ]
       },
-      closingLead: 'Từ mô hình mua bán linh kiện đơn thuần, chúng tôi đã nâng cấp thành nền tảng tổng hợp gồm phân phối ủy quyền, điều phối vật tư khan hiếm, hỗ trợ giải pháp kỹ thuật và quản lý kho vận hiện đại. ',
-      closingStrong: 'Hàng chính hãng là sinh mệnh của chúng tôi và là nền tảng niềm tin của mỗi khách hàng.'
+      closingLead: 'Chúng tôi không chỉ quan tâm có mua được linh kiện hay không, mà còn quan tâm linh kiện có phù hợp ứng dụng thực tế và nguồn cung có ổn định, ',
+      closingStrong: 'lấy năng lực cung ứng ổn định để đáp lại mỗi sự tin tưởng.'
     },
     innovation: {
       index: '02',
-      label: 'ACCELERATE INNOVATION & DESIGN',
-      title: 'Tăng tốc đổi mới',
-      intro: 'Chúng tôi vượt ra khỏi giao dịch mua bán, đi sâu vào giai đoạn R&D — đồng minh của kỹ sư thiết kế, rút ngắn chu kỳ phát triển và đưa sản phẩm ra thị trường.',
+      label: 'PRODUCT SYSTEM',
+      title: 'Hệ thống sản phẩm',
+      intro: 'Hai dòng sản phẩm phối hợp giúp khách hàng mua eMMC, UFS, LPDDR, SSD, thanh nhớ và thẻ nhớ trong cùng một cửa sổ cung ứng, giảm công trao đổi và điều phối với nhiều nhà cung cấp.',
       highlights: [
-        'Đội ngũ kỹ sư FAE giàu kinh nghiệm toàn thời gian',
-        'Thư viện thay thế nội địa Pin-to-Pin đã được kiểm chứng',
-        'Kênh ưu tiên linh kiện mẫu cho thử nghiệm NPI'
+        'FORESEE: eMMC / UFS / LPDDR / ePoP / SPI NAND',
+        'H-FLASN: SSD / thanh nhớ / thẻ TF·SD',
+        'Chọn theo nền tảng, dung lượng, hiệu năng và môi trường'
       ],
-      lead: 'Trong cuộc cạnh tranh công nghệ khốc liệt, tốc độ lặp vòng phần cứng quyết định sinh mệnh doanh nghiệp. Dù bạn là kỹ sư phần cứng của nhóm khởi nghiệp, chuyên gia thu mua tại cơ sở sản xuất lớn hay nhà sản xuất đầu cuối dẫn đầu ngành, ',
-      leadStrong: 'IC Storage đều có thể đồng hành cùng nhịp độ của bạn và tăng tốc đổi mới.',
+      lead: 'Sản phẩm được chọn theo cấu hình nền tảng, dung lượng, yêu cầu hiệu năng và môi trường ứng dụng của khách hàng; ',
+      leadStrong: 'với dự án có yêu cầu rõ ràng, chúng tôi cung cấp tài liệu sản phẩm, thông số kỹ thuật, mẫu và thông tin kỹ thuật liên quan.',
       features: [
         {
-          title: 'Giải pháp thay thế nội địa Pin-to-Pin',
-          body: 'Khi nguồn cung hoặc chi phí chip Âu Mỹ biến động, đội ngũ FAE đánh giá thông số điện và timing để đưa ra phương án thay thế tương thích phần cứng, phần mềm mà không cần sửa PCB, giảm 20%–45% tổng chi phí.'
+          title: 'Bộ nhớ nhúng · eMMC / UFS',
+          body: 'eMMC 5.1; UFS 2.2 / 3.1 / 4.0, bao phủ dải dung lượng và hiệu năng từ phổ thông đến cao cấp.'
         },
         {
-          title: 'Thiết kế tham chiếu và đánh giá',
-          body: 'Cung cấp demo driver đã xác minh, sơ đồ cây nguồn tham chiếu và khuyến nghị mô phỏng nhiệt trở, giúp tránh lỗi thiết kế tiềm ẩn và giảm đáng kể chi phí thử nghiệm, làm lại bo mạch.'
+          title: 'Bộ nhớ nhúng · LPDDR / đóng gói tích hợp',
+          body: 'LPDDR4 / LPDDR4X / LPDDR5 cùng ePoP và các sản phẩm đóng gói tích hợp; SPI NAND cung cấp theo mã hàng và phạm vi hợp tác.'
         },
         {
-          title: 'Dây chuyền thử nghiệm NPI số lượng nhỏ',
-          body: 'Phá vỡ rào cản “không đơn lớn, không xếp lịch mẫu” của nhà phân phối truyền thống, kho mẫu chuyên dụng hỗ trợ chia lẻ 1–500 chiếc, xuất hàng trong 24 giờ để quá trình xác minh không gián đoạn.'
+          title: 'Bộ nhớ tiêu chuẩn · SSD / thanh nhớ',
+          body: 'SSD 2.5-inch SATA / M.2 / PCIe; thanh nhớ DDR3 / DDR4 / DDR5 với chuẩn SO-DIMM / UDIMM.'
         },
         {
-          title: 'Cảnh báo vòng đời và nguồn cung (EOL / PCN)',
-          body: 'Chủ động theo dõi thông báo ngừng sản xuất (EOL) và thay đổi thiết kế (PCN), giúp khách hàng khóa tồn kho an toàn cho vật tư quan trọng và lập kế hoạch chuyển đổi dài hạn.'
+          title: 'Bộ nhớ tiêu chuẩn · thẻ TF / SD',
+          body: 'Thẻ TF (microSD) / SD, dung lượng 8GB–1TB tùy từng model.'
         }
       ],
-      outro: 'Chúng tôi không chỉ cung cấp danh mục vật tư mà còn kiến tạo giải pháp điện tử đầu cuối cho công nghiệp kết nối, buồng lái thông minh, xe năng lượng mới, điện tử y tế và các lĩnh vực tiên tiến khác.'
+      outro: 'Sự kết hợp hai dòng sản phẩm giúp khách hàng hoàn tất mua nhiều chủng loại trong cùng một cửa sổ cung ứng. Thương hiệu, mã hàng, tồn kho và thời gian giao cụ thể theo danh mục hợp tác và đơn hàng xác nhận.'
     },
     quality: {
       index: '03',
-      label: 'QUALITY & DEDICATED SERVICE',
-      title: 'Chất lượng và dịch vụ',
-      intro: 'Chất lượng là sinh mệnh, uy tín là nền tảng. Kiểm soát phòng thí nghiệm không thỏa hiệp và tốc độ phản hồi tối đa tạo nên sự chắc chắn cho mọi quyết định mua hàng.',
+      label: 'QUALITY & ENGINEERING SUPPORT',
+      title: 'Chất lượng và hỗ trợ kỹ thuật',
+      intro: 'Chất lượng và nguồn gốc linh kiện ảnh hưởng trực tiếp đến độ ổn định của sản phẩm. Chúng tôi kiểm soát nguồn vật tư, kiểm tra đầu vào và lưu hồ sơ lô theo từng cấp, đồng thời mở rộng hỗ trợ kỹ thuật suốt vòng đời dự án.',
       highlights: [
-        'Vòng kiểm tra chống hàng giả ba cấp khắt khe',
-        'Cấp chứng chỉ kiểm định COC từ nhà máy',
-        'Quản lý khách hàng 1-1 + FAE phản hồi nhanh'
+        'Ưu tiên kênh thương hiệu, giữ nhãn và dữ liệu lô gốc',
+        'Kiểm định ba cấp: ngoại quan / X-Ray / điện tính',
+        'Đánh giá Pin-to-Pin và hỗ trợ mẫu NPI'
       ],
-      leadStart: 'IC Storage luôn giữ vững nguyên tắc ',
-      leadStrong: '“chất lượng hàng đầu, khách hàng trên hết”.',
-      leadEnd: ' Hàng giả, hàng tân trang hoặc linh kiện bị oxy hóa lọt vào dây chuyền có thể gây tổn thất thu hồi và uy tín không thể bù đắp. Vì vậy, cả hai kho Thâm Quyến và Hồng Kông đều vận hành phòng thí nghiệm kiểm định linh kiện chuyên nghiệp theo tiêu chuẩn IDEA-STD-1010-B.',
+      leadStart: 'FUNDAMENTAL coi trọng nguồn vật tư, thông tin lô và quản lý chất lượng trong quá trình giao hàng, ',
+      leadStrong: 'đồng thời hỗ trợ kỹ thuật cho việc chọn linh kiện và xác minh',
+      leadEnd: ', để cung ứng và kỹ thuật gắn kết trong cùng một đầu mối.',
       inspection: {
-        title: 'Quy trình kiểm tra toàn diện ba cấp (Zero Defect Policy)',
+        title: 'Kiểm định ba cấp · chặn từng nhóm rủi ro',
         levels: [
           {
-            title: 'Level 1 — Kiểm tra ngoại quan phóng đại',
-            body: 'Kính hiển vi kim tương độ phóng đại cao kiểm tra độ sâu khắc laser, vết mài bề mặt, oxy hóa chân, độ đồng phẳng và độ kín của cuộn băng dính.'
+            title: 'Cấp 1 — Kiểm tra ngoại quan và ký tự',
+            body: 'Kiểm tra độ sâu khắc laser, vết mài bề mặt, oxy hóa chân, độ đồng phẳng và độ kín của cuộn băng, loại trừ hàng khắc lại hoặc tân trang.'
           },
           {
-            title: 'Level 2 — Kiểm tra X-Ray không phá hủy',
-            body: 'Hình ảnh xuyên thấu kiểm tra kích thước die, độ toàn vẹn liên kết khung dẫn và tỷ lệ rỗng, loại bỏ vỏ rỗng và hàng mài tân trang.'
+            title: 'Cấp 2 — Kiểm tra X-Ray không phá hủy',
+            body: 'Hình ảnh xuyên thấu kiểm tra kích thước die, độ toàn vẹn mối liên kết khung dẫn và tỷ lệ rỗng, phát hiện vỏ rỗng và hàng mài lại.'
           },
           {
-            title: 'Level 3 — Xác minh điện tính lấy mẫu',
-            body: 'Đo công suất tĩnh, so sánh đường cong sụt áp diode và phân tích trở kháng chân chính để đảm bảo hiệu năng đạt datasheet gốc.'
+            title: 'Cấp 3 — Xác minh điện tính',
+            body: 'So sánh công suất tĩnh, đường cong sụt áp diode và trở kháng chân chính với datasheet gốc.'
           }
         ]
       },
       services: {
-        title: 'Hệ thống cung ứng dịch vụ linh hoạt:',
+        title: 'Hỗ trợ kỹ thuật:',
         items: [
           {
-            title: 'Báo giá BOM trọn bộ trong 2 giờ',
-            body: 'Thuật toán khớp nối trưởng thành kết hợp tồn kho Thâm Quyến – Hồng Kông và kênh cấp một toàn cầu để nhanh chóng khóa lô hàng và báo giá tốt nhất.'
+            title: 'Đánh giá tương thích Pin-to-Pin và thay thế nội địa',
+            body: 'Đối chiếu đóng gói, định nghĩa chân, thông số điện, giao thức giao tiếp và timing để đánh giá phương án thay thế, ưu tiên giải pháp không cần sửa PCB.'
           },
           {
-            title: 'Kiểm soát nhiệt độ, độ ẩm và ESD',
-            body: 'Toàn bộ kho duy trì 20±3°C, độ ẩm 30%–60%, tuân thủ ANSI/ESD S20.20-2021.'
+            title: 'Hỗ trợ mẫu và thử nghiệm NPI',
+            body: 'Điều phối yêu cầu mẫu, mua số lượng nhỏ và cung ứng hàng loạt tiếp theo, giảm ảnh hưởng của khâu chuẩn bị vật tư đến tiến độ R&D và xác minh.'
           },
           {
-            title: 'Mô hình phục vụ tam giác chuyên trách',
-            body: 'Mỗi khách hàng hợp đồng được bố trí quản lý kinh doanh + chuyên viên thu mua + FAE giải pháp, xử lý yêu cầu ngay khi phát sinh.'
+            title: 'Thiết kế tham chiếu và tài liệu kỹ thuật',
+            body: 'Hỗ trợ lấy datasheet, tài liệu chọn linh kiện, hướng dẫn ứng dụng và thiết kế tham chiếu; điều phối nguồn lực kỹ thuật tham gia trao đổi ban đầu.'
           },
           {
-            title: 'Truy xuất toàn trình và bảo hiểm',
-            body: 'Mã vạch xuất kho liên kết trực tiếp với lô nhà máy, hỗ trợ bảo hiểm hàng chính hãng và truy xuất chất lượng dài hạn.'
+            title: 'Phối hợp toàn vòng đời dự án',
+            body: 'Từ trao đổi yêu cầu, chọn linh kiện, mẫu đến xác minh, mua hàng loạt và cung ứng liên tục, giữ thông tin kinh doanh và kỹ thuật liền mạch.'
           }
         ]
       }
     }
   },
   warehouses: {
-    eyebrow: 'STRATEGIC DUAL-HUB',
-    title: 'Hai trung tâm tự vận hành kết nối huyết mạch hàng hóa châu Á - Thái Bình Dương',
-    desc: 'Kho trung tâm logistics Khu bảo thuế Thâm Quyến và kho Thần Minh Hồng Kông đồng bộ dữ liệu, kết hợp lợi thế hóa đơn VAT nội địa và trung chuyển tự do của cảng tự do.',
+    eyebrow: 'SUPPLY NETWORK',
+    title: 'Mạng lưới cung ứng hai địa điểm · nguồn hàng và giao hàng song hành',
+    desc: 'Thâm Quyến phụ trách mua hàng có sẵn, điều phối nhà cung cấp và giao hàng nội địa; Hồng Kông tập kết vật tư nước ngoài qua kênh và kho hợp tác, hỗ trợ mua và điều chuyển nhiều thương hiệu, nhiều lô, nhiều quy cách.',
     hubs: [
       {
         tone: 'blue',
-        badge: 'Kho bảo thuế Thâm Quyến',
-        overlay: 'Hóa đơn VAT 13% · Thông quan nhanh',
-        title: 'Kho trung tâm logistics Khu bảo thuế Thâm Quyến',
-        tag: 'DOMESTIC HUB',
-        operator: 'Đơn vị vận hành: Công ty TNHH Công nghệ IC Storage Thâm Quyến · Tập trung sản xuất công nghệ cao trong nước',
-        body: 'Thiết kế riêng cho các doanh nghiệp EMS lớn, nhà sản xuất IoT công nghiệp, điện tử ô tô và thiết bị y tế trong nước. Nhờ chính sách khu giám sát đặc biệt của hải quan, xuất kho nội địa hoàn toàn hợp pháp và có thể xuất theo lô theo kế hoạch sản xuất.',
+        badge: 'Thâm Quyến · chuỗi cung ứng',
+        overlay: 'Mua hàng có sẵn · điều phối nhà cung cấp · giao hàng nội địa',
+        title: 'Chuỗi cung ứng và kho vận Thâm Quyến',
+        tag: 'DOMESTIC SUPPLY',
+        operator: 'Dựa trên cụm công nghiệp điện tử và mạng lưới cung ứng tại Thâm Quyến',
+        body: 'Mua hàng có sẵn, điều phối nhà cung cấp, xử lý đơn hàng và giao hàng nội địa nhằm đáp ứng nhu cầu mua thường xuyên và tiến độ dự án; lịch giao được sắp xếp theo số lượng và địa điểm giao.',
         specs: [
-          'Xe chuyên dụng 2–4 giờ tới nhà máy tại Đồng bằng lớn Vịnh',
-          'Giao hàng hàng không ngày hôm sau tới 300+ thành phố',
-          'Nhiệt độ 20±3°C / kiểm soát độ ẩm theo MSL',
-          'Hệ thống WMS chống nhầm lẫn theo lô'
+          'Mua hàng có sẵn và điều phối nhà cung cấp',
+          'Xử lý đơn hàng và logistics nội địa',
+          'Xuất hàng theo kế hoạch giao',
+          'Chia sẻ dữ liệu tồn kho và lô để truy xuất'
         ],
-        coverage: 'Phạm vi: OEM, ODM trong nước và nhà máy thương hiệu riêng',
-        action: 'Kiểm tra tồn kho Thâm Quyến',
-        alt: 'Kho trung tâm logistics Khu bảo thuế Thâm Quyến'
+        coverage: 'Phục vụ: nhà sản xuất điện tử, công ty giải pháp và EMS trong nước',
+        action: 'Hỏi tồn kho Thâm Quyến',
+        alt: 'Chuỗi cung ứng và kho vận Thâm Quyến'
       },
       {
         tone: 'emerald',
-        badge: 'Kho Thần Minh Hồng Kông',
-        overlay: 'Thanh toán USD · Trung chuyển miễn thuế',
-        title: 'Kho Thần Minh Hồng Kông',
-        tag: 'GLOBAL TRANSIT HUB',
-        operator: 'Đơn vị vận hành: Shen Ming Global Co Limited',
-        body: 'Là đầu cầu kết nối IC Storage với nguồn wafer trực tiếp từ Âu Mỹ, luân chuyển miễn thuế toàn cầu và phối hợp chuỗi cung ứng xuyên biên giới. Nằm sát khu hàng hóa sân bay quốc tế Hồng Kông, kho hỗ trợ thanh toán nhiều loại tiền tệ và trung chuyển miễn thuế tới các trung tâm sản xuất điện tử toàn cầu.',
+        badge: 'Hồng Kông · kênh',
+        overlay: 'Vật tư nhà máy và kênh nước ngoài',
+        title: 'Kênh Hồng Kông và kho Thần Minh',
+        tag: 'GLOBAL SOURCING',
+        operator: 'Kho hợp tác: SHEN MING GLOBAL CO LIMITED',
+        body: 'Kênh Hồng Kông và kho hợp tác tập kết vật tư từ nhà máy và kênh nước ngoài, hỗ trợ mua và điều chuyển nhiều thương hiệu, nhiều lô, nhiều quy cách; kho Thần Minh hỗ trợ tiếp nhận vật tư, quản lý tồn kho và điều chuyển liên khu vực.',
         specs: [
-          'Thanh toán nhanh bằng USD / HKD / EUR',
-          'Hàng không trực tiếp từ nhà máy Âu Mỹ · điều phối khẩn 48H',
-          'Đóng gói kín nguyên bản · bảo vệ ESD nghiêm ngặt',
-          'DHL / FedEx vận chuyển hàng không toàn cầu'
+          'Tập kết vật tư nhà máy và kênh ủy quyền',
+          'Điều chuyển đa thương hiệu / đa lô / đa quy cách',
+          'Giữ nhãn và bao bì nguyên bản',
+          'Phối hợp giao hàng liên khu vực'
         ],
-        coverage: 'Phạm vi: tập đoàn sản xuất đa quốc gia, doanh nghiệp Trung Quốc vươn ra biển và khách mua nước ngoài',
-        action: 'Kiểm tra tồn kho Hồng Kông',
+        coverage: 'Phục vụ: nhu cầu mua nước ngoài và dự án giao hàng xuyên biên giới',
+        action: 'Hỏi nguồn hàng Hồng Kông',
         alt: 'Kho Thần Minh Hồng Kông'
       }
     ]
   },
   process: {
     eyebrow: 'SERVICE WORKFLOW',
-    titleLine1: 'Quy trình dịch vụ khép kín bốn bước',
-    titleLine2: 'Giao hàng chắc chắn từ BOM đến dây chuyền',
-    desc: 'Quy trình chuẩn hóa kết hợp mô hình tam giác “quản lý kinh doanh + chuyên viên thu mua + FAE giải pháp” giúp mỗi yêu cầu báo giá có mốc thời gian và người chịu trách nhiệm rõ ràng.',
+    titleLine1: 'Từ yêu cầu đến sản xuất hàng loạt',
+    titleLine2: 'bốn bước, cung ứng liên tục',
+    desc: 'Không để khoảng trống thông tin giữa chọn linh kiện, mẫu, mua hàng loạt và cung ứng liên tục — mỗi bước có người phụ trách và kết quả rõ ràng.',
     steps: [
       {
-        title: 'Tiếp nhận yêu cầu · BOM và kế hoạch sản lượng',
-        body: 'Gửi danh mục BOM, sản lượng năm và thời hạn giao mong muốn. Quản lý khách hàng phản hồi trong 15 phút, xác nhận đóng gói, lô và phương thức thanh toán.',
-        meta: 'PHẢN HỒI < 15 PHÚT'
+        title: 'Trao đổi yêu cầu · ứng dụng và nền tảng',
+        body: 'Xác nhận kịch bản ứng dụng, nền tảng xử lý, dung lượng và yêu cầu hiệu năng, cùng đóng gói, lô và nhịp giao hàng.',
+        meta: 'LÀM RÕ YÊU CẦU'
       },
       {
-        title: 'So sánh hai kho · Tồn kho và phương án thay thế',
-        body: 'WMS đồng bộ so sánh lô tồn kho tại kho bảo thuế Thâm Quyến và kho Thần Minh Hồng Kông, FAE đánh giá khả thi thay thế Pin-to-Pin nội địa.',
-        meta: '2 KHO ĐỒNG BỘ'
+        title: 'Chọn linh kiện và mẫu · xác minh trước',
+        body: 'Đối chiếu sản phẩm với cấu hình nền tảng và môi trường ứng dụng, cung cấp mẫu, tài liệu và hỗ trợ kỹ thuật để khách hàng xác minh.',
+        meta: 'MẪU & TÀI LIỆU'
       },
       {
-        title: 'Khóa báo giá · Báo giá trọn bộ trong 2 giờ',
-        body: 'Nhận báo giá đầy đủ gồm lô, đóng gói, thời gian giao và tiền tệ, kèm hai phương án hóa đơn VAT 13% hoặc thanh toán USD.',
-        meta: 'BÁO GIÁ < 2 GIỜ'
+        title: 'Báo giá và mua hàng loạt',
+        body: 'Đưa ra phương án cung ứng theo mã hàng, số lượng và thời gian giao; khi cần phương án thay thế, đánh giá song song tính khả thi Pin-to-Pin.',
+        meta: 'PHƯƠNG ÁN CUNG ỨNG'
       },
       {
-        title: 'Truy xuất giao hàng · Xuất kho và lưu hồ sơ lô',
-        body: 'Đóng gói hút chân không tại kho kiểm soát nhiệt ẩm theo ANSI/ESD S20.20, kèm báo cáo kiểm định và mã truy xuất lô duy nhất.',
-        meta: '100% TRUY XUẤT'
+        title: 'Giao hàng và cung ứng liên tục',
+        body: 'Xuất hàng và logistics theo kế hoạch, lưu dữ liệu lô và chuỗi cung ứng; dự án dài hạn có thể thỏa thuận tồn kho an toàn và giao hàng chia lô.',
+        meta: 'TRUY XUẤT LÔ'
       }
     ],
     industries: {
-      title: 'Ngành công nghiệp phục vụ',
-      label: 'INDUSTRIES WE SERVE',
+      title: 'Lĩnh vực ứng dụng',
+      label: 'APPLICATIONS',
       items: [
-        'IoT công nghiệp & tự động hóa',
-        'Buồng lái thông minh & điện tử ô tô',
-        'Hệ truyền động xe năng lượng mới',
-        'Điện tử y tế & thiết bị đo',
-        'Thiết bị truyền thông & tính toán',
-        'Lưu trữ năng lượng & inverter PV',
-        'Giám sát an ninh',
-        'Điện tử tiêu dùng & thiết bị đeo'
+        'Điện thoại thông minh và máy tính bảng',
+        'Kính thông minh và thiết bị đeo',
+        'TV thông minh và set-top box',
+        'Nhà thông minh và thiết bị IoT',
+        'Máy tính công nghiệp và thiết bị nhúng',
+        'Robot và thiết bị đầu cuối thông minh',
+        'PC và thiết bị tính toán phổ thông',
+        'Thiết bị lưu trữ tiêu dùng và công nghiệp'
       ]
     }
   },
   team: {
     eyebrow: 'TEAM & CULTURE',
-    title: 'Con người IC Storage · Phục vụ khách hàng bằng nhiệt huyết và chuyên môn',
-    desc: 'Không khẩu hiệu sáo rỗng. Tại IC Storage, đội ngũ kỹ sư, chuyên viên thu mua và quản lý logistics trẻ trung, nhạy bén, tràn đầy năng lượng đồng hành cùng khách hàng mỗi ngày.',
+    title: 'Những người giữ vững từng mắt xích của chuỗi cung ứng',
+    desc: 'Từ trao đổi chọn linh kiện đến xuất hàng, khách hàng làm việc với cùng một chuỗi: hỗ trợ chọn linh kiện, thu mua và kho vận.',
     cards: [
       {
-        tag: 'Phòng nghiên cứu giải pháp phần cứng',
-        title: 'Đội ngũ kỹ sư FAE giàu kinh nghiệm',
-        body: 'Với yêu cầu về linh kiện khan hiếm và nội địa hóa từ kỹ sư R&D, đội ngũ nhanh chóng đề xuất phương án thay thế tương thích chân và thông số điện, hỗ trợ xử lý layout và driver.',
-        footLeft: 'Can thiệp kỹ thuật sâu',
-        footRight: 'Phản hồi nhanh',
-        alt: 'Kỹ sư FAE thảo luận phương án thay thế'
+        tag: 'Hỗ trợ chọn linh kiện và kỹ thuật',
+        title: 'Đội ngũ sản phẩm và hỗ trợ kỹ thuật',
+        body: 'Đánh giá đóng gói, định nghĩa chân, thông số điện và giao thức giao tiếp để xác định khả năng thay thế, cùng khách hàng thống nhất lộ trình xác minh.',
+        footLeft: 'Kỹ thuật tham gia chọn linh kiện',
+        footRight: 'Mẫu và tài liệu',
+        alt: 'Đội ngũ kỹ thuật trao đổi phương án'
       },
       {
-        tag: 'Trung tâm chuỗi cung ứng toàn cầu',
-        title: 'Quản lý khách hàng và chuyên viên thu mua linh hoạt',
-        body: 'Môi trường làm việc cởi mở, bình đẳng khơi dậy năng lượng đội ngũ. Ý định vật tư được xác nhận trong trung bình 15 phút, phối hợp mạng lưới nhà cung cấp toàn cầu để khóa nguồn hàng cạnh tranh nhất.',
-        footLeft: 'Nhu cầu khách hàng là trên hết',
-        footRight: 'Hiệu quả và linh hoạt',
-        alt: 'Trung tâm kinh doanh chuỗi cung ứng toàn cầu'
+        tag: 'Chuỗi cung ứng và kinh doanh',
+        title: 'Đội ngũ chuỗi cung ứng và kinh doanh',
+        body: 'Kết nối nguồn lực thương hiệu và kênh phân phối, bố trí nguồn hàng và logistics theo số lượng mua, địa điểm giao và yêu cầu cung ứng.',
+        footLeft: 'Kênh và tồn kho',
+        footRight: 'Thời gian giao linh hoạt',
+        alt: 'Phối hợp chuỗi cung ứng và kinh doanh'
       },
       {
-        tag: 'Đội ngũ kho vận Thâm Quyến – Hồng Kông',
-        title: 'Chuyên viên kho vận và QC tận tâm',
-        body: 'Từ đeo vòng tay ESD đến đóng gói hút chân không chống ẩm, mỗi thao tác đều tuân thủ quy trình kho bán dẫn để mỗi chip được giao trong trạng thái tốt nhất.',
-        footLeft: 'Vận hành không sai sót',
-        footRight: 'Giữ vững chất lượng',
-        alt: 'Vận hành kho Thâm Quyến và Hồng Kông'
+        tag: 'Kho vận và chất lượng',
+        title: 'Đội ngũ kho vận và quản lý chất lượng',
+        body: 'Từ tiếp nhận vật tư đến lưu hồ sơ lô, kiểm tra đầu vào theo chủng loại sản phẩm và yêu cầu khách hàng, giữ nhãn và bao bì nguyên bản.',
+        footLeft: 'Lưu hồ sơ lô',
+        footRight: 'Truy xuất nguồn gốc',
+        alt: 'Kho vận và kiểm tra đầu vào'
       }
     ]
   },
   commitment: {
-    quoteLead: '“Chính những cam kết này đã giúp IC Storage từng bước trở thành nhà phân phối linh kiện điện tử đáng tin cậy. ',
-    quoteAccent: 'Mục tiêu của chúng tôi rõ ràng và kiên định: luôn lấy nhu cầu khách hàng làm đầu, nỗ lực vượt kỳ vọng và tiến thêm một bước.”',
+    quoteLead: '“Lấy bộ nhớ nhúng và bộ nhớ tiêu chuẩn làm trọng tâm sản phẩm, tích hợp chuỗi cung ứng làm nền tảng, hỗ trợ kỹ thuật làm phần mở rộng — ',
+    quoteAccent: 'chúng tôi cung cấp dịch vụ cung ứng linh kiện điện tử ổn định và linh hoạt.”',
     primary: 'Liên hệ với chúng tôi'
   }
 }

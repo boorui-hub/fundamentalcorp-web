@@ -9,34 +9,36 @@
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
+/* 与站点内容列同宽：英雄区用 --gutter，目录沿用同一个左边缘，避免两块内容错位。 */
 .spec-catalog-inner {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 34px 24px 76px;
+  padding: 34px var(--gutter, 5.5vw) 76px;
 }
 
 /* Series tabs */
 .spec-catalog-tabs {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding-bottom: 16px;
+  flex-wrap: nowrap;
+  gap: 20px;
+  overflow-x: auto;
   border-bottom: 1px solid #e2e8f0;
 }
 
 .spec-catalog-tabs button {
   display: inline-flex;
   align-items: center;
+  flex: 0 0 auto;
   gap: 7px;
-  padding: 9px 15px;
+  margin-bottom: -1px;
+  padding: 2px 0 12px;
   font-size: 14px;
   font-weight: 600;
   color: #4a5568;
-  background: #f7f9fa;
-  border: 1px solid #e6ebf1;
-  border-radius: 4px;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
   cursor: pointer;
-  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+  transition: color 0.18s ease, border-color 0.18s ease;
 }
 
 .spec-catalog-tabs button small {
@@ -49,19 +51,17 @@
 }
 
 .spec-catalog-tabs button:hover {
-  color: #e60012;
-  border-color: #f3c9cd;
+  color: #0066FF;
 }
 
 .spec-catalog-tabs button.is-active {
-  color: #ffffff;
-  background: #e60012;
-  border-color: #e60012;
+  color: #0066FF;
+  border-bottom-color: #0066FF;
 }
 
 .spec-catalog-tabs button.is-active small {
-  color: #e60012;
-  background: #ffffff;
+  color: #ffffff;
+  background: #0066FF;
 }
 
 .spec-catalog-lede {
@@ -72,17 +72,13 @@
   max-width: 900px;
 }
 
-/* Toolbar */
+/* Toolbar：选择、搜索、筛选与导出并成一行，导出靠右，不再多出一行空控件条。 */
 .spec-catalog-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  margin-top: 22px;
-  padding: 14px 16px;
-  background: #f8fafc;
-  border: 1px solid #e6ebf1;
-  border-radius: 6px;
+  gap: 10px 14px;
+  margin-top: 20px;
 }
 
 .spec-catalog-select {
@@ -91,14 +87,15 @@
   gap: 10px;
   font-size: 13px;
   color: #475569;
+  white-space: nowrap;
 }
 
 .spec-catalog-search {
   display: inline-flex;
   align-items: center;
+  flex: 0 1 340px;
+  min-width: 200px;
   gap: 8px;
-  flex: 1 1 240px;
-  max-width: 340px;
   padding: 0 12px;
   background: #ffffff;
   border: 1px solid #dbe3ec;
@@ -121,13 +118,15 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  margin-left: auto;
   padding: 10px 18px;
   font-size: 14px;
   font-weight: 700;
   color: #ffffff;
-  background: #e60012;
-  border: 1px solid #e60012;
+  background: #0066FF;
+  border: 1px solid #0066FF;
   border-radius: 4px;
+  white-space: nowrap;
   cursor: pointer;
   transition: opacity 0.18s ease, transform 0.18s ease;
 }
@@ -136,13 +135,16 @@
   transform: translateY(-1px);
 }
 
+/* 禁用态不要用半透明红：0.42 的红底看起来像报错。 */
 .spec-export:disabled {
-  opacity: 0.42;
+  color: #94a3b8;
+  background: #f1f5f9;
+  border-color: #e2e8f0;
   cursor: not-allowed;
 }
 
 .spec-export.is-ghost {
-  color: #e60012;
+  color: #0066FF;
   background: #ffffff;
 }
 
@@ -161,7 +163,7 @@
 }
 
 .spec-quiet:hover:not(:disabled) {
-  color: #e60012;
+  color: #0066FF;
 }
 
 .spec-quiet:disabled {
@@ -174,8 +176,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 18px;
-  margin-top: 16px;
+  gap: 10px 14px;
+  margin-top: 14px;
 }
 
 .spec-catalog-filters label {
@@ -184,10 +186,11 @@
   gap: 8px;
   font-size: 13px;
   color: #64748b;
+  white-space: nowrap;
 }
 
 .spec-catalog-filters select {
-  min-width: 150px;
+  min-width: 128px;
   padding: 8px 10px;
   font-size: 14px;
   color: #1a1a1a;
@@ -198,44 +201,44 @@
 
 .spec-catalog-filters select:focus-visible,
 .spec-catalog-search input:focus-visible {
-  outline: 2px solid #e60012;
+  outline: 2px solid #0066FF;
   outline-offset: 1px;
 }
 
 /* Table */
 .spec-catalog-tablewrap {
-  margin-top: 20px;
+  margin-top: 18px;
   overflow: auto;
-  border: 1px solid #e2e8f0;
-  border-radius: 6px;
 }
 
 .spec-catalog-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
-}
-
-.spec-catalog-table thead th {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  padding: 13px 14px;
-  text-align: left;
-  font-weight: 700;
-  color: #1f2d3d;
-  background: #f1f5f9;
-  border-bottom: 1px solid #dbe3ec;
-  white-space: nowrap;
+  font-size: 13px;
 }
 
 .spec-catalog-table th,
 .spec-catalog-table td {
-  padding: 13px 14px;
+  padding: 10px;
   border-bottom: 1px solid #eef2f6;
   color: #475569;
   white-space: nowrap;
   text-align: left;
+}
+
+/* 表头允许折行：Operating Temperature 这类长表头会把整列撑到 180px 以上。 */
+.spec-catalog-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 10px;
+  text-align: left;
+  vertical-align: bottom;
+  font-weight: 700;
+  color: #1f2d3d;
+  background: #f1f5f9;
+  border-bottom: 1px solid #dbe3ec;
+  white-space: normal;
 }
 
 .spec-catalog-table tbody tr:hover td,
@@ -248,14 +251,14 @@
 }
 
 .spec-col-check {
-  width: 42px;
+  width: 36px;
   text-align: center !important;
 }
 
 .spec-col-check input {
   width: 16px;
   height: 16px;
-  accent-color: #e60012;
+  accent-color: #0066FF;
   cursor: pointer;
 }
 
@@ -267,22 +270,18 @@
 }
 
 .spec-col-pn a:hover {
-  color: #e60012;
-  border-bottom-color: #e60012;
+  color: #0066FF;
+  border-bottom-color: #0066FF;
 }
 
 .spec-tbd {
   color: #b6c2d1;
 }
 
-.spec-col-docs {
-  max-width: 260px;
-}
-
 .spec-doc-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .spec-doc-link {
@@ -291,7 +290,7 @@
   gap: 5px;
   font-size: 13px;
   font-weight: 600;
-  color: #e60012;
+  color: #0066FF;
   text-decoration: none;
 }
 
@@ -314,7 +313,7 @@
 }
 
 .spec-doc-none:hover {
-  color: #e60012;
+  color: #0066FF;
 }
 
 /* Count + footnote */
@@ -399,7 +398,7 @@
 }
 
 .spec-catalog-table.is-compare thead th button:hover {
-  color: #e60012;
+  color: #0066FF;
 }
 
 .spec-catalog-table.is-compare tr.is-diff td {
@@ -450,6 +449,10 @@
   border-color: #475569;
 }
 
+.spec-catalog-help .spec-export.is-ghost:disabled {
+  opacity: 0.45;
+}
+
 .spec-primary {
   display: inline-flex;
   align-items: center;
@@ -458,13 +461,13 @@
   font-size: 14px;
   font-weight: 700;
   color: #ffffff;
-  background: #e60012;
+  background: #0066FF;
   border-radius: 4px;
   text-decoration: none;
 }
 
 .spec-primary:hover {
-  background: #c50010;
+  background: #0052CC;
 }
 
 .spec-catalog-scenarios {
@@ -488,18 +491,17 @@
 
 @media (max-width: 960px) {
   .spec-catalog-inner {
-    padding: 26px 16px 56px;
+    padding-top: 26px;
+    padding-bottom: 56px;
   }
 
   .spec-catalog-toolbar {
     gap: 10px;
-    padding: 12px;
   }
 
   .spec-catalog-search {
     order: -1;
-    max-width: none;
-    flex-basis: 100%;
+    flex: 1 1 100%;
   }
 
   .spec-catalog-help {

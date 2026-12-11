@@ -1,0 +1,342 @@
+{
+  "26e1a15e-2df5-4ea3-9633-fb9f8bf365ac.png": {
+    "width": 1024,
+    "variants": [
+      480,
+      768
+    ]
+  },
+  "8a02501d-2f9b-4789-8a21-23a34da9a45e.png": {
+    "width": 1024,
+    "variants": [
+      480,
+      768
+    ]
+  },
+  "ai-edge.jpg": {
+    "width": 1200,
+    "variants": [
+      480,
+      768,
+      1200
+    ]
+  },
+  "aquaclaw-daiyu.jpg": {
+    "width": 1000,
+    "variants": [
+      480,
+      768
+    ]
+  },
+  "automotive.jpg": {
+    "width": 1400,
+    "variants": [
+      480,
+      768,
+      1200
+    ]
+  },
+  "blog-emmc-vs-ufs.jpg": {
+    "width": 1792,
+    "variants": [
+      480,
+      768,
+      1200,
+      1600
+    ]
+  },
+  "blog-industrial-iot.jpg": {
+    "width": 1792,
+    "variants": [
+      480,
+      768,
+      1200,
+      1600
+    ]
+  },
+  "chip.png": {
+    "width": 1200,
+    "variants": [
+      480,
+      768,
+      1200
+    ]
+  },
+  "circuit (2).jpg": {
+    "width": 3904,
+    "variants": [
+      480,
+      768,
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "circuit.jpg": {
+    "width": 2000,
+    "variants": [
+      480,
+      768,
+      1200,
+      1600
+    ]
+  },
+  "hero-dual-line.jpg": {
+    "width": 1344,
+    "variants": [
+      480,
+      768,
+      1200
+    ]
+  },
+  "hero-industrial-tablet.jpg": {
+    "width": 2752,
+    "variants": [
+      480,
+      768,
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "hero-partnership-mobile.jpg": {
+    "width": 1330,
+    "variants": [
+      480,
+      768,
+      1200
+    ]
+  },
+  "hero-partnership.jpg": {
+    "width": 2560,
+    "variants": [
+      480,
+      768,
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "hero-products-titled.jpg": {
+    "width": 1920,
+    "variants": [
+      480,
+      768,
+      1200,
+      1600
+    ]
+  },
+  "hero-set-top-box.jpg": {
+    "width": 2720,
+    "variants": [
+      480,
+      768,
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "hero-wearable-epop.jpg": {
+    "width": 2752,
+    "variants": [
+      480,
+      768,
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "hero-wearable-ring.jpg": {
+    "width": 2720,
+    "variants": [
+      480,
+      768,
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "industrial-pc.png": {
+    "width": 1672,
+    "variants": [
+      480,
+      768,
+      1200,
+      1600
+    ]
+  },
+  "industry-ai-edge-robot.jpg": {
+    "width": 2400,
+    "variants": [
+      480,
+      768,
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "industry-automotive-hbm.jpg": {
+    "width": 2400,
+    "variants": [
+      480,
+      768,
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "industry-feature-device-pos.jpg": {
+    "width": 2400,
+    "variants": [
+      480,
+      768,
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "industry-security-surveillance.jpg": {
+    "width": 3904,
+    "variants": [
+      480,
+      768,
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "laboratory.jpg": {
+    "width": 1400,
+    "variants": [
+      480,
+      768,
+      1200
+    ]
+  },
+  "networking.jpg": {
+    "width": 1200,
+    "variants": [
+      480,
+      768,
+      1200
+    ]
+  },
+  "news-sample-checklist.jpg": {
+    "width": 1792,
+    "variants": [
+      480,
+      768,
+      1200,
+      1600
+    ]
+  },
+  "news-spi-nand-ecc.jpg": {
+    "width": 1792,
+    "variants": [
+      480,
+      768,
+      1200,
+      1600
+    ]
+  },
+  "news-storage-selection.jpg": {
+    "width": 1792,
+    "variants": [
+      480,
+      768,
+      1200,
+      1600
+    ]
+  },
+  "news-ufs-bandwidth.jpg": {
+    "width": 1792,
+    "variants": [
+      480,
+      768,
+      1200,
+      1600
+    ]
+  },
+  "news-wide-temp.jpg": {
+    "width": 1792,
+    "variants": [
+      480,
+      768,
+      1200,
+      1600
+    ]
+  },
+  "news-write-workload.jpg": {
+    "width": 1792,
+    "variants": [
+      480,
+      768,
+      1200,
+      1600
+    ]
+  },
+  "set-top-box-foresee.jpg": {
+    "width": 3168,
+    "variants": [
+      480,
+      768,
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "smart-car.png": {
+    "width": 1672,
+    "variants": [
+      480,
+      768,
+      1200,
+      1600
+    ]
+  },
+  "smart-home.jpg": {
+    "width": 1200,
+    "variants": [
+      480,
+      768,
+      1200
+    ]
+  },
+  "tablet.png": {
+    "width": 1672,
+    "variants": [
+      480,
+      768,
+      1200,
+      1600
+    ]
+  },
+  "tech-chip-exploded-v2.jpg": {
+    "width": 2400,
+    "variants": [
+      480,
+      768,
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "watch.png": {
+    "width": 1672,
+    "variants": [
+      480,
+      768,
+      1200,
+      1600
+    ]
+  },
+  "xr-ar.png": {
+    "width": 1672,
+    "variants": [
+      480,
+      768,
+      1200,
+      1600
+    ]
+  }
+}

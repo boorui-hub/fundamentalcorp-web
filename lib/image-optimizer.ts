@@ -1,5 +1,9 @@
-import sharp from 'sharp'
 import { planImageOptimization } from './media-optimization'
+
+const getSharp = async () => {
+  const s = await import('sharp')
+  return (s.default || s) as typeof import('sharp')
+}
 
 export type OptimizeImageInput = {
   buffer: Buffer
@@ -23,6 +27,7 @@ export type OptimizeImageResult = {
 }
 
 export async function optimizeImage(input: OptimizeImageInput): Promise<OptimizeImageResult> {
+  const sharp = await getSharp()
   const meta = await sharp(input.buffer).metadata()
   // EXIF 5-8 表示旋转 90°，缩放要按旋转后的显示尺寸计算，否则横向规格会被当成竖图。
   const swapAxes = (meta.orientation ?? 1) >= 5

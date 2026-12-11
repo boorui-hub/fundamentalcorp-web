@@ -89,7 +89,7 @@ export const defaultNavigation = [
     ]
   },
   {
-    label: '技术支持',
+    label: '技术资源',
     url: '/#technology',
     children: [
       { label: '规格书与技术资料 (Datasheet)', url: '/documents' },
@@ -219,7 +219,7 @@ export const defaultLayout: any = [
     title: '从需求对接，到量产验证的工程闭环',
     subtitle: '04 / ENGINEERING TOGETHER',
     text: '全流程专业应用工程师（FAE）团队支撑，从工况需求调研、硬件电气仿真到整机量产导入。',
-    buttonLabel: '了解芯存工程与交付能力',
+    buttonLabel: '了解 Fundamental 工程与交付能力',
     buttonURL: '/about'
   },
   {
@@ -240,7 +240,7 @@ export const defaultLayout: any = [
     anchor: 'cta',
     title: '开启您的下一代智能存储架构',
     subtitle: 'START A CONVERSATION',
-    text: '无论是智能座舱方案、工控机选型还是微型物联网设备，芯存科技工程团队随时为您提供专业选型咨询与样品支持。',
+    text: '无论是智能座舱方案、工控机选型还是微型物联网设备，Fundamental 工程团队随时为您提供专业选型咨询与样品支持。',
     buttonLabel: '讨论存储需求',
     buttonURL: '/inquiry'
   }

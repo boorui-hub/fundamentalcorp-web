@@ -1908,7 +1908,7 @@ export function VisualBuilderView() {
                     <label>页面标题 (Meta Title)</label>
                     <input
                       type="text"
-                      value={doc?.seoTitle || 'IC 芯存科技 · eMMC / UFS / SPI NAND 嵌入式存储方案'}
+                      value={doc?.seoTitle || 'Fundamental · eMMC / UFS / SPI NAND 嵌入式存储方案'}
                       onChange={(e) => updateDocField('seoTitle', e.target.value)}
                       placeholder="建议 50~60 字符，包含品牌与核心芯片关键词"
                     />
@@ -1918,7 +1918,7 @@ export function VisualBuilderView() {
                     <label>页面描述 (Meta Description)</label>
                     <textarea
                       rows={4}
-                      value={doc?.seoDescription || 'IC 芯存科技提供 eMMC、UFS、LPDDR 与 SPI NAND 选型指导、工程样品申请与按料号确认的参数资料。'}
+                      value={doc?.seoDescription || 'Fundamental 提供 eMMC、UFS、LPDDR 与 SPI NAND 选型指导、工程样品申请与按料号确认的参数资料。'}
                       onChange={(e) => updateDocField('seoDescription', e.target.value)}
                       placeholder="建议 120~160 字符，简明阐述业务优势与客户价值"
                     />
@@ -1928,7 +1928,7 @@ export function VisualBuilderView() {
                     <label>搜索关键词 (Keywords)</label>
                     <input
                       type="text"
-                      value={doc?.seoKeywords || '嵌入式存储, eMMC 5.1, UFS 3.1, LPDDR4X, LPDDR5, 车规芯片, 工业级闪存, 芯存科技'}
+                      value={doc?.seoKeywords || '嵌入式存储, eMMC 5.1, UFS 3.1, LPDDR4X, LPDDR5, 车规芯片, 工业级闪存, Fundamental'}
                       onChange={(e) => updateDocField('seoKeywords', e.target.value)}
                       placeholder="逗号分隔，如：嵌入式存储, eMMC, UFS"
                     />
@@ -2025,13 +2025,13 @@ export function VisualBuilderView() {
                   </div>
                   <div className="ic-serp-preview">
                     <div className="ic-serp-url">
-                      https://ic-storage.com <span>› home</span>
+                      https://www.fundamentalcorp.com <span>› home</span>
                     </div>
                     <div className="ic-serp-title">
-                      {doc?.seoTitle || 'IC 芯存科技 · eMMC / UFS / SPI NAND 嵌入式存储方案'}
+                      {doc?.seoTitle || 'Fundamental · eMMC / UFS / SPI NAND 嵌入式存储方案'}
                     </div>
                     <div className="ic-serp-desc">
-                      {doc?.seoDescription || 'IC 芯存科技提供 eMMC、UFS、LPDDR 与 SPI NAND 选型指导、工程样品申请与按料号确认的参数资料。'}
+                      {doc?.seoDescription || 'Fundamental 提供 eMMC、UFS、LPDDR 与 SPI NAND 选型指导、工程样品申请与按料号确认的参数资料。'}
                     </div>
                   </div>
                 </div>

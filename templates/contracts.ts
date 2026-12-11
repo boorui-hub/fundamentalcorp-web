@@ -63,6 +63,8 @@ export interface TemplatePages {
  // 可选：技术资料下载页（/documents）；未实现的模板由该路由重定向到参数选型表。
  Documents?:ComponentType<{docs:LibraryDoc[]}>
  About:ComponentType<{settings?:SiteSetting}>
+ // 可选：合作模式页（/partnership）。未实现的模板由该路由回退到站内通用内容页。
+ Partnership?:ComponentType<{settings?:SiteSetting}>
  Privacy:ComponentType
  // 可选：Cookie 政策页（/cookie-policy）。canConfigure 表示本站确实配了投放 ID，页面才该给「Cookie 设置」入口。
  CookiePolicy?:ComponentType<{canConfigure:boolean}>

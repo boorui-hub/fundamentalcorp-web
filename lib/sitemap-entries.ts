@@ -16,6 +16,7 @@ const STATIC_PATHS = [
   '/applications',
   '/documents',
   '/about',
+  '/partnership',
   '/blog',
   '/inquiry',
   '/privacy',

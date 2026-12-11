@@ -112,3 +112,13 @@
 - 页面底沿用 `--ic-paper`；卡片圆角 24px、深蓝黑渐变底、1px 白色 8% 描边，右上冷蓝光晕。分类 12px 高字距蓝字，日期右上；标题 22–28px / 700 / 1.26，最多 3 行；摘要 13.5px 最多 2 行；封面占满卡片剩余高度，`object-fit: cover`，顶部渐隐与卡片底色衔接。
 - 交互：整张卡片可点，悬停上移 6px、描边转蓝、封面放大 1.05；键盘 `focus-visible` 3px 蓝色描边；`prefers-reduced-motion` 关闭过渡。三列 → 1023px 两列 → 760px 单列。
 - 验收：`scripts/verify-blog-cards.ts` 在 1440 / 1024 / 390 实测列数、无横向溢出、白字 700、封面加载、日期格式、悬停位移与键盘聚焦；截图见 `docs/verification/blog-cards-*.png`。
+
+## 2026-12-01 品牌首页 4.0 · 工程导向重设计
+
+- 参考美光、铠侠与宜鼎官网的信息组织方式，并查看用户提供的 Fundamental 站点；后者为营销机构站，仅作为品牌表达参考，不沿用其行业内容。当前环境未安装名为 `stepfun-brand-uiux` 的技能，本轮依据项目设计规范与 UI/UX Pro Max 指南完成。
+- 视觉主张：白底、深蓝灰正文、蓝色行动色、细分隔线与大面积留白。首屏采用左侧主张/搜索、右侧工业影像的 split layout，不再使用全屏多文案轮播；标题在桌面保持两行。导航在首页切换为浅色，避免与左侧内容冲突。
+- 首页顺序：品牌首屏与产品直达 → 三条产品系列 → 三个应用场景 → 工程资料/选型/样品支持 → 三篇技术文章 → 询盘 CTA。移除默认首页的统计资质条、3D 结构、模拟流程卡片、FAQ 与重复动态背景，降低单位屏幕信息量。
+- 数据与功能：继续消费现有 `SiteSetting`、`Product`、`Application`、`Post`；首屏支持 CMS 封面与移动封面，产品数量来自已发布记录，搜索进入原 `/products?q=`，选型、资料、样品与文章链接沿用原路由。未新增认证、业绩、客户或性能声明。
+- 后台兼容：标准区块编排（hero/stats/products/solutions/applications/technology/process/news/faq/cta）使用新品牌首页；包含自定义区块时仍使用原 builder 渲染逻辑。模板版本升级为 dark-tech 4.0.0。
+- 响应式：1280px 内容容器；1100/900/760px 断点。手机端首屏图文纵向排列，产品卡与场景卡单列，导航保持原移动菜单。
+- 验证：`scripts/verify-brand-home.ts` 在 1440×1000、1024×900、390×844 实测无横向溢出、图片加载、模块数量、桌面标题两行、搜索跳转、移动菜单开关/Escape 与减少动态效果；截图见 `docs/verification/brand-home-*.png`。`npm run gate` 的 tests、typecheck、test integrity、invariants、template release、scope 六项全部通过。本轮未运行完整询盘入库与权限业务闭环，相关数据层未改动。

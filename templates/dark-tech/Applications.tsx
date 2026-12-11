@@ -17,7 +17,7 @@ export default function Applications({ docs }: ComponentProps<TemplatePages['App
   return (
     <>
       <section className="applications-banner">
-        <Image src="/images/industry/applications-banner.png" alt="" fill sizes="100vw" priority />
+        <Image src="/images/industry/applications-banner.jpg" alt="" fill sizes="100vw" priority />
         <div className="applications-banner-copy">
           <nav className="applications-crumb" aria-label={t('apps.crumb_aria', '面包屑导航')}>
             <Link href="/">{t('apps.crumb_home', '首页')}</Link>

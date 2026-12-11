@@ -6,15 +6,15 @@ import {I18nProvider} from './i18n'
 export const template:SiteTemplate={
   id:'dark-tech',
   name:'工业影像',
-  version:'3.2.2',
+  version:'4.2.1',
   contractVersion:1,
-  stylesheet:'/templates/dark-tech/style.css?v=3.2.2',
+  stylesheet:'/templates/dark-tech/style.css?v=4.2.1',
   Shell:({settings,children,builder,catalogMenu,locale})=>(
     <I18nProvider initialLocale={locale}>
-      <Header brand={settings.brandName||'芯存科技'} navigation={builder?.customNavigation?builder.navigation:undefined} catalogMenu={catalogMenu}/>
+      <Header brand={settings.brandName||'Fundamental'} navigation={builder?.customNavigation?builder.navigation:undefined} catalogMenu={catalogMenu}/>
       <Effects/>
       <main id="main">{children}</main>
-      <Footer brand={settings.brandName||'芯存科技'} tagline={settings.tagline||undefined} email={settings.contactEmail} phone={settings.phone} address={settings.address} catalogMenu={catalogMenu}/>
+      <Footer brand={settings.brandName||'Fundamental'} tagline={settings.tagline||undefined} email={settings.contactEmail} phone={settings.phone} address={settings.address} catalogMenu={catalogMenu}/>
     </I18nProvider>
   ),
   pages:{
@@ -32,6 +32,7 @@ export const template:SiteTemplate={
     Inquiry:async props=>{const {default:View}=await import('./Inquiry');return <View {...props}/>},
     Documents:async props=>{const {default:View}=await import('./DocumentLibrary');return <View {...props}/>},
     About:async props=>{const {default:View}=await import('./About');return <View {...props}/>},
+    Partnership:async props=>{const {default:View}=await import('./Partnership');return <View {...props}/>},
     Privacy:async props=>{const {default:View}=await import('./Privacy');return <View {...props}/>},
     CookiePolicy:async props=>{const {default:View}=await import('./CookiePolicy');return <View {...props}/>}
   }

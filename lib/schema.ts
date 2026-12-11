@@ -35,7 +35,7 @@ export type ArticleInput = {
 
 export function articleSchema(input: ArticleInput) {
   const url = absolute(input.base, input.path)
-  const authorName = input.authorName || 'IC 芯存科技'
+  const authorName = input.authorName || 'Fundamental'
   const description = clean(input.description)
   const published = clean(input.publishedAt)
   const updated = clean(input.updatedAt)

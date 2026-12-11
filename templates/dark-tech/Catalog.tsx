@@ -226,7 +226,7 @@ export default function Catalog({products,query,series=[],documents=[],scenarios
           </button>
         </div>
 
-        <div className="spec-catalog-filters">
+        <div className="spec-catalog-filters" id="catalog-filters">
           {([
             ['capacity', t('catalog.filter_cap', '容量')],
             ['temperature', t('catalog.filter_temp', '工作温度')],
@@ -278,6 +278,8 @@ export default function Catalog({products,query,series=[],documents=[],scenarios
                 <tbody>
                   {pageRows.map((p) => {
                     const docs = docsOf(p)
+                    // 资料列压成一行：优先给可直接下载的规格书，其余收进「+N」，否则整行会被折行撑到 109px。
+                    const primary = docs.find((doc) => doc.distribution === 'public' && doc.url) ?? docs[0]
                     return (
                       <tr key={p.id} className={selected.includes(p.id) ? 'is-chosen' : ''} onClick={(event) => {
                         const target = event.target as HTMLElement
@@ -301,20 +303,22 @@ export default function Catalog({products,query,series=[],documents=[],scenarios
                           </td>
                         ))}
                         <td className="spec-col-docs">
-                          {docs.length ? (
+                          {primary ? (
                             <span className="spec-doc-list">
-                              {docs.slice(0, 2).map((doc) =>
-                                doc.distribution === 'public' && doc.url ? (
-                                  <a className="spec-doc-link" title={`${doc.title} ${doc.version}`} href={doc.url} download key={doc.id}>
-                                    <FileText size={13} aria-hidden /> {docLabel(doc)} · {doc.version}
-                                  </a>
-                                ) : (
-                                  <Link className="spec-doc-link is-request" title={`${doc.title} ${doc.version}`} href={`/inquiry?document=${doc.id}&documentTitle=${encodeURIComponent(doc.title)}`} key={doc.id}>
-                                    <ShieldCheck size={13} aria-hidden /> {docLabel(doc)} · {doc.version}
-                                  </Link>
-                                )
+                              {primary.distribution === 'public' && primary.url ? (
+                                <a className="spec-doc-link" title={`${primary.title} ${primary.version}`} href={primary.url} download>
+                                  <FileText size={13} aria-hidden /> {docLabel(primary)} · {primary.version}
+                                </a>
+                              ) : (
+                                <Link className="spec-doc-link is-request" title={`${primary.title} ${primary.version}`} href={`/inquiry?document=${primary.id}&documentTitle=${encodeURIComponent(primary.title)}`}>
+                                  <ShieldCheck size={13} aria-hidden /> {docLabel(primary)} · {primary.version}
+                                </Link>
                               )}
-                              {docs.length > 2 && <Link href={`/products/${p.slug}`}>{t('catalog.more_docs', '更多资料')} +{docs.length - 2}</Link>}
+                              {docs.length > 1 && (
+                                <Link href={`/products/${p.slug}`} title={t('catalog.more_docs', '更多资料')}>
+                                  +{docs.length - 1}
+                                </Link>
+                              )}
                             </span>
                           ) : (
                             <Link className="spec-doc-none" href={`/products/${p.slug}`}>

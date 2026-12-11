@@ -1,8 +1,8 @@
 {
   "_note": "测试完整性基线，由 scripts/check-test-integrity.mjs 强制（统计前已剥离注释）。任何数值下降都会被 gate 拦截。用 `npm run baseline` 重算，不要手工编辑。",
-  "files": 29,
-  "cases": 184,
-  "asserts": 558,
+  "files": 35,
+  "cases": 204,
+  "asserts": 634,
   "perFile": {
     "admin-badges.test.ts": {
       "cases": 2,
@@ -18,7 +18,15 @@
     },
     "builder.test.ts": {
       "cases": 4,
-      "asserts": 23
+      "asserts": 24
+    },
+    "cf-neon-pg.test.ts": {
+      "cases": 3,
+      "asserts": 8
+    },
+    "cloudflare-image-loader.test.ts": {
+      "cases": 2,
+      "asserts": 3
     },
     "compliance-copy.test.ts": {
       "cases": 16,
@@ -64,6 +72,14 @@
       "cases": 1,
       "asserts": 4
     },
+    "locale.test.ts": {
+      "cases": 4,
+      "asserts": 15
+    },
+    "media-file.test.ts": {
+      "cases": 2,
+      "asserts": 15
+    },
     "media-optimization.test.ts": {
       "cases": 8,
       "asserts": 21
@@ -89,8 +105,12 @@
       "asserts": 35
     },
     "product-catalog.test.ts": {
-      "cases": 5,
-      "asserts": 17
+      "cases": 6,
+      "asserts": 21
+    },
+    "product-truth.test.ts": {
+      "cases": 2,
+      "asserts": 5
     },
     "registration.test.ts": {
       "cases": 1,
@@ -107,6 +127,10 @@
     "sitemap-entries.test.ts": {
       "cases": 6,
       "asserts": 13
+    },
+    "template-release.test.ts": {
+      "cases": 6,
+      "asserts": 25
     },
     "templates.test.ts": {
       "cases": 2,

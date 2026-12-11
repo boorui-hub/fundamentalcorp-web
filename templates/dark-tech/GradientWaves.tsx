@@ -157,7 +157,7 @@ void main() {
 
 export default function GradientWaves({
   horizonColor = '#061A3D',
-  waveColor = '#E60012',
+  waveColor = '#0066FF',
   crestColor = '#FF6B7A',
   speed = 0.25,
   amplitude = 2.4,

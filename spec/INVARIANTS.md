@@ -22,7 +22,7 @@
 
 ## 四、构建产物边界
 
-9. `[自动]` 四套模板必须各自存在源样式 `templates/<id>/styles.css`；样式改动只允许改源文件。
+9. `[自动]` 五套模板必须各自存在源样式 `templates/<id>/styles.css`；样式改动只允许改源文件。
 10. `[自动]` `public/templates/*/style.css` 是 `npm run templates:build` 的产物，不得手工编辑。
 11. `[人工]` `payload-types.ts` 只能由 `npm run payload -- generate:types` 生成。
 

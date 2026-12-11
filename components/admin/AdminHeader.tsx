@@ -19,7 +19,7 @@ export function AdminHeader(){
   return ()=>window.removeEventListener('resize',closeOnNarrowScreen)
  },[hydrated,navOpen,setNavOpen,setPreference])
  return <header className="ic-admin-topbar">
-  <Link className="ic-admin-topbar__brand" href="/admin" aria-label="IC 芯存工作台首页"><span className="ic-admin-topbar__mark"><Cpu size={22} aria-hidden="true"/></span><span>芯存工作台</span></Link>
+  <Link className="ic-admin-topbar__brand" href="/admin" aria-label="Fundamental 工作台首页"><span className="ic-admin-topbar__mark"><Cpu size={22} aria-hidden="true"/></span><span>Fundamental 工作台</span></Link>
   <span className="ic-admin-topbar__section">销售与内容管理</span>
   <nav aria-label="后台快捷入口"><Link href="/admin">概览</Link><Link href="/admin/pipeline">销售管道</Link><Link href="/admin/globals/site-builder">模板与设计</Link><Link href="/" target="_blank" rel="noopener noreferrer">访问官网 ↗</Link></nav>
   <button type="button" className="ic-admin-nav-toggle" aria-expanded={navOpen} aria-label={navOpen?'收起导航':'打开导航'} onClick={()=>setNavOpen(!navOpen)}><Menu size={20}/></button>

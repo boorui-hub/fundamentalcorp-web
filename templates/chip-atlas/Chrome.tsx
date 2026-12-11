@@ -93,7 +93,7 @@ interface NavItemDef {
 }
 
 export function Header({
-  brand='芯存科技',
+  brand='Fundamental',
   navigation:menuItems,
   catalogMenu
 }:{
@@ -102,7 +102,7 @@ export function Header({
   catalogMenu?:CatalogMenuData
 }){
   const {t, locale} = useI18n()
-  const displayBrand = locale === 'zh' ? (brand || '芯存科技') : 'IC Storage'
+  const displayBrand = locale === 'zh' ? (brand || 'Fundamental') : 'Fundamental'
   const [open,setOpen]=useState(false)
   const [search,setSearch]=useState(false)
   const [scrolled,setScrolled]=useState(false)
@@ -237,14 +237,14 @@ export function Header({
             icon: DownloadCloud
           },
           {
-            title: '免费样品申请',
+            title: '样品申请',
             titleEn: 'Sample Request',
             titleVi: 'Đăng ký nhận mẫu',
-            subtitle: '48小时内技术团队审核并发放工程样片',
-            subtitleEn: 'Fast 48h Engineering Sample Review',
-            subtitleVi: 'Đánh giá kỹ thuật và gửi mẫu trong 48h',
+            subtitle: '按项目需求协调样品与规格资料',
+            subtitleEn: 'Samples and specifications coordinated per project',
+            subtitleVi: 'Mẫu và tài liệu thông số theo yêu cầu dự án',
             href: '/inquiry?topic=sample',
-            badge: '快速响应',
+            badge: '按项目协调',
             icon: Sparkles
           }
         ]
@@ -288,7 +288,7 @@ export function Header({
         { title: '常见问题与 FAQ', titleEn: 'Procurement FAQ', subtitle: '起订量 MOQ、样品申请、交期与原厂质保问答', subtitleEn: 'MOQ, Samples, Lead Times & Warranty', href: '/#faq', stageId: 'faq' }
       ],
       quickLink: {
-        label: '了解芯存工程与全流程验证体系',
+        label: '了解 Fundamental 工程与全流程验证体系',
         labelEn: 'Explore Our Engineering Methodology',
         labelVi: 'Tìm hiểu quy trình kiểm thử kỹ thuật',
         href: '/#process',
@@ -303,9 +303,9 @@ export function Header({
       href: '/about',
       type: 'dropdown',
       dropdownItems: [
-        { title: '公司简介', titleEn: 'Company Overview', subtitle: '专注高可靠嵌入式存储的创新研发与技术沉淀', subtitleEn: 'Mission, Milestones & Engineering Focus', href: '/about' },
-        { title: '品牌与合作伙伴', titleEn: 'Partners & Ecosystem', subtitle: '携手全球主流主控厂商与工业链生态伙伴', subtitleEn: 'Tier-1 Silicon & Ecosystem Partners', href: '/about' },
-        { title: '供应链与交付能力', titleEn: 'Supply Chain & Delivery', subtitle: '严选晶圆代工与封测伙伴，保障稳定长期供货', subtitleEn: 'Resilient Sourcing & Rapid Delivery', href: '/about' },
+        { title: '公司简介', titleEn: 'Company Overview', subtitle: '香港平台 + 深圳供应链，专注嵌入式存储分销与技术支持', subtitleEn: 'Hong Kong platform, Shenzhen supply chain, embedded storage distribution', href: '/about' },
+        { title: '品牌与合作伙伴', titleEn: 'Partners & Channels', subtitle: '对接品牌与渠道资源，服务电子制造商与方案公司', subtitleEn: 'Brand and channel resources for manufacturers and design houses', href: '/about' },
+        { title: '供应链与交付能力', titleEn: 'Supply Chain & Delivery', subtitle: '现货采购、库存调拨与配送按订单要求安排', subtitleEn: 'Spot purchasing, stock transfers and delivery per order', href: '/about' },
         { title: '质量管理', titleEn: 'Quality Management', subtitle: '可靠性与质量验证方法的公开说明', subtitleEn: 'How we document reliability validation', href: '/about' },
         { title: '联系方式', titleEn: 'Contact', subtitle: '技术咨询与询盘入口', subtitleEn: 'Engineering support and inquiry channel', href: '/#cta', stageId: 'cta' }
       ],
@@ -493,7 +493,7 @@ export function Header({
       : [
           { name: '交互式产品选型矩阵 ↗', href: '/#products', stageId: 'products' },
           { name: '官方产品规格书 (Datasheets) ↗', href: '/products' },
-          { name: '免费工程样品申请 ↗', href: '/inquiry?topic=sample' },
+          { name: '工程样品申请 ↗', href: '/inquiry?topic=sample' },
           { name: '芯片引脚定义与封装图纸 ↗', href: '/products' }
         ]
 
@@ -698,7 +698,7 @@ export function Header({
     if (locale === 'en') {
       return {
         col1: [
-          { name: 'About IC Storage', href: '/about' },
+          { name: 'About Fundamental', href: '/about' },
           { name: 'Automotive & Industrial Innovation', href: '/about' },
           { name: 'Executive & Quality Research', href: '/about' },
           { name: 'Developer & Industry Events', href: '/about' },
@@ -723,7 +723,7 @@ export function Header({
     if (locale === 'vi') {
       return {
         col1: [
-          { name: 'Về IC Storage', href: '/about' },
+          { name: 'Về Fundamental', href: '/about' },
           { name: 'Đổi mới lưu trữ ô tô & công nghiệp', href: '/about' },
           { name: 'Lãnh đạo & Nghiên cứu chất lượng', href: '/about' },
           { name: 'Sự kiện ngành & Dành cho nhà phát triển', href: '/about' },
@@ -755,17 +755,17 @@ export function Header({
       ],
       col2: [
         { name: '我们的研发领导人', href: '/about' },
-        { name: '芯存历史与里程碑', href: '/about' },
+        { name: 'Fundamental 历史与里程碑', href: '/about' },
         { name: '可持续性与环境承诺', href: '/about' },
         { name: '博客与技术文章', href: '/blog' },
-        { name: '全球交付与影响力', href: '/about' }
+        { name: '供应网络', href: '/about' }
       ],
       col3Title: '资源中心',
       col3: [
         { name: '客户评价与认可', href: '/about' },
         { name: '行业案例研究', href: '/applications' },
         { name: '核心技术白皮书', href: '/blog' },
-        { name: '芯存科技博客', href: '/blog' }
+        { name: 'Fundamental 博客', href: '/blog' }
       ]
     }
   }
@@ -886,7 +886,7 @@ export function Header({
           className="flex items-center gap-2.5 group focus:outline-none shrink-0"
           aria-label={`${displayBrand} 首页`}
         >
-          <span className="flex items-center justify-center font-black text-sm tracking-tight bg-[#E60012] text-white px-2 py-0.5 rounded shadow-sm group-hover:scale-105 transition-transform duration-200">
+          <span className="flex items-center justify-center font-black text-sm tracking-tight bg-[#0066FF] text-white px-2 py-0.5 rounded shadow-sm group-hover:scale-105 transition-transform duration-200">
             IC
           </span>
           <span className="flex flex-col">
@@ -1249,7 +1249,7 @@ export function Header({
       {search && (
         <div className="w-full bg-black/98 border-b border-white/15 py-8 px-6 sm:px-12 animate-in fade-in duration-150">
           <form id="ts-site-search" role="search" action="/products" className="max-w-3xl mx-auto">
-            <div className="flex items-center gap-3 border-b-2 border-white/30 focus-within:border-[#E60012] py-2 transition-colors">
+            <div className="flex items-center gap-3 border-b-2 border-white/30 focus-within:border-[#0066FF] py-2 transition-colors">
               <Search size={22} className="text-white/50" />
               <input
                 id="nav-product-search"
@@ -1260,7 +1260,7 @@ export function Header({
               />
               <button
                 type="submit"
-                className="text-xs uppercase font-bold tracking-wider px-4 py-1.5 rounded bg-[#E60012] hover:bg-[#CC0010] text-white transition-colors"
+                className="text-xs uppercase font-bold tracking-wider px-4 py-1.5 rounded bg-[#0066FF] hover:bg-[#0052CC] text-white transition-colors"
               >
                 {t('nav.search_btn', '搜索')}
               </button>
@@ -1272,7 +1272,7 @@ export function Header({
                   key={tag}
                   href={`/products?q=${encodeURIComponent(tag)}`}
                   onClick={() => setSearch(false)}
-                  className="text-white/70 hover:text-[#E60012] underline decoration-white/20 transition-colors"
+                  className="text-white/70 hover:text-[#0066FF] underline decoration-white/20 transition-colors"
                 >
                   {tag}
                 </Link>
@@ -1314,12 +1314,12 @@ export function Header({
                   <button
                     type="button"
                     onClick={() => setMobileExpanded(isExpanded ? null : item.id)}
-                    className="w-full flex items-center justify-between py-2.5 text-left text-sm font-medium text-white/90 hover:text-[#E60012] transition-colors"
+                    className="w-full flex items-center justify-between py-2.5 text-left text-sm font-medium text-white/90 hover:text-[#0066FF] transition-colors"
                   >
                     <span>{resolveNavLabel(item)}</span>
                     <ChevronDown
                       size={16}
-                      className={`text-white/40 transition-transform duration-200 ${isExpanded ? 'rotate-180 text-[#E60012]' : ''}`}
+                      className={`text-white/40 transition-transform duration-200 ${isExpanded ? 'rotate-180 text-[#0066FF]' : ''}`}
                     />
                   </button>
 
@@ -1329,21 +1329,21 @@ export function Header({
                         const pData = getMegaProductsData()
                         return (
                           <>
-                            <div className="text-[11px] font-bold text-[#E60012] uppercase">{pData.col1Title}</div>
+                            <div className="text-[11px] font-bold text-[#0066FF] uppercase">{pData.col1Title}</div>
                             {pData.col1Items.map((sub) => (
-                              <Link key={sub.name} href={sub.href} onClick={(e) => handleLinkClick(e, sub.href)} className="block py-1 hover:text-[#E60012]">
+                              <Link key={sub.name} href={sub.href} onClick={(e) => handleLinkClick(e, sub.href)} className="block py-1 hover:text-[#0066FF]">
                                 {sub.name}
                               </Link>
                             ))}
-                            <div className="text-[11px] font-bold text-[#E60012] uppercase pt-2">{pData.col2Title}</div>
+                            <div className="text-[11px] font-bold text-[#0066FF] uppercase pt-2">{pData.col2Title}</div>
                             {pData.col2Items.map((sub) => (
-                              <Link key={sub.name} href={sub.href} onClick={(e) => handleLinkClick(e, sub.href)} className="block py-1 hover:text-[#E60012]">
+                              <Link key={sub.name} href={sub.href} onClick={(e) => handleLinkClick(e, sub.href)} className="block py-1 hover:text-[#0066FF]">
                                 {sub.name}
                               </Link>
                             ))}
-                            <div className="text-[11px] font-bold text-[#E60012] uppercase pt-2">{pData.col4Title}</div>
+                            <div className="text-[11px] font-bold text-[#0066FF] uppercase pt-2">{pData.col4Title}</div>
                             {pData.col4Items.map((sub) => (
-                              <Link key={sub.name} href={sub.href} onClick={(e) => handleLinkClick(e, sub.href, sub.stageId)} className="block py-1 text-[#E60012]">
+                              <Link key={sub.name} href={sub.href} onClick={(e) => handleLinkClick(e, sub.href, sub.stageId)} className="block py-1 text-[#0066FF]">
                                 {sub.name}
                               </Link>
                             ))}
@@ -1358,7 +1358,7 @@ export function Header({
                               key={sub.title}
                               href={sub.href}
                               onClick={(e) => handleLinkClick(e, sub.href, sub.stageId)}
-                              className="block py-1 hover:text-[#E60012] transition-colors"
+                              className="block py-1 hover:text-[#0066FF] transition-colors"
                             >
                               <div className="text-white/90 font-medium">{displayTitle}</div>
                               {displaySubtitle && <div className="text-[10.5px] text-white/40 mt-0.5">{displaySubtitle}</div>}
@@ -1376,7 +1376,7 @@ export function Header({
               <Link
                 href={isHome ? '/#cta' : '/inquiry'}
                 onClick={(e) => handleLinkClick(e, '/#cta', 'cta')}
-                className="w-full flex items-center justify-center gap-2 h-11 rounded-lg bg-[#E60012] hover:bg-[#CC0010] text-white font-medium text-sm transition-all"
+                className="w-full flex items-center justify-center gap-2 h-11 rounded-lg bg-[#0066FF] hover:bg-[#0052CC] text-white font-medium text-sm transition-all"
               >
                 <span>{locale === 'en' ? 'Contact FAE' : locale === 'vi' ? 'Liên hệ FAE' : t('nav.contact', '联系工程师')}</span>
                 <ArrowUpRight size={16} />
@@ -1390,7 +1390,7 @@ export function Header({
 }
 
 export function Footer({
-  brand='芯存科技',
+  brand='Fundamental',
   tagline='面向智能汽车、工业控制与智能终端的高可靠嵌入式存储架构。',
   email,
   phone,
@@ -1407,7 +1407,7 @@ export function Footer({
   ctaBanner?:React.ReactNode
 }){
   const {t, locale} = useI18n()
-  const displayBrand = locale === 'zh' ? (brand || '芯存科技') : 'IC Storage'
+  const displayBrand = locale === 'zh' ? (brand || 'Fundamental') : 'Fundamental'
   const displayTagline = locale === 'zh' ? (tagline || t('footer.tagline')) : t('footer.tagline')
   const videoRef = useRef<HTMLVideoElement>(null)
 
@@ -1458,7 +1458,7 @@ export function Footer({
     /* 深色大气页脚：地球仪动态背景 + 海军蓝渐变兜底 + 品牌红顶线 */
     <footer className={`ts-site-footer relative bg-gradient-to-br from-[#0A1F44] via-[#0A1F44] to-[#061A3D] text-white overflow-hidden ${compact ? 'w-full h-full flex flex-col justify-between items-center' : ''}`}>
       {/* 品牌红顶线 */}
-      <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#E60012] via-[#E60012]/40 to-transparent" aria-hidden="true"/>
+      <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0066FF] via-[#0066FF]/40 to-transparent" aria-hidden="true"/>
 
       {/* 地球仪视频背景（静音循环；加载失败时退回海军蓝渐变兜底） */}
       <video
@@ -1516,7 +1516,7 @@ export function Footer({
             {/* 品牌与资质区 */}
             <div className="col-span-2 lg:col-span-3">
               <div className="flex items-center gap-3 mb-3">
-                <span className="flex items-center justify-center font-black text-base w-10 h-10 rounded-full bg-[#E60012] text-white shadow-lg shadow-red-500/30 flex-shrink-0">
+                <span className="flex items-center justify-center font-black text-base w-10 h-10 rounded-full bg-[#0066FF] text-white shadow-lg shadow-blue-500/30 flex-shrink-0">
                   IC
                 </span>
                 <div>
@@ -1533,7 +1533,7 @@ export function Footer({
               <div className="inline-flex items-center gap-3.5 px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 mb-4 whitespace-nowrap">
                 <div>
                   <div className="text-[10px] text-white/40 uppercase tracking-wider whitespace-nowrap">{t('footer.spec_label')}</div>
-                  <div className="text-xs font-bold text-[#E60012] tracking-wide whitespace-nowrap">JEDEC JESD84-B51 / JESD220</div>
+                  <div className="text-xs font-bold text-[#0066FF] tracking-wide whitespace-nowrap">JEDEC JESD84-B51 / JESD220</div>
                 </div>
                 <div className="h-6 w-px bg-white/10"/>
                 <div>
@@ -1546,7 +1546,7 @@ export function Footer({
             {/* 导航列 1：产品中心 */}
             <div className="col-span-1 lg:col-span-2">
               <h4 className="flex items-center gap-2 text-[13px] lg:text-sm font-semibold tracking-wider text-white mb-3">
-                <span className="inline-block h-3.5 w-[3px] rounded-full bg-[#E60012]" aria-hidden="true"/>
+                <span className="inline-block h-3.5 w-[3px] rounded-full bg-[#0066FF]" aria-hidden="true"/>
                 {t('footer.col_products', '产品矩阵')}
               </h4>
               <ul className="space-y-2.5 text-xs sm:text-[13px] text-white/60">
@@ -1561,7 +1561,7 @@ export function Footer({
             {/* 导航列 2：行业解决方案 */}
             <div className="col-span-1 lg:col-span-2">
               <h4 className="flex items-center gap-2 text-[13px] lg:text-sm font-semibold tracking-wider text-white mb-3">
-                <span className="inline-block h-3.5 w-[3px] rounded-full bg-[#E60012]" aria-hidden="true"/>
+                <span className="inline-block h-3.5 w-[3px] rounded-full bg-[#0066FF]" aria-hidden="true"/>
                 {t('footer.col_solutions', '行业方案')}
               </h4>
               <ul className="space-y-2.5 text-xs sm:text-[13px] text-white/60">
@@ -1576,7 +1576,7 @@ export function Footer({
             {/* 导航列 3：技术支持（规格书下载 + 工程师服务入口） */}
             <div className="col-span-1 lg:col-span-2">
               <h4 className="flex items-center gap-2 text-[13px] lg:text-sm font-semibold tracking-wider text-white mb-3">
-                <span className="inline-block h-3.5 w-[3px] rounded-full bg-[#E60012]" aria-hidden="true"/>
+                <span className="inline-block h-3.5 w-[3px] rounded-full bg-[#0066FF]" aria-hidden="true"/>
                 {t('footer.col_support', '技术支持')}
               </h4>
               {compact ? (
@@ -1612,21 +1612,21 @@ export function Footer({
             {/* 导航列 4：订阅资讯 */}
             <div className="col-span-2 lg:col-span-3">
               <h4 className="flex items-center gap-2 text-[13px] lg:text-sm font-semibold tracking-wider text-white mb-3">
-                <span className="inline-block h-3.5 w-[3px] rounded-full bg-[#E60012]" aria-hidden="true"/>
+                <span className="inline-block h-3.5 w-[3px] rounded-full bg-[#0066FF]" aria-hidden="true"/>
                 {t('footer.sub_title', '订阅资讯')}
               </h4>
               <p className="text-xs sm:text-[13px] text-white/60 leading-relaxed mb-3">
-                {t('footer.sub_desc', '欢迎订阅芯存科技产品与技术资讯，获取最新的选型指南与白皮书。')}
+                {t('footer.sub_desc', '欢迎订阅 Fundamental 产品与技术资讯，获取最新的选型指南与白皮书。')}
               </p>
               <div className="space-y-2">
                 <input
                   type="email"
                   placeholder={t('footer.email_ph', '请输入您的邮箱 *')}
-                  className="w-full h-9 text-xs px-3 rounded-md border border-white/15 bg-white/[0.08] text-white placeholder-white/40 focus:outline-none focus:ring-1 focus:ring-[#E60012] transition-all"
+                  className="w-full h-9 text-xs px-3 rounded-md border border-white/15 bg-white/[0.08] text-white placeholder-white/40 focus:outline-none focus:ring-1 focus:ring-[#0066FF] transition-all"
                 />
                 <Link
                   href="/inquiry"
-                  className="w-full h-9 text-xs bg-[#E60012] hover:bg-[#CC0010] text-white font-medium rounded-md flex items-center justify-center transition-colors shadow-lg shadow-red-500/25 active:scale-[0.99]"
+                  className="w-full h-9 text-xs bg-[#0066FF] hover:bg-[#0052CC] text-white font-medium rounded-md flex items-center justify-center transition-colors shadow-lg shadow-blue-500/25 active:scale-[0.99]"
                 >
                   {t('footer.inquiry_btn', '在线选型咨询')}
                 </Link>
@@ -1656,7 +1656,7 @@ export function Footer({
       <div className="relative border-t border-white/10 w-full">
         <div className={`container mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-1 ${compact ? 'py-3 sm:py-3.5' : 'py-5 lg:py-7'}`}>
           <p className="text-[11px] lg:text-xs text-white/40 text-center md:text-left">
-            {t('footer.rights', `Copyright © 2008-${new Date().getFullYear()} ${displayBrand} (IC Storage)`)}
+            {t('footer.rights', `Copyright © 2008-${new Date().getFullYear()} ${displayBrand} (Fundamental)`)}
           </p>
           <div className="flex items-center gap-4 text-[11px] lg:text-xs text-white/40">
             <Link href="/privacy" className="hover:text-white transition-colors">{t('footer.link_privacy')}</Link>
@@ -1705,7 +1705,7 @@ function QuickTools({phone}:{phone?:string|null}){
             type="button"
             onClick={()=>setModal('phone')}
             aria-label={t('tools.phone', '专属顾问电话')}
-            className="group relative h-11 w-11 rounded-full bg-[#E60012] text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all flex items-center justify-center focus:outline-none"
+            className="group relative h-11 w-11 rounded-full bg-[#0066FF] text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all flex items-center justify-center focus:outline-none"
           >
             <span className="hidden lg:block pointer-events-none absolute right-full mr-3 px-2.5 py-1 rounded-md bg-gray-900 text-white text-[11px] font-medium opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-md">
               {t('tools.phone', '专属顾问电话')}
@@ -1720,7 +1720,7 @@ function QuickTools({phone}:{phone?:string|null}){
             type="button"
             onClick={()=>window.scrollTo({top:0,behavior:'smooth'})}
             aria-label={t('tools.top', '回到顶部')}
-            className="group relative h-11 w-11 rounded-full bg-white border border-gray-200 text-gray-700 shadow-md hover:border-[#E60012] hover:text-[#E60012] hover:scale-105 transition-all flex items-center justify-center focus:outline-none"
+            className="group relative h-11 w-11 rounded-full bg-white border border-gray-200 text-gray-700 shadow-md hover:border-[#0066FF] hover:text-[#0066FF] hover:scale-105 transition-all flex items-center justify-center focus:outline-none"
           >
             <span className="hidden lg:block pointer-events-none absolute right-full mr-3 px-2.5 py-1 rounded-md bg-gray-900 text-white text-[11px] font-medium opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-md">
               {t('tools.top', '回到顶部')}
@@ -1742,20 +1742,20 @@ function QuickTools({phone}:{phone?:string|null}){
             >
               <X size={18}/>
             </button>
-            <div className="inline-flex items-center justify-center h-12 w-12 rounded-full bg-red-50 text-[#E60012] mb-3">
+            <div className="inline-flex items-center justify-center h-12 w-12 rounded-full bg-blue-50 text-[#0066FF] mb-3">
               <Phone size={24}/>
             </div>
             <h4 className="text-lg font-bold text-gray-900 mb-1">{t('tools.phone_title')}</h4>
             <p className="text-xs text-gray-500 mb-5">{t('tools.phone_desc')}</p>
             <div className="py-3 px-4 bg-gray-50 rounded-xl border border-gray-200 mb-5">
               <span className="text-xs text-gray-400 block mb-1">{t('tools.phone_hotline')}</span>
-              <a href={`tel:${phone}`} className="text-xl sm:text-2xl font-bold text-[#07182D] hover:text-[#E60012] tracking-tight">
+              <a href={`tel:${phone}`} className="text-xl sm:text-2xl font-bold text-[#07182D] hover:text-[#0066FF] tracking-tight">
                 {phone}
               </a>
             </div>
             <a
               href={`tel:${phone}`}
-              className="w-full flex items-center justify-center gap-2 h-11 rounded-full bg-[#E60012] hover:bg-[#CC0010] text-white font-semibold text-sm shadow-md shadow-red-500/25 transition-all"
+              className="w-full flex items-center justify-center gap-2 h-11 rounded-full bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold text-sm shadow-md shadow-blue-500/25 transition-all"
             >
               <Phone size={16}/>
               <span>{t('tools.phone_call')}</span>

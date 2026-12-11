@@ -28,15 +28,15 @@ export default function LanguageSwitcher({className = '', variant = 'light'}: {c
         onClick={() => setOpen(!open)}
         className={
           isDark
-            ? "flex items-center gap-1.5 py-1.5 text-sm font-medium text-white/90 hover:text-[#E60012] transition-colors focus:outline-none group"
-            : "h-9 px-2.5 sm:px-3 rounded-full bg-white/80 hover:bg-white text-gray-700 hover:text-[#E60012] border border-gray-200/80 shadow-sm backdrop-blur-md flex items-center gap-1.5 text-xs font-semibold transition-all focus:outline-none"
+            ? "flex items-center gap-1.5 py-1.5 text-sm font-medium text-white/90 hover:text-[#0066FF] transition-colors focus:outline-none group"
+            : "h-9 px-2.5 sm:px-3 rounded-full bg-white/80 hover:bg-white text-gray-700 hover:text-[#0066FF] border border-gray-200/80 shadow-sm backdrop-blur-md flex items-center gap-1.5 text-xs font-semibold transition-all focus:outline-none"
         }
         aria-label="选择语言 / Select Language"
         aria-expanded={open}
       >
-        <Globe size={16} className={isDark ? "text-white/80 group-hover:text-[#E60012] transition-colors" : "text-[#E60012]"} />
+        <Globe size={16} className={isDark ? "text-white/80 group-hover:text-[#0066FF] transition-colors" : "text-[#0066FF]"} />
         <span className={isDark ? "text-[13.5px] font-medium uppercase" : "text-[12px]"}>{currentMeta.code}</span>
-        <ChevronDown size={13} className={`transition-transform duration-200 ${isDark ? 'text-white/60 group-hover:text-[#E60012]' : 'text-gray-400'} ${open ? 'rotate-180' : ''}`} />
+        <ChevronDown size={13} className={`transition-transform duration-200 ${isDark ? 'text-white/60 group-hover:text-[#0066FF]' : 'text-gray-400'} ${open ? 'rotate-180' : ''}`} />
       </button>
 
       {open && (
@@ -61,8 +61,8 @@ export default function LanguageSwitcher({className = '', variant = 'light'}: {c
                 className={`w-full px-3 py-2 text-left flex items-center justify-between text-xs transition-colors ${
                   isSelected
                     ? isDark
-                      ? 'text-[#E60012] font-bold bg-white/10'
-                      : 'text-[#E60012] font-bold bg-red-50/70'
+                      ? 'text-[#0066FF] font-bold bg-white/10'
+                      : 'text-[#0066FF] font-bold bg-blue-50/70'
                     : isDark
                     ? 'text-white/80 hover:bg-white/10 hover:text-white'
                     : 'text-gray-700 hover:bg-gray-50 hover:text-gray-900'
@@ -72,7 +72,7 @@ export default function LanguageSwitcher({className = '', variant = 'light'}: {c
                   <span>{item.flag}</span>
                   <span>{item.nativeName}</span>
                 </div>
-                {isSelected && <Check size={14} className="text-[#E60012]" />}
+                {isSelected && <Check size={14} className="text-[#0066FF]" />}
               </button>
             )
           })}

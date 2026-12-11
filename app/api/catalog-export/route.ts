@@ -40,7 +40,7 @@ export async function POST(req: Request) {
   const seriesValues = products.map((product) => product.series).filter((value): value is Series => !!value && typeof value === 'object')
   const line = seriesValues[0]
   const columns = columnsOf(line)
-  const origin = publicOrigin() || 'https://www.ic-storage.com'
+  const origin = publicOrigin() || 'https://www.fundamentalcorp.com'
   const now = new Date()
   const dated = `${now.getFullYear()}. ${String(now.getMonth() + 1).padStart(2, '0')}. ${String(now.getDate()).padStart(2, '0')}`
 

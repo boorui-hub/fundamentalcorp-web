@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 780 190" role="img" >
+<title>Fundamental Innovation Limited</title>
+<defs><linearGradient id="brandBlue" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0066FF"/><stop offset="1" stop-color="#00D4FF"/></linearGradient>
+<linearGradient id="brandBlueVertical" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00D4FF"/><stop offset="1" stop-color="#0055E8"/></linearGradient></defs>
+<g transform="translate(0 4) scale(.48 .48)" fill="url(#brandBlue)"><path d="M101 35 C110 27 120 23 134 23 H379 L337 91 C330 103 319 110 303 110 H65 Z"/>
+<path d="M99 128 C108 118 119 113 134 113 H323 L280 181 C273 193 262 201 246 201 H65 Z"/>
+<path d="M64 218 H143 C169 218 181 243 160 264 L64 356 Z"/></g>
+<g fill="#071A3A" font-family="Montserrat,Arial,sans-serif">
+<text x="208" y="88" font-size="43" font-weight="800" letter-spacing="1.0">FUNDAMENTAL</text>
+<text x="210" y="128" font-size="24" font-weight="600" letter-spacing="3.0">INNOVATION LIMITED</text></g>
+</svg>

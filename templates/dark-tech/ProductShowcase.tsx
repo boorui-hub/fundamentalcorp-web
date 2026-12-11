@@ -18,7 +18,7 @@ export default function ProductShowcase({products}:{products:Product[]}){
   if(!product||!copy)return (
     <div className="p-8 text-center text-gray-500">
       {locale === 'zh' ? '产品资料整理中。' : (locale === 'vi' ? 'Đang cập nhật tài liệu sản phẩm.' : 'Product documents are being prepared.')}
-      <Link href="/inquiry" className="text-[#E60012] underline ml-1">
+      <Link href="/inquiry" className="text-[#0066FF] underline ml-1">
         {locale === 'zh' ? '咨询选型' : (locale === 'vi' ? 'Tư vấn sản phẩm' : 'Contact for Inquiries')}
       </Link>
     </div>
@@ -47,7 +47,7 @@ export default function ProductShowcase({products}:{products:Product[]}){
             type="button"
             aria-pressed={c===category}
             onClick={()=>setSelected(c)}
-            className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 ${c===category?'bg-[#E60012] text-white shadow-md shadow-red-500/25':'bg-gray-100 text-gray-600 hover:bg-gray-200/80 hover:text-gray-900'}`}
+            className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 ${c===category?'bg-[#0066FF] text-white shadow-md shadow-blue-500/25':'bg-gray-100 text-gray-600 hover:bg-gray-200/80 hover:text-gray-900'}`}
           >
             <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full ${c===category?'bg-white/20 text-white':'bg-gray-200 text-gray-500'}`}>0{i+1}</span>
             <span>{c}{seriesSuffix}</span>
@@ -70,8 +70,8 @@ export default function ProductShowcase({products}:{products:Product[]}){
 
         {/* 右侧 6 列：技术规格与中科创达风格参数卡 */}
         <div className="lg:col-span-6 flex flex-col justify-center">
-          <div className="inline-flex items-center gap-2 text-xs font-bold text-[#E60012] uppercase tracking-wider mb-2">
-            <span className="h-2 w-2 rounded-full bg-[#E60012]"/>
+          <div className="inline-flex items-center gap-2 text-xs font-bold text-[#0066FF] uppercase tracking-wider mb-2">
+            <span className="h-2 w-2 rounded-full bg-[#0066FF]"/>
             <span>{copy.en}</span>
           </div>
 
@@ -87,7 +87,7 @@ export default function ProductShowcase({products}:{products:Product[]}){
           <div className="grid grid-cols-2 gap-3.5 mb-6">
             <div className="p-3.5 rounded-xl bg-gray-50 border border-gray-100">
               <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-1">
-                <Cpu size={14} className="text-[#E60012]"/>
+                <Cpu size={14} className="text-[#0066FF]"/>
                 <span>{specInterfaceLabel}</span>
               </div>
               <div className="text-sm font-bold text-gray-900">{product.interface||specInterfaceDefault}</div>
@@ -95,7 +95,7 @@ export default function ProductShowcase({products}:{products:Product[]}){
 
             <div className="p-3.5 rounded-xl bg-gray-50 border border-gray-100">
               <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-1">
-                <Layers size={14} className="text-[#E60012]"/>
+                <Layers size={14} className="text-[#0066FF]"/>
                 <span>{specCapacityLabel}</span>
               </div>
               <div className="text-sm font-bold text-gray-900">{product.capacity||specCapacityDefault}</div>
@@ -103,7 +103,7 @@ export default function ProductShowcase({products}:{products:Product[]}){
 
             <div className="p-3.5 rounded-xl bg-gray-50 border border-gray-100">
               <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-1">
-                <Thermometer size={14} className="text-[#E60012]"/>
+                <Thermometer size={14} className="text-[#0066FF]"/>
                 <span>{specTempLabel}</span>
               </div>
               <div className="text-sm font-bold text-gray-900">{product.temperature||'-40°C ~ +105°C'}</div>
@@ -122,7 +122,7 @@ export default function ProductShowcase({products}:{products:Product[]}){
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <Link
               href={`/products?category=${encodeURIComponent(category)}`}
-              className="rounded-full bg-[#E60012] hover:bg-[#CC0010] text-white px-7 py-3 text-xs sm:text-sm font-semibold shadow-md shadow-red-500/20 flex items-center gap-2 transition-all hover:scale-[1.02]"
+              className="rounded-full bg-[#0066FF] hover:bg-[#0052CC] text-white px-7 py-3 text-xs sm:text-sm font-semibold shadow-md shadow-blue-500/20 flex items-center gap-2 transition-all hover:scale-[1.02]"
             >
               <span>{viewAllText}</span>
               <ArrowRight size={15}/>
@@ -130,7 +130,7 @@ export default function ProductShowcase({products}:{products:Product[]}){
 
             <Link
               href="/inquiry"
-              className="text-xs sm:text-sm font-semibold text-[#07182D] hover:text-[#E60012] transition-colors py-2 px-3"
+              className="text-xs sm:text-sm font-semibold text-[#07182D] hover:text-[#0066FF] transition-colors py-2 px-3"
             >
               {applySampleText}
             </Link>

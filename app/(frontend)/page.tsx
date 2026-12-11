@@ -7,8 +7,8 @@ import {getServerLocale,siteMeta} from '@/lib/locale'
 import {siteBuilder} from '@/lib/site-builder'
 
 const DEFAULT_KEYWORDS:Record<'zh'|'en',string>={
-  zh:'嵌入式存储, eMMC 5.1, UFS 3.1, LPDDR4X, LPDDR5, 车规芯片, 工业级闪存, 芯存科技',
-  en:'embedded storage, eMMC 5.1, UFS 3.1, LPDDR4X, LPDDR5, automotive-grade chips, industrial flash, IC Storage',
+  zh:'嵌入式存储, eMMC 5.1, UFS 3.1, LPDDR4X, LPDDR5, 车规芯片, 工业级闪存, Fundamental',
+  en:'embedded storage, eMMC 5.1, UFS 3.1, LPDDR4X, LPDDR5, automotive-grade chips, industrial flash, Fundamental',
 }
 
 /* 首页 SEO：支持后台 SiteBuilder TDK 动态同步注入；canonical 指向根路径；标题带产品关键词并用 absolute 绕开父级模板。 */

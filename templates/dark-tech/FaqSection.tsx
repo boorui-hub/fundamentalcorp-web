@@ -78,7 +78,7 @@ function Timeline({ block }: { block: Extract<FaqBlock, { kind: 'timeline' }> })
   return (
     <div className="rounded-xl border border-slate-800 bg-slate-950/50 p-4">
       <div className="mb-3 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-slate-400">
-        <Activity size={14} className="text-rose-400" aria-hidden="true" />
+        <Activity size={14} className="text-cyan-400" aria-hidden="true" />
         {block.title}
       </div>
       <div className="space-y-2 text-xs">

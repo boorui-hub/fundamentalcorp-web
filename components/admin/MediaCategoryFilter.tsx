@@ -905,7 +905,7 @@ export function MediaCategoryFilter() {
                           type="text"
                           value={formData.copyright}
                           onChange={e => setFormData({ ...formData, copyright: e.target.value })}
-                          placeholder="例如：芯存科技"
+                          placeholder="例如：Fundamental"
                           style={{
                             width: '100%',
                             padding: '8px 10px',

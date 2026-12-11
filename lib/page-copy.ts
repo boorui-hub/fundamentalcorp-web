@@ -1,35 +1,39 @@
 import type {SiteLocale} from './locale'
 
-export type StaticPageKey = 'about' | 'applications' | 'inquiry' | 'blog' | 'privacy' | 'cookie-policy' | 'products' | 'catalog' | 'selection' | 'search' | 'documents'
+export type StaticPageKey = 'about' | 'partnership' | 'applications' | 'inquiry' | 'blog' | 'privacy' | 'cookie-policy' | 'products' | 'catalog' | 'selection' | 'search' | 'documents'
 
 type Copy = {title: string; description: string}
 
 const COPY: Record<StaticPageKey, {zh: Copy; en: Copy; vi?: Copy}> = {
   about: {
-    zh: {title: '关于我们', description: '芯存科技立足深圳，专注电子元器件分销；依托深圳保税区物流中心仓与香港神铭仓双枢纽、全流程数字化品控与全天候 FAE 支持，为中国与亚太客户提供正品保障与高效交付。'},
-    en: {title: 'About Us', description: 'IC Storage is a Shenzhen-based electronic component distributor with bonded-zone and Hong Kong logistics hubs, end-to-end digital quality control, round-the-clock FAE support and genuine in-stock inventory across China and the Asia-Pacific.'},
-    vi: {title: 'Về chúng tôi', description: 'IC Storage là nhà phân phối linh kiện điện tử tại Thâm Quyến, kết hợp kho bảo thuế và kho Hồng Kông, kiểm soát chất lượng số hóa toàn quy trình, hỗ trợ FAE 24/7 và hàng chính hãng có sẵn cho Trung Quốc và châu Á - Thái Bình Dương.'},
+    zh: {title: '关于我们', description: 'FUNDAMENTAL 以香港为业务平台、依托深圳供应链资源的电子元器件分销与供应链服务商，专注 FORESEE 嵌入式存储与 H-FLASN 标准存储，提供选型、样品、批量采购与持续供货支持。'},
+    en: {title: 'About Us', description: 'FUNDAMENTAL INNOVATION LIMITED is a Hong Kong-based electronic component distributor drawing on Shenzhen supply chain resources, focused on FORESEE embedded and H-FLASN standard storage, with selection, sample and volume supply support.'},
+    vi: {title: 'Về chúng tôi', description: 'FUNDAMENTAL INNOVATION LIMITED là nhà phân phối linh kiện điện tử lấy Hồng Kông làm nền tảng, dựa trên chuỗi cung ứng Thâm Quyến, tập trung vào bộ nhớ nhúng FORESEE và bộ nhớ tiêu chuẩn H-FLASN, hỗ trợ chọn linh kiện, mẫu và cung ứng hàng loạt.'},
   },
   applications: {
-    zh: {title: '应用领域', description: 'IC 芯存科技嵌入式存储的应用场景：智能汽车、AR 与扩展现实、工控机、智能平板、智能手表与智能机顶盒，按接口、负载与环境匹配存储方案。'},
-    en: {title: 'Applications', description: 'Embedded storage use cases at IC Storage: smart automotive, AR and XR, industrial PCs, smart tablets, smartwatches and smart set-top boxes — matched by interface, workload and environment.'},
+    zh: {title: '应用领域', description: 'Fundamental 嵌入式存储的应用场景：智能汽车、AR 与扩展现实、工控机、智能平板、智能手表与智能机顶盒，按接口、负载与环境匹配存储方案。'},
+    en: {title: 'Applications', description: 'Embedded storage use cases at Fundamental: smart automotive, AR and XR, industrial PCs, smart tablets, smartwatches and smart set-top boxes — matched by interface, workload and environment.'},
+  },
+  partnership: {
+    zh: {title: '合作模式', description: 'FUNDAMENTAL 面向亚洲市场招募区域分销、电子元器件渠道与项目产业合作伙伴：以香港为业务平台、深圳为供应链基地，共同拓展嵌入式存储与半导体产品市场。'},
+    en: {title: 'Partnership Models', description: 'FUNDAMENTAL partners with regional distributors, component channel traders and project-industry companies across Asia — Hong Kong as the business platform, Shenzhen as the supply-chain base — to grow the embedded storage and semiconductor market together.'},
   },
   inquiry: {
-    zh: {title: '产品咨询与资料申请', description: '申请 IC 芯存科技 eMMC、UFS、SPI NAND 产品样品、规格书与技术资料，提交设备平台、容量与温度等级需求，获取工程师选型建议。'},
-    en: {title: 'Product Inquiry & Document Request', description: 'Request IC Storage eMMC, UFS and SPI NAND samples, datasheets and technical documents; share your device platform, capacity and temperature grade to get selection advice from our engineers.'},
+    zh: {title: '产品咨询与资料申请', description: '申请 Fundamental eMMC、UFS、SPI NAND 产品样品、规格书与技术资料，提交设备平台、容量与温度等级需求，获取工程师选型建议。'},
+    en: {title: 'Product Inquiry & Document Request', description: 'Request Fundamental eMMC, UFS and SPI NAND samples, datasheets and technical documents; share your device platform, capacity and temperature grade to get selection advice from our engineers.'},
   },
   blog: {
-    zh: {title: '博客与技术文章', description: 'IC 芯存科技博客与技术文章：嵌入式存储选型、样品验证与可靠性评估的技术洞察，以及应用笔记与公司动态。'},
-    en: {title: 'Blog & Technical Articles', description: 'IC Storage blog and technical articles: embedded storage selection, sample validation and reliability assessment, plus application notes and company news.'},
+    zh: {title: '博客与技术文章', description: 'Fundamental 博客与技术文章：嵌入式存储选型、样品验证与可靠性评估的技术洞察，以及应用笔记与公司动态。'},
+    en: {title: 'Blog & Technical Articles', description: 'Fundamental blog and technical articles: embedded storage selection, sample validation and reliability assessment, plus application notes and company news.'},
   },
   privacy: {
-    zh: {title: '隐私说明', description: 'IC 芯存科技隐私说明：说明本站收集的信息范围、用途与存储方式，以及 Cookie 与分析数据的使用情况和您的相关权利。'},
-    en: {title: 'Privacy Notice', description: 'IC Storage privacy notice: what information this site collects, how it is used and stored, how cookies and analytics data are handled, and your related rights.'},
+    zh: {title: '隐私说明', description: 'Fundamental 隐私说明：说明本站收集的信息范围、用途与存储方式，以及 Cookie 与分析数据的使用情况和您的相关权利。'},
+    en: {title: 'Privacy Notice', description: 'Fundamental privacy notice: what information this site collects, how it is used and stored, how cookies and analytics data are handled, and your related rights.'},
   },
   'cookie-policy': {
-    zh: {title: 'Cookie 政策', description: 'IC 芯存科技 Cookie 政策：本站在浏览器里存了哪两条记录、什么时候才会加载 Google 的脚本、四项同意开关分别控制什么，以及如何随时改回你的选择。'},
-    en: {title: 'Cookie Policy', description: 'IC Storage cookie policy: the two records this site keeps in your browser, when Google scripts are allowed to load, what each of the four consent switches controls, and how to change your choice.'},
-    vi: {title: 'Chính sách cookie', description: 'Chính sách cookie của IC Storage: hai bản ghi website lưu trong trình duyệt, khi nào script của Google được tải, bốn công tắc đồng ý kiểm soát điều gì và cách đổi lựa chọn.'},
+    zh: {title: 'Cookie 政策', description: 'Fundamental Cookie 政策：本站在浏览器里存了哪两条记录、什么时候才会加载 Google 的脚本、四项同意开关分别控制什么，以及如何随时改回你的选择。'},
+    en: {title: 'Cookie Policy', description: 'Fundamental cookie policy: the two records this site keeps in your browser, when Google scripts are allowed to load, what each of the four consent switches controls, and how to change your choice.'},
+    vi: {title: 'Chính sách cookie', description: 'Chính sách cookie của Fundamental: hai bản ghi website lưu trong trình duyệt, khi nào script của Google được tải, bốn công tắc đồng ý kiểm soát điều gì và cách đổi lựa chọn.'},
   },
   products: {
     zh: {title: '产品中心', description: '浏览 FORESEE eMMC、UFS、LPDDR 与 ePOP 产品系列，按系列查看官方参数、应用领域与兼容平台，并进入完整参数选型表。'},
@@ -45,8 +49,8 @@ const COPY: Record<StaticPageKey, {zh: Copy; en: Copy; vi?: Copy}> = {
     vi: {title: 'Trung tâm tuyển chọn kỹ sư', description: 'Tra cứu mã FORESEE, Samsung, Kioxia, Micron, SK hynix và các hãng khác với thông số dung lượng, giao tiếp, nhiệt độ, đóng gói đã xác minh; gửi mã chưa có, tải Datasheet hoặc yêu cầu FAE.'},
   },
   search: {
-    zh: {title: '站内搜索', description: '在芯存科技站内搜索存储型号、产品系列、应用场景与技术文章：按接口、容量、温度等级或设备场景检索参数与资料。'},
-    en: {title: 'Site Search', description: 'Search IC Storage for memory models, product series, application scenarios and technical articles by interface, capacity, temperature grade or device use case.'},
+    zh: {title: '站内搜索', description: '在 Fundamental 站内搜索存储型号、产品系列、应用场景与技术文章：按接口、容量、温度等级或设备场景检索参数与资料。'},
+    en: {title: 'Site Search', description: 'Search Fundamental for memory models, product series, application scenarios and technical articles by interface, capacity, temperature grade or device use case.'},
   },
   documents: {
     zh: {title: '技术资料与规格书下载', description: '下载 FORESEE 官方公开的产品总览、选型指南与系列单页 PDF：按 eMMC、UFS、SPI NAND、LPDDR 等产品线归类，并可向 FAE 索取完整电气参数书。'},

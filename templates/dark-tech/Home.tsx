@@ -160,7 +160,7 @@ export default function Home(props: ComponentProps<TemplatePages['Home']>) {
     hero: (
       <Hero
         settings={settings}
-        brand={locale === 'zh' ? settings.brandName || '芯存科技' : 'IC Storage'}
+        brand={locale === 'zh' ? settings.brandName || 'Fundamental' : 'Fundamental'}
         videoURL={settings.heroVideoURL}
         poster={settings.heroPoster}
       />
@@ -242,7 +242,7 @@ export default function Home(props: ComponentProps<TemplatePages['Home']>) {
                 className="text-indigo-600 hover:text-indigo-700 font-medium flex items-center gap-2 transition-colors whitespace-nowrap group text-sm"
                 href="/about"
               >
-                <span>{t('proc.link', '了解芯存工程与交付能力')}</span>
+                <span>{t('proc.link', '了解 Fundamental 工程与交付能力')}</span>
                 <span className="transform group-hover:translate-x-1 transition-transform">→</span>
               </Link>
             </div>
@@ -323,7 +323,7 @@ export default function Home(props: ComponentProps<TemplatePages['Home']>) {
                       />
                     ) : (
                       <div className="flex h-full items-center justify-center text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400">
-                        IC Storage
+                        Fundamental
                       </div>
                     )}
                   </div>
@@ -379,7 +379,7 @@ export default function Home(props: ComponentProps<TemplatePages['Home']>) {
             </div>
             <Link
               href="/inquiry"
-              className="group inline-flex h-14 shrink-0 items-center justify-between gap-10 rounded-md bg-[#E60012] hover:bg-[#CC0010] px-7 text-base font-semibold text-white transition-colors whitespace-nowrap"
+              className="group inline-flex h-14 shrink-0 items-center justify-between gap-10 rounded-md bg-[#0066FF] hover:bg-[#0052CC] px-7 text-base font-semibold text-white transition-colors whitespace-nowrap"
             >
               <span>{t('home.cta_btn')}</span>
               <ArrowUpRight size={18} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -532,7 +532,7 @@ export default function Home(props: ComponentProps<TemplatePages['Home']>) {
                 {b.title || '获取产品选型支持与样品评估'}
               </h2>
               <p className="text-sm text-gray-400" data-builder-field="text">
-                {b.text || lb.formGoal || '填写您的项目需求，芯存科技 FAE 工程师将在 48 小时内完成规格评估并安排工程样品。'}
+                {b.text || lb.formGoal || '填写您的项目需求，我们按应用平台与项目进度协调规格评估、样品与供货方案。'}
               </p>
             </div>
             <div className="p-8 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-md" data-builder-field="formGoal">
@@ -620,7 +620,7 @@ export default function Home(props: ComponentProps<TemplatePages['Home']>) {
         <Hero
           key={b.id || 'hero'}
           settings={bSettings}
-          brand={locale === 'zh' ? bSettings.brandName || '芯存科技' : 'IC Storage'}
+          brand={locale === 'zh' ? bSettings.brandName || 'Fundamental' : 'Fundamental'}
           videoURL={bSettings.heroVideoURL}
           poster={bSettings.heroPoster}
         />
@@ -758,7 +758,7 @@ export default function Home(props: ComponentProps<TemplatePages['Home']>) {
                     <Link
                       href={b.buttonURL || '/inquiry'}
                       data-builder-field="buttonLabel"
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#E60012] hover:bg-[#CC0010] text-white text-xs font-bold tracking-wide shadow-lg shadow-red-500/20 transition-all hover:scale-105"
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold tracking-wide shadow-lg shadow-blue-500/20 transition-all hover:scale-105"
                     >
                       <span>{b.buttonLabel}</span>
                       <ArrowRight size={14} />

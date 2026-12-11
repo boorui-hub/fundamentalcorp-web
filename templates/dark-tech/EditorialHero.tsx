@@ -7,9 +7,9 @@ import HeroMedia from './HeroMedia'
 import type {Media,SiteSetting} from '@/payload-types'
 import {useI18n} from './i18n'
 
-export default function EditorialHero({brand='芯存科技',videoURL,poster,settings}:{brand?:string;videoURL?:string|null;poster?:number|Media|null;settings?:SiteSetting}){
+export default function EditorialHero({brand='Fundamental',videoURL,poster,settings}:{brand?:string;videoURL?:string|null;poster?:number|Media|null;settings?:SiteSetting}){
   const {t, locale} = useI18n()
-  const displayBrand = locale === 'zh' ? (brand || '芯存科技') : 'IC Storage'
+  const displayBrand = locale === 'zh' ? (brand || 'Fundamental') : 'Fundamental'
   const media=typeof poster==='object'?poster:null
   const video=typeof settings?.heroVideo==='object'?settings.heroVideo:null
   const custom=!!(media?.url||video?.url||videoURL)

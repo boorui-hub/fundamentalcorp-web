@@ -1828,9 +1828,9 @@ export interface SiteSetting {
 export interface ThemeConfig {
   id: number;
   /**
-   * 已安装芯片影像（chip-atlas）、工业影像（dark-tech）、经典品牌与简洁产品模板。切换不复制或重置内容；保存后刷新官网生效。工业影像和经典品牌支持 3D，工业影像首屏媒体在站点设置中配置。旧智能科技版保存在 backups/ui-20260926。
+   * 已安装芯片影像（chip-atlas）、工业影像（dark-tech）、工程选型（kowin）、经典品牌与简洁产品模板。切换不复制或重置内容；保存后刷新官网生效。工业影像和经典品牌支持 3D，工业影像首屏媒体在站点设置中配置。旧智能科技版保存在 backups/ui-20260926。
    */
-  activeTemplate?: ('default' | 'dark-tech' | 'minimal' | 'chip-atlas' | 'automotive') | null;
+  activeTemplate?: ('default' | 'dark-tech' | 'minimal' | 'chip-atlas' | 'kowin' | 'automotive') | null;
   primaryColor?: string | null;
   accentColor?: string | null;
   fontFamily?: ('system' | 'lato') | null;
@@ -2199,7 +2199,7 @@ export interface SiteBuilder {
           }
       )[]
     | null;
-  template?: ('inherit' | 'chip-atlas' | 'dark-tech' | 'default' | 'minimal') | null;
+  template?: ('inherit' | 'chip-atlas' | 'dark-tech' | 'kowin' | 'default' | 'minimal') | null;
   customStyles?: boolean | null;
   styles?: {
     primary?: string | null;

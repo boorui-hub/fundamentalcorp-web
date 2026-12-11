@@ -22,7 +22,7 @@ export default function Product({d,applications=[]}:ComponentProps<TemplatePages
     <h1 className="pro-title">{d.name}</h1>
     {d.modelNumber&&<p className="pro-model-number">{d.modelNumber}</p>}
     <p className="pro-desc">{d.description||d.tagline||'嵌入式存储产品选型资料。'}</p>
-    <div className="pro-red-divider"/>
+    <div className="pro-accent-divider"/>
     <dl className="pro-summary-specs">{summary.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value||t('pd.consult_confirm','请咨询确认')}</dd></div>)}</dl>
     <p className="pro-confirmation-note">具体规格、适配与供货状态，以双方确认的技术资料为准。</p>
     <Link className="pro-cta-btn" href={inquiryUrl}>{t('pd.inquire_now','立即咨询')} <ArrowRight size={16}/></Link>

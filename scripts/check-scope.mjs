@@ -119,7 +119,7 @@ if (!available) {
     if (forbiddenExact.includes(n)) violations.push(`${n} 属于禁止手工修改范围`)
     if (protectedPrefixes.some((p) => n.startsWith(p))) violations.push(`${n} 位于受保护目录，不应出现在变更中`)
     if (generatedPrefixes.some((p) => n.startsWith(p))) {
-      const match = n.match(/^public\/templates\/(default|minimal|dark-tech|chip-atlas)\/style\.css$/)
+      const match = n.match(/^public\/templates\/(default|minimal|dark-tech|chip-atlas|kowin)\/style\.css$/)
       if (!match) {
         violations.push(`${n} 是构建产物，不得手工编辑；请改 templates/*/styles.css 后运行 npm run templates:build`)
         continue

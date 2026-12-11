@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {filterProducts,normalizeProductQuery,normalizePage,productFacets,comparisonSpecColumns,paginateRows} from '../lib/product-catalog'
-import {validHeroVideo} from '../lib/hero-media'
+import {validHeroVideo,versionedHeroAsset} from '../lib/hero-media'
 import type {Product,Series} from '../payload-types'
 const products=[{id:1,name:'A',category:'eMMC',capacity:'32GB',temperature:'-40–85',applications:['industrial']},{id:2,name:'B',category:'UFS',capacity:'128GB',interface:'UFS 3.1',applications:['consumer']},{id:3,name:'C',category:'eMMC',capacity:'32GB'}] as Product[]
 test('catalog page is a bounded integer for malformed URL values',()=>{
@@ -22,6 +22,12 @@ test('catalog combines scene and parameter filters without inventing application
 test('hero video accepts local or HTTPS MP4 only, with no credentials or executable URLs',()=>{
  for(const v of ['',undefined,'/videos/hero.mp4','https://cdn.example.com/hero.mp4?version=1'])assert.equal(validHeroVideo(v),true)
  for(const v of ['javascript:alert(1)','//example.com/hero.mp4','/../hero.mp4','http://example.com/video.mp4','https://a:b@example.com/hero.mp4','https://example.com/hero.html'])assert.equal(validHeroVideo(v),false)
+})
+test('hero assets use one cache-busting version and preserve existing query parameters',()=>{
+ assert.equal(versionedHeroAsset('/api/media/file/hero.jpg','20261209-1'),'/api/media/file/hero.jpg?v=20261209-1')
+ assert.equal(versionedHeroAsset('/api/media/file/hero.jpg?download=1','20261209-1'),'/api/media/file/hero.jpg?download=1&v=20261209-1')
+ assert.equal(versionedHeroAsset('/api/media/file/hero.jpg?v=old','20261209-1'),'/api/media/file/hero.jpg?v=old')
+ assert.equal(versionedHeroAsset('/api/media/file/hero.jpg?x=1&v=old','20261209-1'),'/api/media/file/hero.jpg?x=1&v=old')
 })
 test('comparison columns are the ordered union of every selected series',()=>{
  const compared=[

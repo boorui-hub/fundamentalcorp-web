@@ -22,3 +22,17 @@ docs/verification/
 
 # 阶段门禁的本地状态（每个任务重新开始，不入库）
 .phase-state.json
+
+# Cloudflare / OpenNext 构建产物与本地部署状态（可由构建重新产出）
+.open-next/
+.wrangler/
+.uploads/
+
+# 本地编辑器与工具配置
+.claude/
+
+# Next 构建的中间目录（重建时自动生成）
+.next.stale-*/
+
+# 设计评审截图（体积大，原始评审记录在 docs/ui-review-*/README 里）
+docs/ui-review-2026-12-03/

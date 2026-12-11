@@ -145,7 +145,7 @@
 }
 
 /* 聚焦态与顶栏面板一致：整条控件换成主红描边。 */
-.search-refine:focus-within { border-color: #e60012; }
+.search-refine:focus-within { border-color: #0066FF; }
 .search-refine-icon { flex-shrink: 0; color: var(--ic-muted); }
 
 .search-refine-input {
@@ -175,15 +175,15 @@
   min-height: 44px;
   padding: 0 26px;
   border-radius: 999px;
-  background: #e60012;
+  background: #0066FF;
   color: #fff;
   font-size: 15px;
   font-weight: 600;
   transition: background .2s;
 }
 
-.search-refine-button:hover { background: #cc0010; }
-.search-refine-button:focus-visible { outline: none; box-shadow: 0 0 0 3px #e6001273; }
+.search-refine-button:hover { background: #0052CC; }
+.search-refine-button:focus-visible { outline: none; box-shadow: 0 0 0 3px #0066FF73; }
 
 .search-terms-hint {
   display: flex;
@@ -357,7 +357,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, #05141cf2, #071a27b3 58%, #071a2766);
+  background: linear-gradient(90deg, #05141ca8, #071a2766 58%, #071a2733);
 }
 
 .applications-banner-copy { max-width: 780px; }
@@ -379,6 +379,8 @@
 
 @media(max-width:760px) {
   .applications-banner { align-items: flex-end; min-height: 0; padding: 34px var(--gutter) 38px; }
+  /* 窄屏下封面图几乎铺满可视区，横向渐变压不住亮部，改成纵向压暗保证标题可读。 */
+  .applications-banner::after { background: linear-gradient(180deg, #05141c9e, #05141ccc 52%, #05141ce0); }
   .applications-banner h1 { font-size: 32px; letter-spacing: 0; }
   .applications-banner p { font-size: 15px; }
   .applications-crumb { margin-bottom: 18px; }

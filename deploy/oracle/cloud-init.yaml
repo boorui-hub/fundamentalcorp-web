@@ -1,0 +1,21 @@
+#cloud-config
+# Oracle Cloud 永久免费实例初始化脚本（Ubuntu 22.04 / 24.04，ARM 或 AMD 均可）
+# 用途：装 Docker、加 2 GB swap（1 GB 小机器也能构建）、拉仓库、准备 .env 占位
+
+package_update: true
+package_upgrade: false
+
+runcmd:
+  - [ bash, -lc, "curl -fsSL https://get.docker.com | sh" ]
+  - [ bash, -lc, "systemctl enable --now docker" ]
+  - [ bash, -lc, "usermod -aG docker ubuntu || true" ]
+
+  # 统一加 2 GB swap：E2.1.Micro 只有 1 GB 内存，没有 swap 会在 next build 时被 OOM 杀掉
+  - [ bash, -lc, "test -f /swapfile || (fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile && grep -q '^/swapfile' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab)" ]
+
+  - [ bash, -lc, "test -d /opt/ic || git clone --depth 1 https://github.com/boorui-hub/fundamentalcorp-web.git /opt/ic" ]
+  - [ bash, -lc, "cp /opt/ic/deploy/oracle/docker-compose.yml /opt/ic/deploy/oracle/Caddyfile /opt/ic/ 2>/dev/null || true" ]
+  - [ bash, -lc, "touch /opt/ic/.env && chmod 600 /opt/ic/.env" ]
+  - [ bash, -lc, "chown -R ubuntu:ubuntu /opt/ic" ]
+
+final_message: "IC 站点环境就绪：填充 /opt/ic/.env 后执行 cd /opt/ic && docker compose up -d --build"

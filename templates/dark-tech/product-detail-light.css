@@ -87,7 +87,7 @@
 }
 
 .pro-thumb-btn.active {
-  border: 2px solid #e60012;
+  border: 2px solid #0066FF;
   background: #ffffff;
 }
 
@@ -113,10 +113,10 @@
   margin: 0 0 24px;
 }
 
-.pro-red-divider {
+.pro-accent-divider {
   width: 48px;
   height: 2px;
-  background-color: #e60012;
+  background-color: #0066FF;
   margin-bottom: 24px;
 }
 
@@ -147,7 +147,7 @@
 
 .pro-adv-list li::before {
   content: "•";
-  color: #e60012;
+  color: #0066FF;
   font-weight: bold;
   position: absolute;
   left: 0;
@@ -159,7 +159,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background-color: #e60012;
+  background-color: #0066FF;
   color: #ffffff !important;
   font-size: 15px;
   font-weight: 600;
@@ -168,11 +168,11 @@
   text-decoration: none;
   align-self: flex-start;
   transition: background-color 0.2s ease, transform 0.1s ease;
-  box-shadow: 0 2px 8px rgba(230, 0, 18, 0.25);
+  box-shadow: 0 2px 8px rgba(0, 102, 255, 0.25);
 }
 
 .pro-cta-btn:hover {
-  background-color: #cc0010;
+  background-color: #0052CC;
   transform: translateY(-1px);
 }
 
@@ -219,7 +219,7 @@ html[data-header-tucked='1'] .pro-section {
 }
 
 .pro-nav-back:hover {
-  color: #e60012;
+  color: #0066FF;
 }
 
 .pro-nav-tabs {
@@ -240,8 +240,8 @@ html[data-header-tucked='1'] .pro-section {
 
 .pro-nav-tabs a:hover,
 .pro-nav-tabs a.active {
-  color: #e60012;
-  border-bottom-color: #e60012;
+  color: #0066FF;
+  border-bottom-color: #0066FF;
 }
 
 @media (max-width: 768px) {
@@ -347,7 +347,7 @@ html[data-header-tucked='1'] .pro-section {
 .pro-feature-card {
   background: #f8fafc;
   border-radius: 8px;
-  border-top: 3px solid #e60012;
+  border-top: 3px solid #0066FF;
   padding: 36px 32px;
   position: relative;
   overflow: hidden;
@@ -416,7 +416,7 @@ html[data-header-tucked='1'] .pro-section {
 
 .pro-app-item:hover {
   transform: translateY(-4px);
-  color: #e60012;
+  color: #0066FF;
 }
 
 .pro-app-icon-circle {
@@ -433,10 +433,10 @@ html[data-header-tucked='1'] .pro-section {
 }
 
 .pro-app-item:hover .pro-app-icon-circle {
-  border-color: #e60012;
-  color: #e60012;
+  border-color: #0066FF;
+  color: #0066FF;
   background: #fff5f5;
-  box-shadow: 0 4px 12px rgba(230, 0, 18, 0.12);
+  box-shadow: 0 4px 12px rgba(0, 102, 255, 0.12);
 }
 
 .pro-app-name {
@@ -473,7 +473,7 @@ html[data-header-tucked='1'] .pro-section {
 
 .pro-download-name svg {
   flex: none;
-  color: #e60012;
+  color: #0066FF;
 }
 
 .pro-download-row small {
@@ -501,8 +501,8 @@ html[data-header-tucked='1'] .pro-section {
 }
 
 .pro-download-btn:hover {
-  background: #e60012;
-  border-color: #e60012;
+  background: #0066FF;
+  border-color: #0066FF;
 }
 
 .pro-download-btn.is-ghost {
@@ -583,11 +583,11 @@ html[data-header-tucked='1'] .pro-section {
   text-align: center;
   margin-top: 24px;
   font-size: 14px;
-  color: #e60012;
+  color: #0066FF;
 }
 
 .pro-platform-contact a {
-  color: #e60012;
+  color: #0066FF;
   font-weight: 600;
   text-decoration: underline;
 }

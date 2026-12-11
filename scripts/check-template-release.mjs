@@ -4,7 +4,7 @@ import path from 'node:path'
 const root=process.cwd()
 const read=file=>fs.readFile(path.join(root,file),'utf8').catch(()=>'')
 const violations=[]
-const ids=['default','minimal','dark-tech','chip-atlas']
+const ids=['default','minimal','dark-tech','chip-atlas','kowin']
 const requiredPages=['Home','Products','Product','Applications','Application','News','Article','Inquiry','About','Privacy']
 const [catalog,registry,build]=await Promise.all([read('templates/catalog.ts'),read('templates/registry.ts'),read('scripts/build-templates.mjs')])
 

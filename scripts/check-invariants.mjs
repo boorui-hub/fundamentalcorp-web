@@ -66,7 +66,7 @@ if (appDir) {
 }
 
 // I4 public/templates 属构建产物，不应被手工编辑：检查是否存在可识别的源文件缺失
-const templateIds = ['default', 'minimal', 'dark-tech', 'chip-atlas']
+const templateIds = ['default', 'minimal', 'dark-tech', 'chip-atlas', 'kowin']
 for (const id of templateIds) {
   const src = path.join(root, 'templates', id, 'styles.css')
   const exists = await fs.stat(src).then(() => true).catch(() => false)

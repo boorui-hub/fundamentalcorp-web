@@ -23,7 +23,7 @@ type Slide={
 }
 
 export default function Hero({
-  brand='芯存科技',
+  brand='Fundamental',
   videoURL,
   poster,
   settings
@@ -251,7 +251,7 @@ export default function Hero({
     <section
       className="ts-hero relative min-h-screen h-screen min-h-[100svh] h-[100svh] bg-gradient-to-br from-[#07182D] via-[#091E38] to-[#040D1A] text-white flex flex-col justify-between overflow-hidden pt-16 sm:pt-20 lg:pt-20"
       aria-roledescription="carousel"
-      aria-label={locale === 'zh' ? 'IC 存储科技首屏' : 'IC Storage Hero'}
+      aria-label={locale === 'zh' ? 'Fundamental 首屏' : 'Fundamental Hero'}
       onKeyDown={onKeyDown}
       onMouseEnter={()=>setInteracting(true)}
       onMouseLeave={()=>setInteracting(false)}
@@ -308,7 +308,7 @@ export default function Hero({
 
         {/* 动态极光氛围呼吸光晕 */}
         <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-blue-500/20 rounded-full blur-[130px] animate-aurora-glow" aria-hidden="true"/>
-        <div className="absolute bottom-1/3 right-1/4 w-[450px] h-[450px] bg-[#E60012]/20 rounded-full blur-[140px] animate-aurora-glow" style={{ animationDelay: '-6s' }} aria-hidden="true"/>
+        <div className="absolute bottom-1/3 right-1/4 w-[450px] h-[450px] bg-[#0066FF]/20 rounded-full blur-[140px] animate-aurora-glow" style={{ animationDelay: '-6s' }} aria-hidden="true"/>
 
         {/* 精密科技微网格 */}
         <div
@@ -366,7 +366,7 @@ export default function Hero({
             <Link
               href={current.ctaHref}
               data-builder-field="buttonLabel"
-              className="rounded-full bg-[#E60012] hover:bg-[#CC0010] text-white px-5 sm:px-8 py-2 sm:py-3.5 font-semibold text-xs sm:text-sm lg:text-base shadow-xl shadow-red-500/25 flex items-center gap-2 transition-all hover:scale-[1.02] focus:outline-none"
+              className="rounded-full bg-[#0066FF] hover:bg-[#0052CC] text-white px-5 sm:px-8 py-2 sm:py-3.5 font-semibold text-xs sm:text-sm lg:text-base shadow-xl shadow-blue-500/25 flex items-center gap-2 transition-all hover:scale-[1.02] focus:outline-none"
             >
               <span>{current.ctaLabel}</span>
               <ArrowRight size={15} />
@@ -459,7 +459,7 @@ export default function Hero({
 
             {/* 视效模糊胶囊 */}
             <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0a1829]/90 border border-white/20 backdrop-blur-md text-xs shadow-lg">
-              <Sliders size={12} className="text-[#E60012] mr-0.5" />
+              <Sliders size={12} className="text-[#0066FF] mr-0.5" />
               <span className="text-[11px] text-white/70 select-none mr-1">{t('hero.blur_label', '视效模糊：')}</span>
               {(['sharp', 'cinematic', 'soft'] as const).map((m) => {
                 const labels = {
@@ -474,12 +474,12 @@ export default function Hero({
                     type="button"
                     onClick={() => setBlurMode(m)}
                     style={{
-                      backgroundColor: isActive ? '#E60012' : 'transparent',
+                      backgroundColor: isActive ? '#0066FF' : 'transparent',
                       color: isActive ? '#ffffff' : 'rgba(255, 255, 255, 0.7)',
                       fontWeight: isActive ? 600 : 400,
                     }}
                     className={`px-2 py-0.5 rounded-full text-[11px] transition-all cursor-pointer ${
-                      isActive ? 'shadow-md shadow-red-600/30 ring-1 ring-red-400/40' : 'hover:text-white hover:bg-white/10'
+                      isActive ? 'shadow-md shadow-blue-600/30 ring-1 ring-cyan-400/40' : 'hover:text-white hover:bg-white/10'
                     }`}
                     aria-pressed={isActive}
                   >
