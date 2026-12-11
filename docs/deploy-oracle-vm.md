@@ -104,20 +104,52 @@ curl -s -o /dev/null -w "api %{http_code}\n"      https://www.fundamentalcorp.co
 
 四个 200 之后，再手动走一遍：产品页提交询盘 → 后台 `Leads` 出现；浏览几页 → 后台 `VisitorsView` 有记录。
 
-## 7. 一个必须先解决的仓库问题
+## 7. 部署当前代码（发布包方式）
 
-本机工作区有 **115 个未提交改动**，而 `origin/master` 是旧状态。VM 上 `git clone` 拿到的是旧代码，与你本地验证过的版本不一致。二选一：
+本机工作区已提交为基线 `53ee32b`（标签 `baseline-2026-12-11`），但 **`public/media/`（54.9 MB，191 个 CMS 图片）在 `.gitignore` 里，不在仓库中**。因此 VM 上直接 `git clone` 会缺图，必须用发布包。
 
-- **推代码**：先在本地提交并 push 到 `master`，再在 VM 上 `git pull && docker compose up -d --build`。
-- **直接传当前工作区**（不碰 Git）：
+本机打包（排除构建产物、依赖、源文件目录）：
 
 ```powershell
-# 本机执行，排除构建产物与依赖
 cd D:\app\IC
-tar --exclude=node_modules --exclude=.next --exclude=.open-next --exclude=.runtime --exclude=.git --exclude=backups -czf ic-src.tgz .
-scp -i .runtime\oracle_ed25519 ic-src.tgz ubuntu@<IP>:/tmp/
-ssh -i .runtime\oracle_ed25519 ubuntu@<IP> "sudo rm -rf /opt/ic/app && sudo mkdir -p /opt/ic/app && sudo tar -xzf /tmp/ic-src.tgz -C /opt/ic/app && sudo chown -R ubuntu:ubuntu /opt/ic/app"
+tar --exclude=node_modules --exclude=".next*" --exclude=.open-next --exclude=.wrangler `
+    --exclude=.runtime --exclude=.git --exclude=backups --exclude=private --exclude=scratch `
+    --exclude=.uploads --exclude=.claude --exclude=docs --exclude=datasheets --exclude=image `
+    --exclude="*.log" -czf .runtime\ic-src.tgz .
 ```
+
+产物约 **119 MB / 918 个条目**，含 `public/media`（193）、`public/images`（44）、`templates`（143）。
+
+推到实例并解包（`deploy/oracle/docker-compose.yml` 的构建上下文是 `./app`，目录名不要改）：
+
+```powershell
+$ip = '<实例公网IP>'
+scp -i .runtime\oracle_ed25519 .runtime\ic-src.tgz ubuntu@${ip}:/tmp/
+ssh -i .runtime\oracle_ed25519 ubuntu@${ip} @'
+sudo mkdir -p /opt/ic/app /opt/ic/uploads/media /opt/ic/uploads/videos
+sudo rm -rf /opt/ic/app/* && sudo tar -xzf /tmp/ic-src.tgz -C /opt/ic/app
+sudo cp /opt/ic/app/deploy/oracle/docker-compose.yml /opt/ic/app/deploy/oracle/Caddyfile /opt/ic/
+sudo chown -R ubuntu:ubuntu /opt/ic
+# Oracle 的 Ubuntu 镜像默认 iptables 只放通 22，必须自己开 80/443
+sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 80 -j ACCEPT
+sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 443 -j ACCEPT
+sudo netfilter-persistent save
+'@
+```
+
+> 注意：`cloud-init.yaml` 里的 `git clone` 会拿到 GitHub 上的旧代码，可以忽略；上面的解包会覆盖 `/opt/ic/app`。
+
+## 7.1 首次上线的验证顺序（不碰主站）
+
+1. **不配域名先起容器**，用 `http://<IP>:8080` 直连验证（compose 里 app 只 `expose`，需临时加一条 `ports: "8080:8080"`，或先只验 `docker compose logs`）。
+2. 记录一份对照基线：首页、`/products`、`/products/catalog`、`/partnership`、`/admin/login`、`/api/products?limit=1` 的状态码与字节数，和线上 Worker 版本逐条比对。
+3. 后台登录 → 上传一张测试图 → 确认文件落在 `/opt/ic/uploads/media` 且前台能显示（这是 Workers 上做不到、搬过去最该拿回的能力）。
+4. 询盘提交一次 → 后台 `Leads` 出现记录。
+5. 以上全过，再把 DNS 指向实例；TTL 提前调到 60 秒。
+
+## 7.2 迁移时一并要做的一处代码改动
+
+`payload.config.ts` 目前按「是否 Cloudflare Worker」和「连接串是否 neon.tech」选择驱动；容器里跑的是 Neon 的 WebSocket 驱动。搬到 VM 后应改成容器内使用原生 `pg` 的 TCP 连接，Payload 的跨表事务才真正成立（这也是搬离 Workers 最主要的收益之一）。这处改动单独提交、单独验证，先确认 `tests/` 里对连接选择有覆盖再动。
 
 ## 8. 日常运维
 
