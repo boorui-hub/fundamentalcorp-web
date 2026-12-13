@@ -1,0 +1,74 @@
+version: 1
+
+repowiki:
+  # documents 留空 = 自动规划页面结构
+  documents: []
+  notes:
+    - text: >-
+        全部 Wiki 页面使用简体中文，面向新加入的工程师与内容运营。每页先回答"在哪改、怎么验证"，
+        再展开实现细节；不要写成营销文案。
+    - text: >-
+        事实来源优先级：AGENTS.md、spec/INVARIANTS.md、spec/DONE.yaml、spec/PHASES.yaml、
+        templates/README.md、README.md 高于 docs/ 下带日期的验收记录。docs/ 记录是历史快照，
+        与代码冲突时以代码为准，并明确指出差异。
+    - text: >-
+        钉住版本：Next.js 15.4.11、Payload 3.89.0、React 19.1.0、PostgreSQL
+        (@payloadcms/db-postgres)、Tailwind v4。本地开发与测试端口固定 3100；
+        README 中出现的 3000/3200 属历史记录，不要当作当前约定。
+    - text: >-
+        数据模型规模以 payload.config.ts 为准：23 个 Collection、3 个 Global
+        (site-settings / theme-config / site-builder)。AGENTS.md 写的"22 个 Collection"已过时，
+        描述时必须标注这一差异。
+    - text: >-
+        前台为五套模板 default / minimal / dark-tech / chip-atlas / kowin，版本见 templates/catalog.ts，
+        只消费 templates/contracts.ts (contractVersion 1)。样式源文件是 templates/*/styles.css，
+        public/templates/*/style.css 是 npm run templates:build 的产物，不得描述为可手工编辑。
+    - text: >-
+        门禁事实：npm run gate 有 6 项 required（tests_pass、typecheck_pass、test_integrity、
+        invariants、template_release、scope），spec/DONE.yaml 是唯一事实来源。测试基线以
+        spec/test-baseline.json 为准（当前 35 文件 / 204 用例 / 634 断言）；
+        AGENTS.md 与 DONE.yaml 正文里的"30 个测试"是旧基线。npm run check 额外列出 [人工] 待确认项。
+    - text: >-
+        禁止项：不得把 leads 的公开写入描述为可直接走公开 REST（只能经 /api/lead，服务端剥离
+        status / bantScore / stageHistory）；不得声称已接入邮件服务或已公网上线；不得编造资质、
+        认证、客户 Logo 或产品参数；示例数据必须标注 products.isSample。
+    - text: >-
+        安全边界：不得写入或引用 .env.local、.runtime/、backups/、private/ 的内容，
+        不得出现密钥、账号、密码、真实客户联系方式。数据库迁移须说明现有开发库由 push 建立、
+        不得直接跑初始迁移，既有实例走 scripts/baseline-migration.ps1。
+    - text: >-
+        多语言：站点内容支持 zh / en / vi（payload.config.ts localization，defaultLocale 'en'，
+        i18n fallbackLanguage 'zh'，界面语言见 lib/locale.ts）。描述时必须区分"内容本地化"与
+        "界面语言"，不要混为一谈。
+
+knowledgecard:
+  notes:
+    - text: >-
+        本轮卡片聚焦三个域，按职责而非目录堆叠划分。产品选型与 SEO 域：lib/product-catalog.ts、
+        lib/part-registry.ts、lib/part-selection.ts、lib/datasheet-specs.ts、lib/foresee-pn.ts、
+        lib/seo.ts、lib/sitemap-entries.ts、lib/llms.ts、lib/open-data.ts、lib/search-shared.ts、
+        lib/site-search.ts、lib/category-chain.ts、collections/selection.ts、app/api/part-query、app/api/open。
+    - text: >-
+        线索与商务闭环域：lib/lead.ts（BANT 评分与销售阶段）、lib/metrics.ts、lib/access.ts、
+        lib/attribution.ts、lib/visitor.ts、lib/traffic.ts、lib/business-summary.ts、lib/commerce.ts、
+        collections/business.ts、collections/index.ts 的 Leads/Users、app/api/lead、app/api/register、
+        app/api/analytics、components/admin 下的业务视图。
+    - text: >-
+        前台模板体系域：templates/{default,minimal,dark-tech,chip-atlas,kowin}、templates/contracts.ts、
+        templates/registry.ts、templates/catalog.ts、scripts/build-templates.mjs、lib/site-data.ts、
+        lib/site-template.ts、lib/site-builder.ts、globals/site-builder.ts。模板只接收 props，
+        卡片不得把 CMS 客户端、Collection 或迁移脚本写成模板职责。
+    - text: >-
+        权限相关卡片必须指向 lib/access.ts 的 ownership / leadAccess / publishedAccess /
+        documentAccess / userAccess，说明 admin / manager / sales / editor 四角色与团队隔离；
+        不得在卡片里另写一套权限实现。
+    - text: >-
+        每张卡片给出"改这里要跑什么"：lib/ 纯函数改动同步补 tests/ 断言；schema 改动执行
+        npm run payload -- generate:types（必要时 generate:importmap）再 typecheck；模板改动执行
+        npm run templates:build 与 npm run check:templates；页面表现改动附 scripts/verify-*.ts 真实运行记录。
+    - text: >-
+        卡片使用简体中文，标注示例数据与"仅本地验收、未上线"状态；不得写入密钥、账号或私人信息。
+    - text: >-
+        基础设施（部署、迁移、备份、媒体与图片管线）本轮不单独建域，只在相关卡片中引用
+        docs/deploy-cloud-run.md、docs/deploy-oracle-vm.md、scripts/backup-db.ps1、
+        scripts/baseline-migration.ps1、scripts/build-media-variants.mjs。
