@@ -1,3 +1,92 @@
+# llms.txt 分语言：英文默认 + 独立中文出口
+
+日期：2026-12-13。用户在四个选择中确认：**分语言文件**、**英文默认**、**新增 `/llms-en.txt` 与 `/llms-zh.txt` 两个文件**、**只改 llms.txt 链路**。本轮不做越南语，不做多语言路径化。
+
+## 背景与现状（动手前核实）
+
+| 项 | 现状 | 证据 |
+|---|---|---|
+| `/llms.txt` 语言 | 硬编码中文 | `app/llms.txt/route.ts` 的 `catalogBundle('zh')` / `siteApplications('zh')` / `siteMeta('zh')` / `pageCopy(...,'zh')` |
+| 渲染文案 | 分区标题、字段标签、`[已隐去]` 全为中文字面量 | `lib/llms.ts` |
+| 站点默认语言 | `cookie \|\| 'en'`，`Accept-Language` 不参与判断 | `lib/locale.ts:74` `resolveSiteLocale` |
+| 既有断言 | 5 个单测 + 验证脚本断言中文分区标题 | `tests/llms.test.ts`、`scripts/verify-seo-geo.ts:133` |
+| 三语文案齐备度 | `siteMeta` 三语齐备；`pageCopy` 的 `vi` 可选、缺失回退 `en` | `lib/locale.ts`、`lib/page-copy.ts:63` |
+
+## 目标
+
+1. `/llms.txt` 返回英文快照，与站点默认语言一致。
+2. 新增 `/llms-en.txt`（英文，与 `/llms.txt` 同内容）与 `/llms-zh.txt`（中文，保留原有快照内容）。
+3. 三个出口互相链接，爬虫无需内容协商即可发现全部语言。
+4. 原有内容真实性与安全约束不变：过滤 `isSample` / `noIndex`、只输出含真实型号的系列、`request` 类资料不外泄 URL、不出现邮箱与手机号。
+
+## 关键设计决定
+
+1. **纯函数契约不破坏**：`LlmsSnapshot` 新增可选 `locale`，缺省仍为 `'zh'`，因此 `tests/llms.test.ts` 既有 5 个用例的断言全部保留、不改一字；路由必须显式传入 locale。
+2. **文案字典放 `lib/llms.ts`**：zh / en 两套标签（分区标题、字段标签、更新时间、系列页、型号计数、使用说明、隐去标记）。不引入新依赖，不改 `templates/contracts.ts`。
+3. **取数与渲染分离**：新增 `lib/llms-feed.ts` 承载"按 locale 取数 + 调 `llmsText`"的服务端逻辑（与 `lib/site-data.ts` 同类，非纯函数，不进单测，由验证脚本对本地实例断言）。三个 `route.ts` 各自只调它，避免三份重复取数代码。
+4. **英文内容出现在两个 URL 是用户明确选择**：`/llms.txt` 与 `/llms-en.txt` 共用同一渲染路径与同一 locale，不存在第二份文案，因此不会漂移；后续改英文文案只需改字典一处。
+5. **验证脚本断言随出口语言更新（契约变更说明）**：`scripts/verify-seo-geo.ts` 第 9 项原本断言 `/llms.txt` 含中文分区标题。默认语言改为英文后，该断言改为英文标题，并**新增** `/llms-zh.txt` 的中文标题断言与 `/llms-en.txt` 的一致性断言。断言总数只增不减，中文覆盖迁移到新出口而非删除。
+6. **不动 robots / sitemap**：三个出口都在根路径，已被 robots 的 `allow: '/'` 覆盖；本轮不把 llms.txt 加入 sitemap（范围外）。
+
+## 影响面
+
+| 文件 | 改什么 |
+|---|---|
+| `lib/llms.ts` | `LlmsSnapshot` 增加可选 `locale`；zh/en 标签字典；语言互链行；隐去标记按语言 |
+| `lib/llms-feed.ts`（新） | 按 locale 取数并渲染，供三个路由共用 |
+| `app/llms.txt/route.ts` | 改为 locale `'en'`，调用 llms-feed |
+| `app/llms-en.txt/route.ts`（新） | 英文出口 |
+| `app/llms-zh.txt/route.ts`（新） | 中文出口 |
+| `tests/llms.test.ts` | 只新增用例（英文输出、显式中文、语言互链、英文隐去标记、request 资料不外泄），既有 5 个用例不动 |
+| `scripts/verify-seo-geo.ts` | 第 9 项改为英文断言 + 新增两个出口的断言 |
+| `spec/test-baseline.json` | 由 `npm run baseline` 上调，不手改 |
+| `docs/tasks/TASK.md` | 本节 |
+
+不改 schema、不动 `collections/**`、不动 `payload-types.ts`、不生成迁移、不改模板、不新增运行时依赖。
+
+## 验收标准
+
+1. `/llms.txt` 与 `/llms-en.txt` 返回 200 + `text/plain`，含英文分区标题（Product lines / Applications / Documents / Key pages），两者内容一致。
+2. `/llms-zh.txt` 返回 200 + `text/plain`，含原有中文分区标题（`## 产品系列` / `## 应用领域` / `## 技术资料` / `## 主要页面`）。
+3. 三个出口都列出另外两个出口的绝对地址（配置 `SITE_URL` 时）。
+4. 三个出口都不含邮箱与手机号；`request` 类资料只列标题、不出现私有 URL；示例型号与只含示例数据的系列不出现。
+5. `tests/llms.test.ts` 既有 5 个用例断言未被修改或弱化；新增用例通过；`npm run baseline` 计数上调。
+6. `npm test`、`npm run typecheck`、`npm run gate` 全部通过。
+7. `scripts/verify-seo-geo.ts` 对本地 3100（以 `SITE_URL=https://ic.example.com` 启动）的真实运行记录随交付给出。
+
+## 明确不做
+
+- 不做越南语出口，不补 `pageCopy` 的 vi 文案。
+- 不做多语言路径化与 hreflang（84 处 `getServerLocale` 引用，单独一轮）。
+- 不改 `/api/open/products.json`、不补其他模板的 FAQPage。
+- 不修改 `.env.local`、`.runtime/`、`backups/`、`private/`；不执行迁移；不写业务数据。
+- 不删除或弱化已有测试断言；不手改 `public/templates/*/style.css`；不新增运行时依赖。
+
+## 真实运行记录（2026-12-13）
+
+环境：本地 PostgreSQL 17.11（`127.0.0.1:5432`，启动时自动完成 recovery）+ `SITE_URL=https://ic.example.com npx next dev -H 127.0.0.1 -p 3100`。`SITE_URL` 只作为临时环境变量注入，**未写入 `.env.local`**。
+
+`npx tsx scripts/verify-seo-geo.ts` → **15 项全 PASS**：
+
+- `llms.txt`（英文默认）12314 字符、85 条链接，无邮箱与手机号
+- `/llms-en.txt` 与 `/llms.txt` **逐字一致**
+- `llms-zh.txt`（中文）10251 字符，保留 `## 产品系列` / `## 应用领域` / `## 技术资料` / `## 主要页面`
+- 三个出口互相链接（绝对地址），且未出现总览行料号 `FORESEE-EMMC-FAMILY`
+- 既有 10 项不受影响：首页 FAQPage 6 条问答、Organization + WebSite、canonical、开放数据 32 个已发布型号、产品页 Product + BreadcrumbList、系列页 CollectionPage + ItemList、sitemap 72 条无重复、文章页 BlogPosting、应用详情 BreadcrumbList、robots `allow /api/open/`；不存在的产品仍 404
+
+英文输出实例：`### Automotive / Industrial Wide-Temperature eMMC (24 models)`，型号行 `Model FEMDME004G-A8A39, Capacity 4GB, Temperature -40°C~105°C, Interface HS400` —— 系列名与参数取自 CMS 英文本地化内容，不是翻译占位。
+
+## 门禁结果
+
+- `npm test`：200 个用例全通过（`llms.test.ts` 由 5 个增至 13 个，既有 5 个用例断言一字未改）
+- `npm run typecheck`：无错误
+- `npm run baseline`：35 文件 / 用例 204→217 / 断言 634→672
+- `npm run gate`：**6 项 required 全 PASS**（tests_pass / typecheck_pass / test_integrity / invariants / template_release / scope）
+
+计数口径说明：`scripts/check-test-integrity.mjs` 用 `\btest\(` 统计用例，会把 `RegExp.prototype.test(...)` 一并计入，因此 `llms.test.ts` 记为 17（13 个 `test()` + 4 处正则 `.test()`）。这是脚本既有口径，本轮未改。基线中 `cloudflare-image-loader.test.ts`、`media-file.test.ts` 的增量属**既有基线落后于已提交代码**，非本轮改动（`git status` 显示只有 `tests/llms.test.ts` 被修改）。
+
+---
+
 # 新模板 kowin：工程导向首页（料号搜索优先）
 
 ## 2026-12-04 改版：按 anker.com 首页信息架构重做

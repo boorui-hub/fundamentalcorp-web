@@ -125,19 +125,48 @@ assert.match(robots.body, /Disallow: \/api\//, 'robots 未禁止其余 /api/')
 assert.ok(robots.body.includes(`${origin}/sitemap.xml`))
 ok('robots：allow /api/open/，其余 /api/ 仍禁止，sitemap 指向源站')
 
-/* 9. llms.txt：结构、链接、无联系方式 */
+/* 9. llms.txt：英文默认出口，结构、链接、无联系方式
+   契约变更（2026-12-13）：默认语言由中文改为英文，中文分区标题断言迁移到 9c 的 /llms-zh.txt，
+   断言总数只增不减。 */
 const llms = await get('/llms.txt')
 assert.equal(llms.res.status, 200)
 assert.match(llms.res.headers.get('content-type') || '', /text\/plain/)
 assert.ok(llms.body.startsWith('# '), 'llms.txt 缺标题')
-for (const heading of ['## 产品系列', '## 应用领域', '## 技术资料', '## 主要页面']) {
+for (const heading of ['## Product lines', '## Applications', '## Documents', '## Key pages']) {
   assert.ok(llms.body.includes(heading), `llms.txt 缺 ${heading}`)
 }
 assert.ok(llms.body.includes(`${origin}/api/open/products.json`), 'llms.txt 未指向开放数据')
 assert.equal(/[\w.+-]+@[\w-]+\.[\w.]+/.test(llms.body), false, 'llms.txt 出现邮箱')
 assert.equal(/\b1[3-9]\d{9}\b/.test(llms.body), false, 'llms.txt 出现手机号')
 assert.ok(llms.body.length > 1000, 'llms.txt 内容过短')
-ok(`llms.txt：${llms.body.length} 字符，含 ${(llms.body.match(/^- \[/gm) || []).length} 条链接，无联系方式`)
+ok(`llms.txt（英文默认）：${llms.body.length} 字符，含 ${(llms.body.match(/^- \[/gm) || []).length} 条链接，无联系方式`)
+
+/* 9b. 英文备用地址与默认出口逐字一致（共用同一渲染路径，不允许漂移） */
+const llmsEn = await get('/llms-en.txt')
+assert.equal(llmsEn.res.status, 200)
+assert.match(llmsEn.res.headers.get('content-type') || '', /text\/plain/)
+assert.equal(llmsEn.body, llms.body, '/llms-en.txt 与 /llms.txt 内容不一致')
+ok('/llms-en.txt 与 /llms.txt 逐字一致')
+
+/* 9c. 中文出口保留原有中文分区标题 */
+const llmsZh = await get('/llms-zh.txt')
+assert.equal(llmsZh.res.status, 200)
+assert.match(llmsZh.res.headers.get('content-type') || '', /text\/plain/)
+for (const heading of ['## 产品系列', '## 应用领域', '## 技术资料', '## 主要页面']) {
+  assert.ok(llmsZh.body.includes(heading), `llms-zh.txt 缺 ${heading}`)
+}
+assert.equal(/[\w.+-]+@[\w-]+\.[\w.]+/.test(llmsZh.body), false, 'llms-zh.txt 出现邮箱')
+assert.equal(/\b1[3-9]\d{9}\b/.test(llmsZh.body), false, 'llms-zh.txt 出现手机号')
+ok(`llms-zh.txt（中文）：${llmsZh.body.length} 字符，保留中文分区标题`)
+
+/* 9d. 三个出口互链，且总览行料号不外泄 */
+for (const [name, body] of [['/llms.txt', llms.body], ['/llms-en.txt', llmsEn.body], ['/llms-zh.txt', llmsZh.body]] as const) {
+  for (const path of ['/llms.txt', '/llms-en.txt', '/llms-zh.txt']) {
+    assert.ok(body.includes(`${origin}${path}`), `${name} 未互链 ${path}`)
+  }
+  assert.equal(body.includes('FORESEE-EMMC-FAMILY'), false, `${name} 出现了总览行料号`)
+}
+ok('三个出口互相链接，且未出现总览行料号')
 
 /* 10. 不存在的型号仍返回 404，而不是软 404 */
 const missing = await get('/products/this-slug-does-not-exist')
