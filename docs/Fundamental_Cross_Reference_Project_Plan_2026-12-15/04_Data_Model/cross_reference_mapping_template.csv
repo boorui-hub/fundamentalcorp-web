@@ -1,0 +1,2 @@
+competitor_manufacturer,competitor_exact_pn,fundamental_brand,fundamental_exact_pn,mapping_type,status,scope_soc,scope_pcb_revision,scope_firmware,scope_temperature,package_review,electrical_review,protocol_review,timing_review,capacity_review,endurance_review,known_differences,evidence_bundle_id,matching_rule_version,fae_reviewer,approved_at,revalidation_trigger,public_display_allowed,notes
+Samsung,,,,potential_functional_alternative,draft,,,,,unknown,unknown,unknown,unknown,unknown,unknown,,,,,,datasheet_revision_or_product_change,false,

@@ -25,6 +25,7 @@ import {
 } from 'lucide-react'
 import { useI18n } from './i18n'
 import { PARTNERSHIP_COPY } from './partnership-copy'
+import { contactEmailFor } from '@/lib/contact-emails'
 
 const SUPPORT_ICONS = [FileText, Truck, PackageCheck, Cpu, ShieldCheck, Globe2]
 const TYPE_ICONS = [Building2, Microchip, Factory]
@@ -33,8 +34,8 @@ export default function Partnership({ settings }: { settings?: SiteSetting }) {
   const { locale } = useI18n()
   const copy = PARTNERSHIP_COPY[locale === 'zh' ? 'zh' : 'en']
   const root = useRef<HTMLDivElement>(null)
-  // 合作咨询邮箱按对外口径固定，避免沿用站点设置里的个人邮箱。
-  const email = 'Partners@fundamentalcorp.com'
+  // 合作咨询邮箱读后台「合作咨询」渠道；未填时退回默认联系邮箱，两者都为空则不渲染邮件入口。
+  const email = contactEmailFor(settings, 'partners')
 
   useEffect(() => {
     const page = root.current
@@ -294,13 +295,15 @@ export default function Partnership({ settings }: { settings?: SiteSetting }) {
               {copy.cta.primary}
               <ArrowRight size={17} aria-hidden="true" />
             </Link>
-            <a className="pt-cta-link" href={`mailto:${email}`}>
-              <Mail size={16} aria-hidden="true" />
-              <span>
-                {copy.cta.emailLabel}
-                <strong>{email}</strong>
-              </span>
-            </a>
+            {email && (
+              <a className="pt-cta-link" href={`mailto:${email}`}>
+                <Mail size={16} aria-hidden="true" />
+                <span>
+                  {copy.cta.emailLabel}
+                  <strong>{email}</strong>
+                </span>
+              </a>
+            )}
             <span className="pt-cta-link is-static">
               <ScanLine size={16} aria-hidden="true" />
               <span>

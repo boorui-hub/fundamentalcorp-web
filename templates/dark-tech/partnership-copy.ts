@@ -143,7 +143,7 @@ export const PARTNERSHIP_COPY: Record<'zh' | 'en', PartnershipCopy> = {
         },
       ],
       note: '具体品牌、型号、供货范围及库存情况以实际合作产品清单为准。',
-      synergy: '通过香港渠道资源与深圳供应链网络的协同，我们可以根据合作伙伴的客户需求，协调产品采购、库存资源、订单处理及跨区域物流安排。',
+      synergy: '通过深港两地物流与供应链资源的协同，我们可以根据合作伙伴的客户需求，协调产品采购、库存资源、订单处理及跨区域物流安排。',
     },
     support: {
       eyebrow: 'PARTNER SUPPORT',
@@ -340,7 +340,7 @@ export const PARTNERSHIP_COPY: Record<'zh' | 'en', PartnershipCopy> = {
         },
       ],
       note: 'Brands, part numbers, supply scope and stock status follow the agreed cooperation list.',
-      synergy: 'By combining Hong Kong channel resources with the Shenzhen supply-chain network, we can coordinate procurement, inventory, order handling and cross-region logistics around your customers’ demand.',
+      synergy: 'By combining logistics resources in Hong Kong with the Shenzhen supply-chain network, we can coordinate procurement, inventory, order handling and cross-region logistics around your customers’ demand.',
     },
     support: {
       eyebrow: 'PARTNER SUPPORT',

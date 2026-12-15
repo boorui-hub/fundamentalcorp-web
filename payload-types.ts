@@ -295,6 +295,29 @@ export interface Application {
         id?: string | null;
       }[]
     | null;
+  /**
+   * 详情页正文导语，建议 2–4 句，说明该场景的存储设计要点。
+   */
+  intro?: string | null;
+  faq?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * 页面底部选型清单旁的说明文字，例如需要客户提供的平台与容量信息。
+   */
+  ctaBody?: string | null;
+  /**
+   * 留空则使用标题。
+   */
+  seoTitle?: string | null;
+  /**
+   * 留空则使用描述字段。
+   */
+  metaDescription?: string | null;
   fallbackImage?: string | null;
   title: string;
   slug: string;
@@ -1499,6 +1522,17 @@ export interface ApplicationsSelect<T extends boolean = true> {
         description?: T;
         id?: T;
       };
+  intro?: T;
+  faq?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  ctaBody?: T;
+  seoTitle?: T;
+  metaDescription?: T;
   fallbackImage?: T;
   title?: T;
   slug?: T;
@@ -1800,6 +1834,9 @@ export interface SiteSetting {
   brandName?: string | null;
   tagline?: string | null;
   contactEmail?: string | null;
+  contactEmailInfo?: string | null;
+  contactEmailSales?: string | null;
+  contactEmailPartners?: string | null;
   phone?: string | null;
   address?: string | null;
   /**
@@ -2289,6 +2326,9 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   brandName?: T;
   tagline?: T;
   contactEmail?: T;
+  contactEmailInfo?: T;
+  contactEmailSales?: T;
+  contactEmailPartners?: T;
   phone?: T;
   address?: T;
   gtmId?: T;

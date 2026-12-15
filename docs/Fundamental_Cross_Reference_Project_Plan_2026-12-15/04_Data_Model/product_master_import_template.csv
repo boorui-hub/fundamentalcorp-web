@@ -1,0 +1,3 @@
+brand,manufacturer,exact_part_number,normalized_part_number,category,series,capacity,capacity_unit,technology,protocol,interface_modes,package_code,package_dimensions,ball_count,ball_map_source,operating_temp_min_c,operating_temp_max_c,voltage_rails,datasheet_title,datasheet_revision,datasheet_date,source_url,rights_basis,lifecycle_status,supply_status,verification_status,last_verified_at,reviewer,notes
+FORESEE,Longsys,,,,,,,,,,,,,,,,,,,,,,unknown,unknown,draft,,,
+H-FLASH,Fundamental/H-FLASH,,,,,,,,,,,,,,,,,,,,,,unknown,unknown,draft,,,

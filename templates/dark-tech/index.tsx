@@ -2,6 +2,7 @@ import type {SiteTemplate} from '../contracts'
 import {Header,Footer} from './Chrome'
 import Effects from './Effects'
 import {I18nProvider} from './i18n'
+import {contactEmailChannels} from '@/lib/contact-emails'
 
 export const template:SiteTemplate={
   id:'dark-tech',
@@ -14,7 +15,7 @@ export const template:SiteTemplate={
       <Header brand={settings.brandName||'Fundamental'} navigation={builder?.customNavigation?builder.navigation:undefined} catalogMenu={catalogMenu}/>
       <Effects/>
       <main id="main">{children}</main>
-      <Footer brand={settings.brandName||'Fundamental'} tagline={settings.tagline||undefined} email={settings.contactEmail} phone={settings.phone} address={settings.address} catalogMenu={catalogMenu}/>
+      <Footer brand={settings.brandName||'Fundamental'} tagline={settings.tagline||undefined} emails={contactEmailChannels(settings)} phone={settings.phone} address={settings.address} catalogMenu={catalogMenu}/>
     </I18nProvider>
   ),
   pages:{

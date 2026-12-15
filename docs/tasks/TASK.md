@@ -1,3 +1,65 @@
+# 跨品牌替代引擎（cross-reference-matching-engine）：eMMC 确定性规则内核
+
+日期：2026-12-15。用户在多轮确认中选择：导入 `Fundamental_Cross_Reference_Project_Plan_2026-12-15.zip` → 启动某章节实施 → **第 5 项 `cross-reference-matching-engine`** → **本人批准，直接实施**（视为 G5 / human 授权）。本轮只写领域纯函数与单测，不接 CMS、不写数据库、不做前台。
+
+## 依据与依赖现状（动手前核实）
+
+| 项 | 现状 | 证据 |
+|---|---|---|
+| 匹配规则 | `MATCHING_RULES.md`：确定性规则优先；先 PN 精确 → 身份 → 品类门 → 字段规范化 → 硬门槛 → 排序 → 证据 → FAE | `docs/Fundamental_Cross_Reference_Project_Plan_2026-12-15/05_Matching_Engine/MATCHING_RULES.md` |
+| 候选分类 | 五类：`potential_pin_to_pin_candidate` / `potential_functional_alternative` / `verified_for_specific_project` / `insufficient_data` / `no_verified_match` | 同上 §5 |
+| 禁止事项 | 不展示兼容百分比/单一分数；Unknown 不算 Pass；Ball Map 缺失不得标 Pin-to-Pin；后缀不明不得合并；厂商冲突转人工；EOL/NRND 不隐瞒 | 同上 §6-7 |
+| 领域边界 | 原始 PN 与规范化键分离；关键属性必须带出处；被验证结论限定到具体项目配置；产品存在不等于存在替代关系 | `10_OpenSpec/initial_change/specs/cross-reference-domain/spec.md` |
+| 前置 change 1-4 | **仓库内不存在** `openspec/`、竞品库、产品主数据规范化表、Datasheet 提取表 | `ls openspec` → 无；变更文件清单见 git status |
+| 可复用纯函数 | `lib/foresee-pn.ts`（订单码判系列/厂商）、`lib/part-registry.ts::normalizePn`、`lib/datasheet-specs.ts`（字段+出处行） | 已存在，均带单测 |
+
+## 本轮定位
+
+第 5 项 change 在规划里依赖 1-4 的数据基础；这些基础尚未建立。因此本轮**只交付与数据源无关的确定性规则内核**：输入是调用方传入的、已带出处的 typed 规格值，输出是可解释的门槛判定与候选类别。它不读取数据库、不读取 CMS、不猜料号、不编造规格。待 change 1-4 落地后，由适配层把库内记录映射为本模块输入——那是后续 change，不在本轮范围。
+
+## 关键设计决定
+
+1. **纯函数、零依赖**：新文件 `lib/cross-reference-matching.ts`，只消费显式入参；`lib/` 的纯函数配套 `tests/` 断言（AGENTS §3.2）。
+2. **值 + 出处成对**：每个规格值含 `raw` / `normalized` / `evidence` / `conflict`。缺出处或 `normalized=null` 判 Unknown；冲突判 conflict；两者都不得计为 Pass。
+3. **门槛分层**：品类、容量为 blocking（失败即排除）；接口模式、协议版本、电源、温度、封装、Ball Map、主控要求为 degrading（失败降级为功能候选，Unknown/冲突则 `insufficient_data`）。全部 Pass 才给 `potential_pin_to_pin_candidate`。
+4. **Verified 不自动产生**：只有调用方提供完整且限定到 SoC/PCB/固件/温度/测试证据的 `validatedProject`，才输出 `verified_for_specific_project`；相似度、参数相同或单项目通过都不得产出该类别。
+5. **排序不打分**：内部排序只列可核验依据与规则版本，不输出兼容百分比或单一分数；客户可见文案固定为五个类别名，不含 "drop-in / 兼容 / 即插即用 / 已验证替代"。
+6. **生命周期显式**：EOL / NRND / 供货未知作为结果标志透出，不隐藏、不参与"通过"判定。
+7. **不复用选型中心的相似匹配语义**：`lib/part-selection.ts` 的 prefix/close 只用于选型参考，本模块不引用其评分，避免把"前缀相近"误作替代依据。
+
+## 影响面
+
+| 文件 | 改什么 |
+|---|---|
+| `lib/cross-reference-matching.ts`（新） | 类别/字段/证据类型；PN 身份解析；容量/温度/电压/接口规范化；硬门槛评估；候选分类；确定性排序；结果汇总 |
+| `tests/cross-reference-matching.test.ts`（新） | 上述纯函数断言；先写断言确认失败，再实现 |
+| `docs/tasks/TASK.md` | 本节 |
+| `spec/test-baseline.json` | 由 `npm run baseline` 上调，不手改 |
+
+不改 schema、不动 `collections/**` / `payload-types.ts`、不生成迁移、不改模板与 CSS、不新增运行时依赖、不碰 `.env.local` / `.runtime/` / `backups/` / `private/`。
+
+## 验收标准
+
+1. 跨品类（eMMC vs UFS / SPI NAND）永不产出候选类别。
+2. 缺 Ball Map 出处 → 不产出 `potential_pin_to_pin_candidate`。
+3. 关键字段 Unknown 或 conflict → `insufficient_data`，不计 Pass、不进入排序通过集。
+4. 无精确 PN 或后缀歧义 → 请求 Datasheet / 澄清，不猜 PN、不自动合并后缀。
+5. 只有提供完整 project-scoped 验证证据才产出 `verified_for_specific_project`，且结果带作用范围。
+6. EOL / NRND / 供货未知在结果中显式标志。
+7. 输出文案不含 "drop-in / 即插即用 / 兼容 / 已验证替代 / 兼容百分比"。
+8. 排序确定性（同输入同输出）、记录规则版本；仅通过门槛的候选参与排序。
+9. `npm test` / `npm run typecheck` / `npm run gate` 通过；`npm run baseline` 上调计数。
+10. 阶段推进到 `verification`，停在 `human` 等待人工确认，不自动 approve。
+
+## 明确不做
+
+- 不接 Payload API / 数据库 / 前台路由；不写 CMS 内容；不发邮件。
+- 不实现 UFS / LPDDR / eMCP 规则（规划 §4 列为后续类别）。
+- 不引入 AI/向量相似度；不做权重打分；不做 CRM/FAE 工单。
+- 不删除或弱化已有测试断言；不用 mock 绕过真实逻辑。
+
+---
+
 # llms.txt 分语言：英文默认 + 独立中文出口
 
 日期：2026-12-13。用户在四个选择中确认：**分语言文件**、**英文默认**、**新增 `/llms-en.txt` 与 `/llms-zh.txt` 两个文件**、**只改 llms.txt 链路**。本轮不做越南语，不做多语言路径化。

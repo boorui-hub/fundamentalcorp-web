@@ -29,6 +29,7 @@ import {
   DownloadCloud
 } from 'lucide-react'
 import {HOT_SEARCHES} from '@/lib/search-shared'
+import type {ContactChannel} from '@/lib/contact-emails'
 import {useI18n} from './i18n'
 import LanguageSwitcher from './LanguageSwitcher'
 
@@ -1056,7 +1057,7 @@ export function Header({
 export function Footer({
   brand='Fundamental',
   tagline='面向智能汽车、工业控制与智能终端的高可靠嵌入式存储架构。',
-  email,
+  emails=[],
   phone,
   address,
   compact=false,
@@ -1065,7 +1066,7 @@ export function Footer({
 }:{
   brand?:string
   tagline?:string
-  email?:string|null
+  emails?:Array<{channel:ContactChannel;address:string}>
   phone?:string|null
   address?:string|null
   compact?:boolean
@@ -1220,11 +1221,15 @@ export function Footer({
 
               {/* 联系方式只在后台真的填了值时才出现；审核与用户都需要能验证的有效联系渠道，
                   所以绝不用示例号码或别人的号码占位。 */}
-              {(email || phone || address) && (
+              {(emails.length > 0 || phone || address) && (
                 <address className="mb-7 flex flex-col gap-2 text-[15px] not-italic leading-relaxed text-white/70">
-                  {email && (
-                    <a href={`mailto:${email}`} className="hover:text-white transition-colors">{email}</a>
-                  )}
+                  {/* 三个邮箱各带用途标签，地址全部来自后台站点设置 */}
+                  {emails.map((item) => (
+                    <a key={item.channel} href={`mailto:${item.address}`} className="hover:text-white transition-colors">
+                      <span className="block text-[11px] uppercase tracking-wider text-cyan-400">{t(`footer.email_${item.channel}`)}</span>
+                      <span className="break-all">{item.address}</span>
+                    </a>
+                  ))}
                   {phone && (
                     <a href={`tel:${phone}`} className="hover:text-white transition-colors">{phone}</a>
                   )}

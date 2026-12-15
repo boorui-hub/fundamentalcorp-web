@@ -70,6 +70,36 @@ test('对外文案不自曝未完成状态', async () => {
   assert.deepEqual(hits, [], '页面不得公告「开发版本 / 待补充」，缺真实信息就不渲染该元素')
 })
 
+/* 页脚与关于页的三个邮箱（一般 / 销售 / 合作）只来自后台站点设置的三个渠道字段，
+   模板不得写死地址；合作页未填合作邮箱时退回默认联系邮箱，而不是写死的 Partners@。 */
+test('三个对外邮箱只来自后台站点设置，模板不写死地址', async () => {
+  const hits: string[] = []
+  for (const {file, text} of await sources()) {
+    for (const needle of ['info@fundamentalcorp.com', 'sales@fundamentalcorp.com', 'partners@fundamentalcorp.com']) {
+      if (text.toLowerCase().includes(needle)) hits.push(`${file}: ${needle}`)
+    }
+  }
+  assert.deepEqual(hits, [], '邮箱地址只能由后台站点设置提供（globals/index.ts 的默认值除外）')
+  const index = await fs.readFile('templates/dark-tech/index.tsx', 'utf8')
+  assert.match(index, /contactEmailChannels\(settings\)/, '页脚必须把后台的三个邮箱渠道传给 Footer')
+  const partnership = await fs.readFile('templates/dark-tech/Partnership.tsx', 'utf8')
+  assert.match(partnership, /contactEmailFor\(settings,\s*'partners'\)/, '合作页的邮箱必须读后台合作咨询渠道')
+})
+
+/* 关于页曾把第三方合作仓库的名称与公司名印在供应网络里。运营方已决定不再对外展示
+   该仓库，统一以「物流保障体系」表述；这里钉住三种语言的文案，避免旧名称回潮。 */
+test('关于页与合作页文案不再出现第三方仓库名称', async () => {
+  const banned = ['神铭', 'Shen Ming', 'SHEN MING', 'Thần Minh', 'kho hợp tác', 'partner warehousing']
+  const hits: string[] = []
+  for (const file of ['templates/dark-tech/about-copy.ts', 'templates/dark-tech/partnership-copy.ts']) {
+    const text = (await fs.readFile(file, 'utf8')).toLowerCase()
+    for (const needle of banned) {
+      if (text.includes(needle.toLowerCase())) hits.push(`${file}: ${needle}`)
+    }
+  }
+  assert.deepEqual(hits, [], '对外文案不得再出现神铭仓 / SHEN MING GLOBAL 或合作仓储字样')
+})
+
 test('隐私政策披露 Cookie 与同类技术', async () => {
   for (const id of ['default', 'minimal', 'dark-tech', 'chip-atlas']) {
     const privacy = await fs.readFile(`templates/${id}/Privacy.tsx`, 'utf8')

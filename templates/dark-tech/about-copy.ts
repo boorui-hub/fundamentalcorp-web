@@ -149,8 +149,8 @@ const ZH: AboutCopy = {
             body: '依托深圳电子产业集群及本地供应链网络，开展现货采购、供应商协调、订单处理和国内物流配送，满足客户日常采购及项目交付需求。'
           },
           {
-            name: '香港 · 渠道与神铭仓',
-            body: '通过香港渠道及合作仓储资源，整合海外原厂和渠道物料，支持不同品牌、不同批次及多种规格产品的采购与调拨；香港神铭仓（SHEN MING GLOBAL CO LIMITED）可配合物料接收、库存管理及跨区域调拨。'
+            name: '香港 · 物流保障',
+            body: '依托香港国际物流枢纽与深港两地仓储协同，整合海外原厂和渠道物料，支持不同品牌、不同批次及多种规格产品的采购与调拨，并按交付地点与时间要求安排跨境运输、清关与交付。'
           }
         ]
       },
@@ -241,7 +241,7 @@ const ZH: AboutCopy = {
   warehouses: {
     eyebrow: 'SUPPLY NETWORK',
     title: '深港两地供应网络 · 货源与交付的协同',
-    desc: '深圳侧负责现货采购、供应商协调与国内配送；香港侧通过渠道与合作仓储整合海外物料，支持多品牌、多批次、多规格的采购与调拨。',
+    desc: '深圳侧负责现货采购、供应商协调与国内配送；香港侧依托国际物流枢纽整合海外物料并协调跨境交付，支持多品牌、多批次、多规格的采购与调拨。',
     hubs: [
       {
         tone: 'blue',
@@ -263,21 +263,21 @@ const ZH: AboutCopy = {
       },
       {
         tone: 'emerald',
-        badge: '香港 · 渠道与神铭仓',
-        overlay: '海外原厂与渠道物料整合',
-        title: '香港渠道与神铭仓',
-        tag: 'GLOBAL SOURCING',
-        operator: '合作仓储：香港神铭仓（SHEN MING GLOBAL CO LIMITED）',
-        body: '通过香港渠道及合作仓储资源，整合海外原厂和渠道物料，支持不同品牌、不同批次及多种规格产品的采购与调拨；神铭仓可配合物料接收、库存管理及跨区域调拨。',
+        badge: '物流 · 交付保障',
+        overlay: '海外物料汇集 · 跨境交付协同',
+        title: '强大的物流保障体系',
+        tag: 'LOGISTICS ASSURANCE',
+        operator: '依托香港国际物流枢纽与深港两地仓储协同',
+        body: '依托香港国际物流枢纽与深港两地仓储协同，整合海外原厂及渠道物料，支持不同品牌、不同批次及多种规格产品的采购与调拨，并按交付地点与时间要求安排跨境运输、清关与分批交付。',
         specs: [
           '海外原厂与授权渠道物料汇集',
           '多品牌 / 多批次 / 多规格调拨',
           '原厂包装与标签信息留存',
-          '跨区域交付协同'
+          '跨境运输、清关与分批交付协同'
         ],
         coverage: '主要服务：海外采购需求与跨境交付项目',
-        action: '咨询香港货源',
-        alt: '香港神铭仓'
+        action: '咨询物流与交付方案',
+        alt: '强大的物流保障体系'
       }
     ]
   },
@@ -420,8 +420,8 @@ const EN: AboutCopy = {
             body: 'Drawing on Shenzhen’s electronics cluster and local supply network, we handle spot purchasing, supplier coordination, order processing and domestic logistics for routine purchasing and project delivery.'
           },
           {
-            name: 'Hong Kong · channels and the Shen Ming warehouse',
-            body: 'Through Hong Kong channels and partner warehousing we aggregate overseas factory and channel material, supporting purchasing and transfers across brands, lots and specifications. The Hong Kong Shen Ming warehouse (SHEN MING GLOBAL CO LIMITED) supports material receiving, inventory management and cross-region transfers.'
+            name: 'Hong Kong · logistics assurance',
+            body: 'Drawing on Hong Kong’s international logistics hub and coordinated warehousing across Shenzhen and Hong Kong, we aggregate overseas factory and channel material, support purchasing and transfers across brands, lots and specifications, and arrange cross-border transport and delivery around your requirements.'
           }
         ]
       },
@@ -516,7 +516,7 @@ const EN: AboutCopy = {
   warehouses: {
     eyebrow: 'SUPPLY NETWORK',
     title: 'A two-location supply network · sourcing and delivery in step',
-    desc: 'Shenzhen handles spot purchasing, supplier coordination and domestic delivery; Hong Kong aggregates overseas material through channels and partner warehousing, supporting purchasing and transfers across brands, lots and specifications.',
+    desc: 'Shenzhen handles spot purchasing, supplier coordination and domestic delivery; Hong Kong draws on its international logistics hub to aggregate overseas material and coordinate cross-border delivery, supporting purchasing and transfers across brands, lots and specifications.',
     hubs: [
       {
         tone: 'blue',
@@ -538,21 +538,21 @@ const EN: AboutCopy = {
       },
       {
         tone: 'emerald',
-        badge: 'Hong Kong · channels',
-        overlay: 'Overseas factory and channel material',
-        title: 'Hong Kong channels and the Shen Ming warehouse',
-        tag: 'GLOBAL SOURCING',
-        operator: 'Partner warehousing: SHEN MING GLOBAL CO LIMITED',
-        body: 'Hong Kong channels and partner warehousing aggregate overseas factory and channel material, supporting purchasing and transfers across brands, lots and specifications; the Shen Ming warehouse supports material receiving, inventory management and cross-region transfers.',
+        badge: 'Logistics · delivery assurance',
+        overlay: 'Overseas material aggregation · cross-border delivery',
+        title: 'A robust logistics assurance system',
+        tag: 'LOGISTICS ASSURANCE',
+        operator: 'Built on Hong Kong’s international logistics hub and Shenzhen–Hong Kong warehousing coordination',
+        body: 'Drawing on Hong Kong’s international logistics hub and coordinated warehousing across Shenzhen and Hong Kong, we aggregate overseas factory and channel material, support purchasing and transfers across brands, lots and specifications, and arrange cross-border transport, customs clearance and staged delivery around your delivery requirements.',
         specs: [
           'Overseas factory and authorized channel material',
           'Multi-brand, multi-lot, multi-specification transfers',
           'Original packaging and label data retained',
-          'Cross-region delivery coordination'
+          'Cross-border transport, customs and staged delivery'
         ],
         coverage: 'Serving: overseas purchasing needs and cross-border projects',
-        action: 'Ask about Hong Kong stock',
-        alt: 'The Hong Kong Shen Ming warehouse'
+        action: 'Ask about logistics and delivery',
+        alt: 'A robust logistics assurance system'
       }
     ]
   },
@@ -695,8 +695,8 @@ const VI: AboutCopy = {
             body: 'Dựa trên cụm công nghiệp điện tử và mạng lưới cung ứng địa phương tại Thâm Quyến, chúng tôi thực hiện mua hàng có sẵn, điều phối nhà cung cấp, xử lý đơn hàng và giao hàng nội địa, đáp ứng nhu cầu mua thường xuyên và tiến độ dự án.'
           },
           {
-            name: 'Hồng Kông · kênh và kho Thần Minh',
-            body: 'Thông qua kênh Hồng Kông và nguồn kho hợp tác, chúng tôi tập kết vật tư từ nhà máy và kênh nước ngoài, hỗ trợ mua và điều chuyển nhiều thương hiệu, nhiều lô, nhiều quy cách; kho Thần Minh Hồng Kông (SHEN MING GLOBAL CO LIMITED) hỗ trợ tiếp nhận vật tư, quản lý tồn kho và điều chuyển liên khu vực.'
+            name: 'Hồng Kông · bảo đảm logistics',
+            body: 'Dựa trên đầu mối logistics quốc tế Hồng Kông và phối hợp kho vận Thâm Quyến – Hồng Kông, chúng tôi tập kết vật tư từ nhà máy và kênh nước ngoài, hỗ trợ mua và điều chuyển nhiều thương hiệu, nhiều lô, nhiều quy cách, đồng thời sắp xếp vận tải và giao hàng xuyên biên giới theo yêu cầu giao nhận.'
           }
         ]
       },
@@ -791,7 +791,7 @@ const VI: AboutCopy = {
   warehouses: {
     eyebrow: 'SUPPLY NETWORK',
     title: 'Mạng lưới cung ứng hai địa điểm · nguồn hàng và giao hàng song hành',
-    desc: 'Thâm Quyến phụ trách mua hàng có sẵn, điều phối nhà cung cấp và giao hàng nội địa; Hồng Kông tập kết vật tư nước ngoài qua kênh và kho hợp tác, hỗ trợ mua và điều chuyển nhiều thương hiệu, nhiều lô, nhiều quy cách.',
+    desc: 'Thâm Quyến phụ trách mua hàng có sẵn, điều phối nhà cung cấp và giao hàng nội địa; Hồng Kông dựa trên đầu mối logistics quốc tế để tập kết vật tư nước ngoài và phối hợp giao hàng xuyên biên giới, hỗ trợ mua và điều chuyển nhiều thương hiệu, nhiều lô, nhiều quy cách.',
     hubs: [
       {
         tone: 'blue',
@@ -813,21 +813,21 @@ const VI: AboutCopy = {
       },
       {
         tone: 'emerald',
-        badge: 'Hồng Kông · kênh',
-        overlay: 'Vật tư nhà máy và kênh nước ngoài',
-        title: 'Kênh Hồng Kông và kho Thần Minh',
-        tag: 'GLOBAL SOURCING',
-        operator: 'Kho hợp tác: SHEN MING GLOBAL CO LIMITED',
-        body: 'Kênh Hồng Kông và kho hợp tác tập kết vật tư từ nhà máy và kênh nước ngoài, hỗ trợ mua và điều chuyển nhiều thương hiệu, nhiều lô, nhiều quy cách; kho Thần Minh hỗ trợ tiếp nhận vật tư, quản lý tồn kho và điều chuyển liên khu vực.',
+        badge: 'Logistics · bảo đảm giao hàng',
+        overlay: 'Tập kết vật tư nước ngoài · phối hợp giao hàng xuyên biên giới',
+        title: 'Hệ thống bảo đảm logistics mạnh mẽ',
+        tag: 'LOGISTICS ASSURANCE',
+        operator: 'Dựa trên đầu mối logistics quốc tế Hồng Kông và phối hợp kho vận Thâm Quyến – Hồng Kông',
+        body: 'Dựa trên đầu mối logistics quốc tế Hồng Kông và phối hợp kho vận Thâm Quyến – Hồng Kông, chúng tôi tập kết vật tư từ nhà máy và kênh nước ngoài, hỗ trợ mua và điều chuyển nhiều thương hiệu, nhiều lô, nhiều quy cách, đồng thời sắp xếp vận tải xuyên biên giới, thông quan và giao hàng theo đợt theo yêu cầu giao nhận.',
         specs: [
           'Tập kết vật tư nhà máy và kênh ủy quyền',
           'Điều chuyển đa thương hiệu / đa lô / đa quy cách',
           'Giữ nhãn và bao bì nguyên bản',
-          'Phối hợp giao hàng liên khu vực'
+          'Phối hợp vận tải xuyên biên giới, thông quan và giao hàng theo đợt'
         ],
         coverage: 'Phục vụ: nhu cầu mua nước ngoài và dự án giao hàng xuyên biên giới',
-        action: 'Hỏi nguồn hàng Hồng Kông',
-        alt: 'Kho Thần Minh Hồng Kông'
+        action: 'Hỏi phương án logistics và giao hàng',
+        alt: 'Hệ thống bảo đảm logistics mạnh mẽ'
       }
     ]
   },

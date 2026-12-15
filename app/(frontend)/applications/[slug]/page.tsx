@@ -13,7 +13,9 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
  const d=await siteApplication(slug,locale)
  if(!d)return {title:notFoundTitle('application',locale),robots:{index:false,follow:false}}
  const media=applicationImage(d,true)
- return pageMetadata({title:d.title,description:d.description||d.headline||'',path:`/applications/${encodeURIComponent(slug)}`,image:media?.src||null,locale})
+ /* 内容包的 SEO 标题自带「| Fundamental」，去掉站名后缀以免与 pageMetadata 追加的站名重复。 */
+ const seoTitle=d.seoTitle?.replace(/\s*\|\s*Fundamental\s*$/i,'')
+ return pageMetadata({title:seoTitle||d.title,description:d.metaDescription||d.description||d.headline||'',path:`/applications/${encodeURIComponent(slug)}`,image:media?.src||null,locale})
 }
 
 export default async function Page({params}:{params:Promise<{slug:string}>}){

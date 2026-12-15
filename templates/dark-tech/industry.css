@@ -385,3 +385,13 @@
   .applications-banner p { font-size: 15px; }
   .applications-crumb { margin-bottom: 18px; }
 }
+
+/* 应用场景详情页：文章导语与常见问题（文案来自后台「应用场景」集合） */
+.application-intro{background:var(--ic-paper)}
+.application-intro .eyebrow{display:block;margin-bottom:18px}
+.application-intro>p{max-width:880px;font-size:19px;line-height:1.95;color:var(--ic-ink)}
+.application-faq-list{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.application-faq-list>div{border-top:1px solid var(--ic-line);padding:24px 0 28px}
+.application-faq-list h3{font-size:20px;line-height:1.5}
+.application-faq-list p{font-size:15px;line-height:1.9;color:var(--ic-muted);margin-top:12px}
+@media(max-width:760px){.application-faq-list{grid-template-columns:1fr}.application-intro>p{font-size:16px}.application-faq-list h3{font-size:18px}}

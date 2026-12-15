@@ -1,0 +1,525 @@
+{
+  "source": "Fundamental_Applications_Content_Pack_2026-12-15.zip → 01_CMS_Import/application_articles.json",
+  "generated": "2026-12-15",
+  "note": "英文原文；产品推荐表未导入（应用页不再展示相关产品）。",
+  "items": [
+    {
+      "application": "smart-car",
+      "articleSlug": "smart-cockpit-in-vehicle-infotainment",
+      "headline": "Automotive UFS and eMMC for instrument clusters, navigation and infotainment",
+      "intro": "A modern smart cockpit combines instrument displays, navigation, connected services, voice interaction and multimedia applications. Its storage subsystem must support predictable boot behaviour, responsive access to application assets and reliable operation across the vehicle environment. Selecting a memory device therefore starts with the host platform and system workload—not capacity alone.",
+      "needs": [
+        {
+          "title": "Separate performance tiers",
+          "description": "High-performance cockpit computers may benefit from UFS when the SoC supports the required UFS generation and the software stack is validated. eMMC can remain suitable for secondary controllers, simpler terminals or cost-sensitive designs. Do not assume that every cockpit ECU needs the same interface."
+        },
+        {
+          "title": "Match the automotive environment",
+          "description": "Confirm the exact operating-temperature grade, package, voltage rails and qualification documents for the ordering code. The Automotive UFS product page lists selected models for -40°C to +105°C operation. Qualification status must be checked per part and customer programme."
+        },
+        {
+          "title": "Design for updates and data integrity",
+          "description": "Map the boot image, OTA update strategy, log writes and recovery path. Test interrupted updates and unexpected power events on the actual board. Confirm whether the required protection mechanisms are present in the selected part and system design; do not infer them from the application category."
+        }
+      ],
+      "faq": [
+        {
+          "question": "Should every smart cockpit use UFS 3.1?",
+          "answer": "No. The host SoC, supported UFS generation, software stack, workload, thermal design and target cost determine whether UFS 3.1 is appropriate."
+        },
+        {
+          "question": "Can an automotive temperature range alone prove automotive qualification?",
+          "answer": "No. Review the exact part-level qualification documents and customer-specific validation requirements."
+        },
+        {
+          "question": "What information is needed for a part recommendation?",
+          "answer": "SoC and storage controller, required capacity, UFS/eMMC generation, temperature range, boot and update design, annual demand and sample schedule."
+        }
+      ],
+      "ctaBody": "Send us your SoC platform, interface generation, capacity target, temperature profile and programme timing. Our team can prepare a candidate part-selection matrix for engineering review.",
+      "seoTitle": "Smart Cockpit & In-Vehicle Infotainment | Embedded Storage Solutions | Fundamental",
+      "metaDescription": "Explore automotive UFS and eMMC options for smart cockpits, instrument clusters and in-vehicle infotainment. Compare capacity, interface and temperature grade."
+    },
+    {
+      "application": "industrial-pc",
+      "articleSlug": "industrial-pc-edge-gateway",
+      "headline": "Wide-temperature embedded storage for industrial PCs and edge gateways",
+      "intro": "Industrial PCs and edge gateways often run continuously in cabinets, production areas or remote installations. Their storage may hold the operating system, application software, configuration, local logs and update images. A suitable design balances capacity, write endurance, temperature range, recovery behaviour and lifecycle planning.",
+      "needs": [
+        {
+          "title": "Start with the real write workload",
+          "description": "Estimate daily host writes, log rotation, database activity, update frequency and retention policy. pSLC configurations may be candidates for write-intensive partitions, while MLC or other NAND configurations can be considered for capacity-oriented workloads. Endurance must be calculated using the part datasheet and the customer workload."
+        },
+        {
+          "title": "Match temperature and package constraints",
+          "description": "The published wide-temperature eMMC table includes specific parts rated from -40°C to +105°C and an option rated from -40°C to +85°C. Confirm the exact ordering code, package dimensions, voltage, interface mode and board thermal conditions before layout freeze."
+        },
+        {
+          "title": "Validate recovery, not just normal operation",
+          "description": "Test abrupt power removal, brownout, filesystem recovery, firmware rollback and update interruption on the target board. A storage part’s feature set does not replace system-level power design, journaling strategy and validation."
+        }
+      ],
+      "faq": [
+        {
+          "question": "Is pSLC always better for industrial PCs?",
+          "answer": "No. pSLC can be useful for write-intensive workloads, but the capacity, cost and endurance target must be assessed together."
+        },
+        {
+          "question": "Does -40°C to +105°C apply to every industrial eMMC?",
+          "answer": "No. Temperature is ordering-code specific. Check the exact part datasheet."
+        },
+        {
+          "question": "What should be validated before mass production?",
+          "answer": "Host compatibility, boot flow, power interruption, recovery, sustained write workload, thermal behaviour and long-term supply planning."
+        }
+      ],
+      "ctaBody": "Share the host platform, target capacity, temperature profile, estimated daily writes and production schedule. We can shortlist suitable eMMC candidates for FAE validation.",
+      "seoTitle": "Industrial PC & Edge Gateway | Embedded Storage Solutions | Fundamental",
+      "metaDescription": "Compare wide-temperature eMMC options for industrial PCs and edge gateways. Review capacity, NAND mode, operating temperature and workload considerations."
+    },
+    {
+      "application": "xr-ar",
+      "articleSlug": "xr-ar-spatial-computing",
+      "headline": "Compact embedded storage and DRAM for AR glasses and XR headsets",
+      "intro": "AR glasses and XR headsets combine cameras, sensors, displays, wireless connectivity and real-time computing in a compact thermal and power envelope. Their memory architecture must balance fast access to operating-system and application assets with enough working memory for rendering, tracking and interaction.",
+      "needs": [
+        {
+          "title": "Separate storage from working memory",
+          "description": "UFS or eMMC stores firmware, operating-system files, applications and local assets. LPDDR is working memory used by the SoC during runtime. They solve different problems and must be selected as a compatible platform pair."
+        },
+        {
+          "title": "Evaluate the complete power and thermal budget",
+          "description": "Check active and standby power, package height, PCB area, sustained read behaviour and the thermal design of the enclosure. A high peak bandwidth number alone does not establish suitability for a fanless or wearable design."
+        },
+        {
+          "title": "Use the host platform as the decision gate",
+          "description": "Confirm the SoC storage interface, supported UFS generation, memory type, data rate, routing constraints and software support. General-purpose UFS options published on the site are UFS 2.2, FBGA153, -25°C to +85°C, with capacities from 64GB to 512GB."
+        }
+      ],
+      "faq": [
+        {
+          "question": "Does UFS replace LPDDR?",
+          "answer": "No. UFS is non-volatile storage; LPDDR is volatile system memory."
+        },
+        {
+          "question": "Is the published general-purpose UFS qualified for automotive temperatures?",
+          "answer": "No such conclusion should be drawn. The listed general-purpose UFS range is -25°C to +85°C."
+        },
+        {
+          "question": "What defines the right storage capacity for XR?",
+          "answer": "OS footprint, application assets, offline media, update partitions, logging and expected product life."
+        }
+      ],
+      "ctaBody": "Provide the SoC, target form factor, storage interface, memory type, capacity, standby-power target and operating temperature for an architecture review.",
+      "seoTitle": "XR / AR Spatial Computing | Embedded Storage Solutions | Fundamental",
+      "metaDescription": "Explore embedded UFS and LPDDR options for AR glasses and XR headsets, with attention to bandwidth, package size, standby power and SoC compatibility."
+    },
+    {
+      "application": "tablet",
+      "articleSlug": "smart-tablet-storage",
+      "headline": "eMMC, UFS and LPDDR options for education, retail and enterprise tablets",
+      "intro": "Smart tablets serve education, retail, field-service and enterprise mobility. A tablet may need to boot quickly, run multiple applications, store offline content and receive long-term software updates. The right memory configuration depends on the processor, operating system, display workload, target price and product lifecycle.",
+      "needs": [
+        {
+          "title": "Choose the storage interface by platform tier",
+          "description": "eMMC can be suitable for cost-sensitive designs and host platforms built around eMMC. UFS may be considered for platforms that support the required UFS generation and need stronger random or sequential storage performance. Interface selection must follow the SoC and board design."
+        },
+        {
+          "title": "Size the capacity around user behaviour",
+          "description": "Account for the OS image, application bundle, offline learning materials, media, update slots and user data. Avoid choosing capacity from the OS footprint alone; reserve space for updates and operational headroom."
+        },
+        {
+          "title": "Treat LPDDR as a separate design choice",
+          "description": "System memory capacity and data rate affect multitasking and application responsiveness. Confirm the SoC-supported LPDDR generation, density, speed grade, package and power rails."
+        }
+      ],
+      "faq": [
+        {
+          "question": "Should a tablet always use UFS instead of eMMC?",
+          "answer": "No. The host platform and product positioning determine whether UFS is supported and whether its performance benefit justifies the added cost."
+        },
+        {
+          "question": "Can I choose LPDDR independently of the SoC?",
+          "answer": "No. Density, speed, package, voltage and timing support must match the host platform."
+        },
+        {
+          "question": "What capacity is best for an education tablet?",
+          "answer": "It depends on the OS, offline course content, application set and update policy. Use a capacity budget rather than a generic rule."
+        }
+      ],
+      "ctaBody": "Send the tablet SoC, operating system, target storage capacity, LPDDR requirement, annual volume and target launch date for candidate selection.",
+      "seoTitle": "Smart Tablet | Embedded Storage Solutions | Fundamental",
+      "metaDescription": "Compare eMMC, UFS and LPDDR for smart tablets used in education, retail and enterprise mobility. Select memory around the host platform and workload."
+    },
+    {
+      "application": "watch",
+      "articleSlug": "smartwatch-wearable-memory",
+      "headline": "ePOP integrated eMMC and DRAM for smartwatches, fitness bands and TWS devices",
+      "intro": "Wearable devices have strict limits on PCB area, thickness, battery capacity and thermal dissipation. The memory subsystem must support firmware, apps, sensor data and user interaction without consuming unnecessary board space. ePOP integrates non-volatile storage and DRAM in a single package, which can simplify compact wearable designs.",
+      "needs": [
+        {
+          "title": "Use integration to reduce board complexity",
+          "description": "The published ePOP family combines eMMC 5.1 with LPDDR3 or LPDDR4X in a stacked package. This may reduce the footprint compared with discrete memory components, but the exact board-area benefit depends on the original reference design and routing."
+        },
+        {
+          "title": "Choose the combination that matches the SoC",
+          "description": "Published configurations include eMMC 5.1 + LPDDR3 at 8GB + 8Gb, 32GB + 8Gb and 64GB + 8Gb, plus eMMC 5.1 + LPDDR4X at 32GB + 16Gb and 64GB + 16Gb. Confirm the host memory interface and supported DRAM timing before selection."
+        },
+        {
+          "title": "Review package height and operating range",
+          "description": "The public table lists 136-ball LPDDR3 options at 10 × 10 × 0.9mm and 144-ball LPDDR4X options at 8 × 9.5mm, with package thickness varying by configuration. The published operating range is -25°C to +85°C. Confirm the exact configuration datasheet before PCB release."
+        }
+      ],
+      "faq": [
+        {
+          "question": "What does ePOP integrate?",
+          "answer": "The published family stacks eMMC storage and LPDDR DRAM in one package."
+        },
+        {
+          "question": "Are these ePOP configurations automotive-grade?",
+          "answer": "The published ePOP temperature range is -25°C to +85°C. Do not describe them as automotive-grade without separate part-level evidence."
+        },
+        {
+          "question": "Are full ordering PNs published?",
+          "answer": "The current public series table lists configurations and package data but does not display full orderable PNs. Request the current selector or datasheet."
+        }
+      ],
+      "ctaBody": "Share the wearable SoC, DRAM generation, required eMMC capacity, package height limit and annual demand so the team can check the appropriate ePOP configuration.",
+      "seoTitle": "Smartwatch & Wearables | Embedded Storage Solutions | Fundamental",
+      "metaDescription": "Discover ePOP integrated storage and DRAM configurations for smartwatches, fitness bands and TWS devices, including package size and temperature range."
+    },
+    {
+      "application": "set-top-box",
+      "articleSlug": "smart-set-top-box-ott-storage",
+      "headline": "Embedded flash and system memory for 4K set-top boxes and OTT devices",
+      "intro": "Smart set-top boxes and OTT devices run a system image, streaming applications, service components and user configuration. Some products also support local caching or recording. Their storage architecture should separate boot requirements from optional high-write recording workloads.",
+      "needs": [
+        {
+          "title": "Size the system partition",
+          "description": "Estimate the bootloader, operating system, update images, application bundle, certification data and user settings. Leave room for A/B update strategies and rollback if the software architecture requires them."
+        },
+        {
+          "title": "Choose a managed or raw flash architecture deliberately",
+          "description": "eMMC provides managed flash storage and may simplify the host design where the SoC supports the interface. SPI NAND may be considered for firmware or boot storage where the controller, ECC, bad-block management and software stack support the chosen part."
+        },
+        {
+          "title": "Keep video recording separate",
+          "description": "A device that records local video has a different write profile from a device that only streams content. Do not recommend a standard system eMMC as a continuous recording medium without workload and endurance validation."
+        }
+      ],
+      "faq": [
+        {
+          "question": "Can SPI NAND directly replace eMMC?",
+          "answer": "Not automatically. SPI NAND usually requires host-side NAND management, ECC and bad-block handling. Verify the SoC and software architecture."
+        },
+        {
+          "question": "Does 4K streaming require large local storage?",
+          "answer": "Not necessarily. Streaming cache, offline downloads and local recording create different capacity and write requirements."
+        },
+        {
+          "question": "Which memory holds video recording?",
+          "answer": "Use a recording medium specifically validated for sustained write bandwidth and endurance, separate from boot storage."
+        }
+      ],
+      "ctaBody": "Provide the SoC, boot architecture, OS and app image size, update strategy, optional recording requirement and target capacity for a storage review.",
+      "seoTitle": "Smart Set-top Box & OTT | Embedded Storage Solutions | Fundamental",
+      "metaDescription": "Plan embedded storage for 4K set-top boxes and OTT devices. Separate system flash, application data and optional local recording requirements."
+    },
+    {
+      "application": "security",
+      "articleSlug": "security-surveillance-ip-camera-nvr",
+      "headline": "Separate system boot storage from continuous video-recording media",
+      "intro": "Security cameras and network video recorders have two distinct storage jobs. The system partition stores boot firmware, operating-system files, configuration and logs. The recording medium stores video streams and experiences sustained writes and cyclic overwrite. Treating these as one requirement can lead to the wrong media choice.",
+      "needs": [
+        {
+          "title": "Calculate the recording workload",
+          "description": "Estimate bitrate per camera, channel count, recording hours per day, retention period, motion-triggered recording ratio and overwrite policy. Convert this workload into capacity and write-endurance requirements before comparing products."
+        },
+        {
+          "title": "Keep system storage independent",
+          "description": "eMMC or SPI flash may be considered for firmware and system files if the host platform supports the interface. The recording medium must be validated for sustained write performance, endurance, temperature, retention and filesystem behaviour."
+        },
+        {
+          "title": "Validate the complete recording system",
+          "description": "Test bitrate spikes, simultaneous streams, cyclic overwrite, unexpected power events, card/drive health reporting and recovery. Confirm compatibility with the camera or NVR controller and the intended recording format."
+        }
+      ],
+      "faq": [
+        {
+          "question": "Can eMMC be used for continuous video recording?",
+          "answer": "It depends on the exact part, workload and endurance calculation. Do not assume a system eMMC is suitable for recording."
+        },
+        {
+          "question": "How do I estimate surveillance storage capacity?",
+          "answer": "Use bitrate × recording time × number of channels, then account for filesystem overhead, retention policy and overwrite margin."
+        },
+        {
+          "question": "What should H-FLASH product claims include?",
+          "answer": "Exact capacity, interface, speed class, endurance specification, operating temperature, warranty and qualification evidence."
+        }
+      ],
+      "ctaBody": "Send camera resolution, bitrate, channel count, recording hours, retention target, operating temperature and host platform to size the system and recording media separately.",
+      "seoTitle": "Security Surveillance | Embedded Storage Solutions | Fundamental",
+      "metaDescription": "Select storage for IP cameras and NVR systems by separating firmware storage from continuous recording media, write endurance and cyclic overwrite."
+    },
+    {
+      "application": "industrial",
+      "articleSlug": "industrial-control-plc-hmi",
+      "headline": "Industrial embedded flash for PLCs, HMIs and automation controllers",
+      "intro": "Industrial controllers and HMIs store boot firmware, control applications, configuration, event logs and field-update packages. They may be deployed for years in environments where service access is limited. Storage selection must therefore be based on measured workload and recovery requirements.",
+      "needs": [
+        {
+          "title": "Understand what is written and how often",
+          "description": "Separate firmware writes, configuration changes, event logs, recipes and historian data. Identify high-frequency partitions and avoid treating every byte as an equal workload. Use pSLC candidates only where the workload and capacity justify them."
+        },
+        {
+          "title": "Test loss-of-power scenarios",
+          "description": "Validate brownout behaviour, interrupted writes, filesystem consistency, boot recovery and application rollback. Check whether the selected device provides the required data-protection features and whether the system architecture uses them correctly."
+        },
+        {
+          "title": "Verify interface and lifecycle",
+          "description": "Confirm eMMC generation and mode, host-controller support, voltage, package, temperature grade and firmware compatibility. For long-life controls, create a change-notification and alternate-source review process."
+        }
+      ],
+      "faq": [
+        {
+          "question": "Should PLC firmware and runtime logs share one partition?",
+          "answer": "That is a system architecture decision. Separate partitions can help manage updates, retention and write hotspots, but must be validated with the filesystem and controller."
+        },
+        {
+          "question": "Does pSLC guarantee a specific lifetime?",
+          "answer": "No. Lifetime depends on the exact part specification, workload, temperature, write amplification and system behaviour."
+        },
+        {
+          "question": "What is the most important qualification test?",
+          "answer": "There is no single test. Include power interruption, recovery, endurance, temperature, data integrity and host compatibility."
+        }
+      ],
+      "ctaBody": "Share the PLC or controller SoC, interface mode, system image size, daily write volume, temperature range and service-life target.",
+      "seoTitle": "Industrial Control | Embedded Storage Solutions | Fundamental",
+      "metaDescription": "Review embedded eMMC options for PLCs, HMIs and industrial controllers, with focus on write workload, power-loss recovery and host compatibility."
+    },
+    {
+      "application": "ai-edge",
+      "articleSlug": "edge-ai-intelligent-computing-storage",
+      "headline": "Storage and working memory for edge inference, machine vision and compact AI systems",
+      "intro": "Edge AI systems keep inference close to sensors, machines and users. They may store operating systems, AI models, application packages, local caches and diagnostic logs while relying on DRAM for active inference. The memory design should reflect model size, update frequency, read patterns, sustained writes and enclosure thermal limits.",
+      "needs": [
+        {
+          "title": "Separate model storage from inference memory",
+          "description": "UFS or eMMC stores models, applications and system images. LPDDR supplies working memory for the SoC or accelerator. Model loading speed, inference memory capacity and sustained accelerator bandwidth are different constraints."
+        },
+        {
+          "title": "Size storage for model lifecycle",
+          "description": "Estimate the number and size of models, version retention, update staging, rollback copy, logs and local cache. A/B model updates may require additional free capacity. Measure the real boot-to-first-inference path on the selected platform."
+        },
+        {
+          "title": "Account for thermal and write behaviour",
+          "description": "Fanless enclosures can constrain sustained performance and component temperature. Map log and video-cache writes, then validate throttling, endurance and data integrity under the real thermal profile."
+        }
+      ],
+      "faq": [
+        {
+          "question": "Does an AI model need to be loaded entirely into LPDDR?",
+          "answer": "That depends on the model, runtime, accelerator and memory architecture. UFS/eMMC storage and LPDDR working memory have distinct roles."
+        },
+        {
+          "question": "Is Automotive UFS automatically the best for industrial AI?",
+          "answer": "No. Verify host support, temperature, cost, qualification and workload. A general-purpose UFS or eMMC may be more appropriate."
+        },
+        {
+          "question": "What benchmark should be used?",
+          "answer": "Measure cold boot, model load, first-inference latency, sustained read/write, thermal behaviour and update/rollback in the actual system."
+        }
+      ],
+      "ctaBody": "Provide the SoC/AI accelerator, model size, model update policy, target boot-to-inference time, storage interface, LPDDR requirement and enclosure temperature.",
+      "seoTitle": "Edge AI & Intelligent Computing | Embedded Storage Solutions | Fundamental",
+      "metaDescription": "Plan storage and memory for edge AI inference systems, including model loading, local caching, sustained writes and the thermal budget."
+    },
+    {
+      "application": "networking",
+      "articleSlug": "networking-equipment-gateway-storage",
+      "headline": "Boot flash and managed storage for switches, gateways and network terminals",
+      "intro": "Network switches, industrial routers, 5G gateways and optical terminals depend on embedded flash for boot firmware, operating-system images, configuration and event records. Storage should be sized for the full firmware lifecycle, including staged updates and rollback—not simply the initial image size.",
+      "needs": [
+        {
+          "title": "Plan for redundant firmware images",
+          "description": "Calculate the active image, update image, recovery image and reserved metadata. Confirm the boot ROM and SoC support the selected flash interface and capacity. If the design uses SPI NAND, verify ECC, bad-block management and bootloader support."
+        },
+        {
+          "title": "Protect configuration and logs",
+          "description": "Identify what must survive power interruption, how frequently it changes and whether it is written atomically. Test configuration recovery and update rollback under power events."
+        },
+        {
+          "title": "Match environment and service life",
+          "description": "Check temperature, endurance, retention, package, voltage and supply lifecycle against installation conditions. Outdoor gateways and sealed enclosures may have different thermal constraints from indoor networking equipment."
+        }
+      ],
+      "faq": [
+        {
+          "question": "Is SPI NAND a drop-in replacement for NOR or eMMC?",
+          "answer": "No. Boot architecture, ECC, bad-block management, driver support and host-controller compatibility must be reviewed."
+        },
+        {
+          "question": "How much capacity is needed for dual-image firmware?",
+          "answer": "At minimum, budget for the active image, update image and metadata, then add recovery and growth headroom required by the software architecture."
+        },
+        {
+          "question": "Can general-purpose UFS be used outdoors?",
+          "answer": "Only if the exact temperature, thermal and environmental limits fit the deployment. The published general-purpose family lists -25°C to +85°C."
+        }
+      ],
+      "ctaBody": "Send the SoC, boot-medium interface, firmware size, dual-image/rollback policy, operating temperature and target service life.",
+      "seoTitle": "Networking Equipment | Embedded Storage Solutions | Fundamental",
+      "metaDescription": "Choose embedded flash for network switches, 5G gateways and industrial routers. Plan firmware images, rollback, configuration integrity and temperature."
+    },
+    {
+      "application": "smart-home",
+      "articleSlug": "smart-home-control-hubs",
+      "headline": "Embedded memory for home gateways, appliance panels and smart-home hubs",
+      "intro": "Smart-home products range from simple connected appliances to Linux-based gateways and interactive control hubs. The memory design should reflect the software stack, local data requirements, wireless functions, update strategy and manufacturing cost. There is no single storage configuration suitable for every smart-home device.",
+      "needs": [
+        {
+          "title": "Segment devices by software complexity",
+          "description": "A lightweight controller may require only a small boot and firmware store. A home gateway or smart display may need a managed storage device for a larger OS, applications and local configuration. A robot vacuum may also require local maps and sensor-related data."
+        },
+        {
+          "title": "Balance capacity, power and cost",
+          "description": "Estimate the OS and application footprint, log retention, map or media cache, update slots and user data. Confirm standby power, package footprint, operating temperature and host support."
+        },
+        {
+          "title": "Plan for OTA updates and serviceability",
+          "description": "Define how firmware is staged, verified, rolled back and recovered. Validate unexpected power interruption and the expected update count over the product life."
+        }
+      ],
+      "faq": [
+        {
+          "question": "Do all smart-home devices need eMMC?",
+          "answer": "No. Some simple controllers may use smaller flash architectures. Select according to host, software and data needs."
+        },
+        {
+          "question": "Should robot-vacuum maps be stored in flash?",
+          "answer": "The storage architecture depends on map size, write frequency, retention, power-loss handling and system design."
+        },
+        {
+          "question": "What is important for mass-market appliances?",
+          "answer": "Cost, availability, package, power, platform compatibility, update strategy and product lifecycle."
+        }
+      ],
+      "ctaBody": "Tell us the product type, SoC, OS, local-data requirement, memory interface, volume forecast and target cost range.",
+      "seoTitle": "Smart Home & Control Hubs | Embedded Storage Solutions | Fundamental",
+      "metaDescription": "Select embedded memory for smart-home hubs and connected appliances by operating system size, local data, power budget and product volume."
+    },
+    {
+      "application": "consumer",
+      "articleSlug": "consumer-electronics-embedded-memory",
+      "headline": "eMMC, UFS and LPDDR for connected consumer devices",
+      "intro": "Connected consumer electronics include smart displays, handheld terminals, media devices and many products with embedded operating systems. Their storage and memory requirements vary by application responsiveness, local content, update size, battery constraints and target bill of materials.",
+      "needs": [
+        {
+          "title": "Select eMMC or UFS based on the host",
+          "description": "eMMC is a managed storage option for platforms designed around that interface. UFS can serve higher-performance designs where the SoC supports the selected generation. Compare real workload performance and software integration rather than relying on interface labels alone."
+        },
+        {
+          "title": "Match DRAM to the processor",
+          "description": "LPDDR capacity and data rate must be supported by the SoC and board. Consider multitasking, graphics, video and AI workloads, together with power states and package constraints."
+        },
+        {
+          "title": "Plan capacity across the device lifecycle",
+          "description": "Include system images, applications, offline content, user data, update staging, logs and reserved space. Verify data retention, endurance and temperature limits for the actual product category."
+        }
+      ],
+      "faq": [
+        {
+          "question": "What is the difference between eMMC and UFS?",
+          "answer": "Both are managed non-volatile storage interfaces, but their architecture, performance and host requirements differ. Select based on SoC support and measured workload."
+        },
+        {
+          "question": "Does more LPDDR always make a device faster?",
+          "answer": "Not necessarily. Capacity must fit the software workload, while performance also depends on data rate, controller, memory channels and system design."
+        },
+        {
+          "question": "Can the same memory part be used in every consumer product?",
+          "answer": "No. Temperature, package, power, host interface, lifecycle and reliability requirements differ by product."
+        }
+      ],
+      "ctaBody": "Share the product category, processor, storage interface, target capacity, LPDDR requirement, operating temperature and volume forecast.",
+      "seoTitle": "Consumer Electronics | Embedded Storage Solutions | Fundamental",
+      "metaDescription": "Compare eMMC, UFS and LPDDR for connected consumer electronics. Match interface, performance, capacity, power and package to the host platform."
+    },
+    {
+      "application": "medical",
+      "articleSlug": "medical-device-embedded-storage",
+      "headline": "Embedded storage for healthcare equipment with system-level validation",
+      "intro": "Medical equipment may store operating software, configuration, measurement records, device logs and service data. Storage selection must be part of the device risk-management and validation process. A component’s industrial temperature range or general reliability features do not automatically establish medical-device certification.",
+      "needs": [
+        {
+          "title": "Define data criticality and retention",
+          "description": "Identify which records are safety- or service-relevant, how long they must be retained, how frequently they are written and what backup or export mechanisms exist. Distinguish measurement data from diagnostic logs and temporary caches."
+        },
+        {
+          "title": "Validate update and recovery behaviour",
+          "description": "Test firmware updates, interrupted writes, power-loss events, filesystem recovery, data integrity checks and service procedures on the final device. Define how the system detects and reports storage faults."
+        },
+        {
+          "title": "Review component evidence and regulatory scope",
+          "description": "Confirm the exact part datasheet, material declarations, traceability, change-control process and qualification evidence required by the device manufacturer. Medical certification applies to the relevant device and regulatory process; do not imply that a memory component is medically certified unless documented."
+        }
+      ],
+      "faq": [
+        {
+          "question": "Does industrial eMMC have medical certification?",
+          "answer": "Not by virtue of being industrial or wide-temperature. Check the exact component documentation and the device-level regulatory requirements."
+        },
+        {
+          "question": "Can logs and patient-related records share storage?",
+          "answer": "That is a device architecture and risk-management decision. Define retention, integrity, security, export and backup requirements first."
+        },
+        {
+          "question": "What documents should be requested?",
+          "answer": "Current datasheet, material/compliance declarations where applicable, traceability and change-control information, plus any customer-specific qualification evidence."
+        }
+      ],
+      "ctaBody": "Provide device type, SoC, data criticality, retention policy, write workload, temperature and required documentation so the storage can be assessed within the device validation process.",
+      "seoTitle": "Medical Devices | Embedded Storage Solutions | Fundamental",
+      "metaDescription": "Plan embedded storage for medical equipment around data integrity, recovery, service life and system validation. Storage use does not imply medical certification."
+    },
+    {
+      "application": "automotive",
+      "articleSlug": "automotive-electronics-adas-telematics",
+      "headline": "Storage architecture for ADAS controllers, telematics and in-vehicle electronics",
+      "intro": "Automotive electronics span high-performance ADAS computers, telematics units, connected terminals and dedicated control modules. These systems do not share one storage profile. Some need high-throughput access to large software and data assets; others prioritize reliable boot, compact capacity and predictable long-term operation.",
+      "needs": [
+        {
+          "title": "Segment the vehicle architecture",
+          "description": "ADAS domain controllers and advanced cockpit computers may require high-performance UFS when the SoC supports the interface. Telematics and other control units may use eMMC or other flash architectures based on capacity, boot design and software needs."
+        },
+        {
+          "title": "Verify grade and qualification per ordering code",
+          "description": "Use the published temperature grade and qualification evidence for the exact part. Automotive-grade UFS currently lists selected 64GB, 128GB and 256GB configurations at -40°C to +105°C. Wide-temperature eMMC has both -40°C to +105°C and -40°C to +85°C variants."
+        },
+        {
+          "title": "Treat recording as a separate workload",
+          "description": "Dashcam or event-recording functions can impose sustained write workloads that differ from ordinary system storage. Specify write bandwidth, endurance, cyclic overwrite and data-retention requirements separately; evaluate the recording medium on its own datasheet."
+        }
+      ],
+      "faq": [
+        {
+          "question": "Is UFS 3.1 always required for ADAS?",
+          "answer": "No. The SoC, data path, operating system, workload and project requirements determine the required interface and performance."
+        },
+        {
+          "question": "Can wide-temperature eMMC be called automotive-qualified?",
+          "answer": "Only if the exact ordering code has the applicable automotive qualification evidence. Temperature range alone is insufficient."
+        },
+        {
+          "question": "Should dashcam recording use the same storage as the OS?",
+          "answer": "Not by default. Evaluate recording bandwidth, endurance, capacity and recovery independently from the system boot partition."
+        }
+      ],
+      "ctaBody": "Send the vehicle ECU type, SoC, storage interface, capacity, temperature profile, write workload, programme qualification requirements and target SOP.",
+      "seoTitle": "Automotive Electronics, ADAS & Telematics | Embedded Storage Solutions | Fundamental",
+      "metaDescription": "Compare automotive UFS and wide-temperature eMMC for ADAS, telematics and in-vehicle electronics. Confirm qualification and host compatibility per part."
+    }
+  ]
+}
