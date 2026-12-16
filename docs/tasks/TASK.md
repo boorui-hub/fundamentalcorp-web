@@ -1,3 +1,74 @@
+# FAE 审核工作流（fae-review-workflow）：审核状态/范围/双人复核/复验契约内核
+
+日期：2026-12-16。分支 `feature/cross-reference`；用户确认 visible-spec-compare 的 human 门后要求继续未完成任务。按规划顺序 1–5 已落地、7 已有可见对比页，本轮实施第 6 项 `fae-review-workflow`。纯契约内核，不改 schema/CMS/模板。
+
+## 依据与现状（动手前核实）
+
+| 项 | 现状 | 证据 |
+|---|---|---|
+| 审核状态机 | `draft → pending_data_review → pending_fae_review → needs_customer_info / approved_limited_scope / rejected / no_verified_match → published_or_shared → revalidation_required / withdrawn` | `docs/Fundamental_Cross_Reference_Project_Plan_2026-12-15/07_FAE_Workflow/FAE_REVIEW_WORKFLOW.md:5` |
+| 审核范围 | 必须记录双料号、Datasheet 版本、主控/板卡/固件/封装/Ball Map/电源/IO/时序/温度/负载/容量/用途、测试证据、适用范围与限制 | 同上 §2 |
+| 决策语义 | 仅限特定项目通过必须写明项目与条件；不得提升为全客户通用结论 | 同上 §3 |
+| 双人复核 | 普通非车规 eMMC 功能候选至少 1 名 FAE + 数据管理员确认来源；Pin-to-Pin 需第二审核人复核 Ball Map/电气；车规/安全关键/医疗需相应资质负责人 | 同上 §4 |
+| 复验触发 | Datasheet/PN 后缀、PCN/EOL/NRND/供货、主控/PCB/固件/OS/温度、现场失效/投诉、测试方法/验收标准变化 | 同上 §5 |
+| 角色权限 | Data Admin 不得单独批工程结论；FAE 不改原始厂商证据；Sales 只看获准展示信息；Customer 只见自己项目/文件；Admin 敏感操作留审计 | 同上 §6 |
+| 可复用内核 | `Role` / `canApproveMapping` / `AuditAction`（C01）；`CandidateClass` / `parsePartIdentity`（change 5） | `lib/cross-reference-governance.ts`、`lib/cross-reference-matching.ts` |
+| 硬规则 | 不改 schema/CMS/模板/契约类型；不输出兼容百分比或单一分数；不替代人工审批 | AGENTS §4/§6 |
+
+## 影响面说明（AGENTS §6）
+
+本轮**不改** `payload-types.ts`、`collections/**`、`templates/contracts.ts`、数据库与迁移。新增纯函数模块 `lib/fae-review-workflow.ts` 与单测 `tests/fae-review-workflow.test.ts`；只消费显式 typed 入参，不读 CMS，不写文件，不引入依赖。对公共数据结构零改动。
+
+## 本轮定位
+
+交付 FAE 审核的存储无关契约：状态机转换、审核记录完整性、决策到状态映射、按风险分级的最小审核人要求、重新验证触发检测、角色权限与客户可见信息裁剪。不做真实审核页面、不写工单、不发邮件、不改 CMS 权限。
+
+## 关键设计决定
+
+1. **状态机与治理内核一致**：复用 `MappingWorkflow` 的语义并扩展 `needs_customer_info`、`no_verified_match`、`published_or_shared` 等审核态；非法跳转拒绝，不跳级。
+2. **审核不是相似度确认**：缺任一必填审核范围字段 → 不完整，不得进入批准；批准必须写明项目范围、限制与客户验证步骤。
+3. **Pin-to-Pin / 高风险加签**：Pin-to-Pin 必须 FAE + 第二技术审核人；Automotive / safety-critical / medical 必须由 `fae_owner` 且具备对应资质批准，单名普通 FAE 不足。
+4. **决策不越权**：`approved_for_specific_project` 只能映射到 `approved_limited_scope`，不得直接跳到 `published_or_shared`；`no_verified_match` 与 `rejected` 不产生批准结论。
+5. **角色边界**：Data Admin 不能单独批准工程结论；FAE 不能修改原始厂商证据；Sales 只能看到已批准且允许客户展示的字段；Customer 只能见自己项目。
+6. **复验显式**：任一触发条件变化返回 `revalidation_required` 及触发项；旧结论保留但不再视为当前有效。
+7. **不编造**：空记录返回缺失列表，不生成审核人、测试报告、范围或结论。
+
+## 影响面
+
+| 文件 | 改什么 |
+|---|---|
+| `lib/fae-review-workflow.ts`（新） | 状态机、审核完整性、审核要求、决策映射、复验触发、角色权限、客户可见裁剪纯函数 |
+| `tests/fae-review-workflow.test.ts`（新） | 上述契约断言，先失败再实现 |
+| `docs/tasks/TASK.md` | 本节 |
+| `spec/test-baseline.json` | 由 `npm run baseline` 上调 |
+
+不改 schema / migrations / payload-types / collections / templates / CSS / 配置；不碰保护路径；不新增依赖。
+
+## 验收标准
+
+1. 状态只能按审核流程合法转换；不合法跳转返回失败且不改变状态。
+2. 审核范围必填字段缺失 → 不完整并列出缺失项；批准必须有项目范围、限制、客户验证步骤与测试证据。
+3. 普通候选至少 1 名指定 FAE；Pin-to-Pin 必须第二审核人；高风险项目必须升级至具备对应资质的 `fae_owner`。
+4. `approved_for_specific_project` 只到 `approved_limited_scope`，不允许自动公开或提升为通用结论。
+5. 任一复验触发条件变化 → `revalidation_required` 并返回触发项；无变化不误报。
+6. 角色权限符合 §6；客户不可见内部字段，Sales 仅见获准展示字段。
+7. 空输入不编造审核人、证据或结论。
+8. `npm test` / `typecheck` / `gate` 通过；baseline 上调；停在 verification。
+
+## 明确不做
+
+- 不做审核 UI、工单、通知、邮件、CMS 权限或数据库迁移。
+- 不自动批准、不替 FAE/owner 签名、不生成测试报告或客户文件。
+- 不改 `openspec/` 包；不删除或弱化已有测试断言。
+
+## 真实运行记录 · 2026-12-16
+
+- `npx tsx --test tests/fae-review-workflow.test.ts`：先确认模块缺失导致红测，实现后 11/11 通过。
+- `npm test`：258/258 通过；`npm run typecheck`：通过；`npm run baseline`：基线升至 43 文件 / 276 用例 / 993 断言；`npm run gate`：六项 required 检查全部 PASS。
+- 阶段：已完成 `verification`，并于 2026-12-16 由人工确认 `human`；本轮未推送、未碰生产数据。
+
+---
+
 # 真实料号规格对比（visible-spec-compare）：用现有 CMS 数据做客户可见效果
 
 日期：2026-12-15。分支 `feature/cross-reference`。用户在看完实测评估后明确选择"用现有真实数据做可见功能"：把已写的匹配/证据内核接到现有 116 个真实产品上，做一个浏览器里能看到"真实料号规格对比 + 判定依据"的页面与 API。**不编造竞品数据**。
