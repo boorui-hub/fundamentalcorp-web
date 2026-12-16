@@ -1,3 +1,63 @@
+# FORESEE / H-FLASH 产品主数据（foresee-hflash-product-master）：规范化契约内核
+
+日期：2026-12-15。分支 `feature/cross-reference`；C01 已完成含 human 门并提交 `6bcb00a`。用户授权 A 方案：保留 human 门、逐个 Change 推进、每个到 verification 停下。C02 按主提示词命名实施。
+
+## 依据与现状（动手前核实）
+
+| 项 | 现状 | 证据 |
+|---|---|---|
+| 库存品牌数据 | 官方订货码只有 FORESEE 段（FEMDNN/FEMDM/FEMDR/FSEIA/FEMJNM/FEMKNN/FEUDNN/FEUDM/FS35ND/F35/FLXC/FAP）；**无 H-FLASH 产品数据** | `lib/foresee-pn.ts:53-66`、`lib/longsys-spec-catalog.json`（0 处 H-FLASH） |
+| 品牌文案 | `lib/page-copy.ts:9` 写作 "H-FLASN"（拼写错），非结构化品牌字段 | `lib/page-copy.ts:9` |
+| 现有产品模型 | `Products` 有 modelNumber / series / lifecycle / specificationsConfirmed / isSample / publicationStatus；发布门已要求型号+系列+参数确认 | `collections/index.ts:23`、`payload.config.ts:19` |
+| 已有规范化函数 | `normalizePn`（part-registry:34）、`parsePartIdentity`（matching:173）、`isForeseeCode`/`vendorOf`（foresee-pn:77-86）、`isOrderableIdentity`（governance:68） | 均已测试 |
+| Schema 开放决策 | `openspec/.../design.md`:73 列出"现有 CMS collection 能否承载规范模型，还是需独立关系 schema"为未决，需 owner 批准 | C01 design.md |
+| 硬规则 | 不改 schema / payload-types 不手改 / 不建迁移 / 不虚构产品与 Datasheet URL | AGENTS.md §4 |
+
+## 影响面说明（AGENTS §6：公共数据结构先说明）
+
+本轮**不改** `payload-types.ts`、`collections/**`、`templates/contracts.ts`。新增纯函数模块 `lib/product-master.ts`，只消费显式 typed 入参；不新增运行时依赖。对公共数据结构零改动，后续待 C01 的 schema 开放决策由 owner 拍板后再单独 Change 接入 collection。
+
+## 本轮定位
+
+C02 目标是把 FORESEE / H-FLASH 产品主数据规范化。真实库存只有 FORESEE 且 H-FLASH 无数据，所以本轮不编造 H-FLASH 记录，只交付**与存储无关的规范化契约**：品牌分离（自有品牌 vs 竞品）、精确 PN vs 系列级记录区分、后缀保留、Draft/Sample 不得升级为可推荐 SKU、供货状态独立、关键规格必须有出处。这些是后续把 `Products` / `CrossBrandParts` 映射进规范模型的前置纯函数。
+
+## 关键设计决定
+
+1. **不虚构数据**：H-FLASH 作为品牌枚举存在，但未提供任何产品记录；`normalizeBrand` 仅做字符串归一，不生成料号。
+2. **身份分离**：复用 `parsePartIdentity` 的原始码/规范化键/后缀语义；系列级记录（series-level）明确标记为不可订货。
+3. **发布资格**：Draft / Sample / 未确认参数 / 系列概览不得进入"可公开推荐"集；与 `Collections.Products` 的发布门同语义（`collections/index.ts:23`）。
+4. **供货独立**：供货状态带时间戳与来源，不参与技术判定（与 C01 `isSupplyDimensionIndependent` 一致）。
+5. **证据要求**：关键规格缺值或出处缺失 → `insufficient`，不计 Pass（与 C05 `cross-reference-matching.ts` 一致）。
+6. **复用不重写**：品牌/系列判定调用 `foresee-pn`、`part-registry`；不复制其前缀表。
+
+## 影响面
+
+| 文件 | 改什么 |
+|---|---|
+| `lib/product-master.ts`（新） | 品牌归一、记录分类（exact/series/sample/draft）、可发布判定、规格完整度、供货状态纯函数 |
+| `tests/product-master.test.ts`（新） | 上述契约断言，先失败再实现 |
+| `docs/tasks/TASK.md` | 本节 |
+| `spec/test-baseline.json` | 由 `npm run baseline` 上调 |
+
+不改 schema / migrations / payload-types / 模板 / CSS / 配置；不碰保护路径；不新增运行时依赖。
+
+## 验收标准
+
+1. FORESEE 码归自有品牌；Samsung/Micron/SK hynix/Kioxia 归竞品；H-FLASH 作为独立品牌，无数据时返回空集而非编造。
+2. 精确 PN 保留后缀；系列级/概览记录标 series-level，不可订货。
+3. Draft / Sample / 未确认参数不得进入可公开推荐集。
+4. 规格缺值或缺出处 → insufficient，不计 Pass。
+5. 供货状态独立：变化不改技术结论，且带时间戳与来源。
+6. `npm test` / `typecheck` / `gate` 通过；baseline 上调；停在 human。
+
+## 明确不做
+
+- 不建 collection、不写迁移、不改 payload-types、不虚构 H-FLASH 产品或 Datasheet URL。
+- 不改 `openspec/` 包（schema 决策属 owner 人工门）。
+- 不做匹配/前台/AI/FAE 工作流（后续 C05/C07/C04/C06）。
+
+---
+
 # 跨域与数据治理（cross-reference-domain-and-data-governance）：领域契约内核
 
 日期：2026-12-15。用户导入 `C01-cross-reference-domain-governance-openspec.zip` 到 `openspec/`，选择启动 change 1 实施，并明确**本人批准，按纯契约范围实施**（视为 G5 授权）。本轮只写领域契约纯函数与单测，不改 schema、不迁移 DB、不写 CMS、不做前台。
