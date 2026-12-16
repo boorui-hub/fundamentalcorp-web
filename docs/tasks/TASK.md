@@ -1,3 +1,74 @@
+# 询盘与 CRM 转化（inquiry-crm-conversion）：Case/Ticket/CRM 字段/回执契约内核
+
+日期：2026-12-16。分支 `feature/cross-reference`；C06 已完成并提交 `e84449d`，用户要求继续。本轮实施规划第 8 项 `inquiry-crm-conversion` 的存储无关契约。不改 schema/CMS/邮件发送。
+
+## 依据与现状（动手前核实）
+
+| 项 | 现状 | 证据 |
+|---|---|---|
+| 转化入口 | Request FAE Review / Engineering Samples / Quote / Submit Additional Datasheet / Contact Sales；无结果可转人工寻源 | `08_Frontend_Conversion/FRONTEND_AND_CONVERSION.md:33-53` |
+| CRM 字段 | lead source、original brand/PN、category、target candidate、application、SoC、project stage、annual volume、sample requirement、delivery region、sales owner、FAE owner、case status、quote status、next action | 同上 §5 |
+| 转化原则 | 基础查询免注册；未看到价值前不索取过量个人信息；完整报告/FAE/样品时才收集业务资料；客户项目数据仅授权角色可见；无结果也作为商机 | 同上 §6、PRD FR-07 |
+| 现有实现 | `lib/lead.ts` 已有 `statuses` 与 `scoreLead`；`collections/index.ts` 的 `leads` 已存联系方式/来源/阶段/BANT/stageHistory；`/api/lead` 只接收站内表单 | `lib/lead.ts:4-9`、`collections/index.ts` |
+| 回执约束 | 自动邮件只说明已收到；不自动承诺技术结论或响应时限，除非 SLA 已批准 | FRONTEND_AND_CONVERSION §4 |
+| 硬规则 | 不改 schema / payload-types / collections；不写邮件；不编造 Ticket、SLA 或客户资料 | AGENTS §4/§6 |
+
+## 影响面说明（AGENTS §6）
+
+本轮**不改** `payload-types.ts`、`collections/**`、`templates/contracts.ts`、`/api/lead` 或数据库。新增纯函数模块 `lib/inquiry-conversion.ts` 与单测 `tests/inquiry-conversion.test.ts`；复用 `lib/lead.ts` 的 `statuses` 类型，不重复销售阶段枚举；不新增依赖。公共数据结构零改动。
+
+## 本轮定位
+
+交付询盘转化契约：基础搜索校验（免联系方式）、转化请求类型必填字段、无结果转人工寻源、Ticket/Case ID 唯一分配、CRM Case 构建、回执文案（仅已批准 SLA 才提响应时限）、客户项目数据可见性。不做表单 UI、邮件发送、CRM 推送或数据库写入。
+
+## 关键设计决定
+
+1. **基础查询免注册**：搜索校验只要求原厂品牌、完整 PN、器件类别、隐私确认；不要求姓名/邮箱/账号。
+2. **按请求类型收最小业务资料**：FAE 审核需应用/SoC/项目阶段；报价需年需求量/交付地区；样品需样品需求/交付地区；补充 Datasheet 需文档引用；Contact Sales / 人工寻源只收基础联系与需求。
+3. **Ticket ID 不透明且唯一**：格式 `IC-CR-YYYYMMDD-NNNN`，接收已有 ID 集合分配下一个未占用序号；不嵌入邮箱、PN 或项目信息。
+4. **CRM 字段完整映射**：转化成功输出统一 Case，保留原始 PN 大小写/后缀，写入 lead source、请求类型、case/quote 状态、next action、负责人占位（未分配为空）。
+5. **回执不越权承诺**：默认只确认收到；只有显式 `slaApproved=true` 且给出有效小时数才附加响应时限；不生成技术结论。
+6. **无结果不是空白**：无候选时动作集包含 `manual_sourcing`，不生成报价/样品直达；有候选时提供 FAE/样品/报价/补资料/联系销售。
+7. **客户数据最小可见**：仅案件本人、经客户授权且被分配的销售/FAE、管理员可见；Product Data Admin 不默认可见客户项目。
+8. **不编造**：缺必填项返回缺失列表与失败结果，不生成 Case ID、负责人或 SLA。
+
+## 影响面
+
+| 文件 | 改什么 |
+|---|---|
+| `lib/inquiry-conversion.ts`（新） | 搜索/转化校验、Ticket ID 分配、Case 构建、回执、无结果动作、可见性纯函数 |
+| `tests/inquiry-conversion.test.ts`（新） | 上述契约断言，先失败再实现 |
+| `docs/tasks/TASK.md` | 本节 |
+| `spec/test-baseline.json` | 由 `npm run baseline` 上调 |
+
+不改 schema / migrations / payload-types / collections / templates / CSS / 配置；不碰保护路径；不新增依赖。
+
+## 验收标准
+
+1. 基础搜索不要求账号、姓名或邮箱；缺品牌/PN/类别/隐私确认时列出缺失项。
+2. 各请求类型缺对应必填业务资料时拒绝创建 Case；资料齐全时创建成功。
+3. Ticket ID 唯一、不透明、不包含邮箱或 PN；与已有 ID 集合冲突时顺延序号。
+4. CRM Case 含全部约定字段，保留原始 PN 后缀与大小写；quote 请求初始 `quoteStatus=pending`，其他为 `not_requested`。
+5. 回执默认不含响应时限或技术结论；仅 `slaApproved=true` 且有效 SLA 时附加时限。
+6. 无结果动作含 `manual_sourcing`，有结果动作含 FAE/样品/报价等入口。
+7. 客户项目可见性符合最小权限；未授权或未分配返回 false。
+8. 空输入不编造 Case ID、负责人、SLA 或结论。
+9. `npm test` / `typecheck` / `gate` 通过；baseline 上调；停在 verification。
+
+## 明确不做
+
+- 不做询盘表单 UI、邮件发送、CRM 外部推送、附件上传或数据库写库。
+- 不改 `/api/lead`、`collections/`、`payload-types.ts` 或权限实现。
+- 不替代现有 `scoreLead` / `statuses`；不删除或弱化已有测试断言。
+
+## 真实运行记录 · 2026-12-16
+
+- `npx tsx --test tests/inquiry-conversion.test.ts`：先确认模块缺失导致红测；实现后先发现一处 nextAction 字符串不一致并按测试对齐，最终 8/8 通过。
+- `npm test`：266/266 通过；`npm run typecheck`：通过；`npm run baseline`：基线升至 44 文件 / 284 用例 / 1070 断言；`npm run gate`：六项 required 检查全部 PASS。
+- 阶段：已完成 `verification`，并于 2026-12-16 由人工确认 `human`；本轮未推送、未碰生产数据。
+
+---
+
 # FAE 审核工作流（fae-review-workflow）：审核状态/范围/双人复核/复验契约内核
 
 日期：2026-12-16。分支 `feature/cross-reference`；用户确认 visible-spec-compare 的 human 门后要求继续未完成任务。按规划顺序 1–5 已落地、7 已有可见对比页，本轮实施第 6 项 `fae-review-workflow`。纯契约内核，不改 schema/CMS/模板。
