@@ -1,3 +1,72 @@
+# 真实料号规格对比（visible-spec-compare）：用现有 CMS 数据做客户可见效果
+
+日期：2026-12-15。分支 `feature/cross-reference`。用户在看完实测评估后明确选择"用现有真实数据做可见功能"：把已写的匹配/证据内核接到现有 116 个真实产品上，做一个浏览器里能看到"真实料号规格对比 + 判定依据"的页面与 API。**不编造竞品数据**。
+
+## 依据与现状（动手前核实）
+
+| 项 | 现状 | 证据 |
+|---|---|---|
+| 真实产品 | products=116、part-records=90、series=8、documents=33；cross-brand-parts=0 | 只读 getPayload count |
+| 可用样本 | 已发布 + 非 Sample + 参数确认 + model 的真实料号，如 FS35ND04G-S2Y2QWFI000（4Gbit/SPI/WSON8/-40~85/3.3V/SLC/108MHz） | 只读 getPayload.find |
+| 产品字段 | modelNumber / category / capacity / interface / protocol / temperature / package / voltage / dimensions / dataRate / nandFlash / lifecycle | `payload-types.ts:406-457` |
+| 路由模式 | app/(frontend)/X/page.tsx → template.pages.X，无视图时自带 fallback 直出（如 `/search`） | `app/(frontend)/search/page.tsx:40-47` |
+| 现成内核 | `lib/cross-reference-matching.ts` 的 normalizeCapacity/normalizeTemperature/normalizeVoltage/normalizeInterfaceModes 与 classifyCandidate；`lib/datasheet-evidence.ts` 的 evidenceCompleteness | 已测试 |
+| 硬规则 | 不改 templates/contracts.ts（公共契约，影响五套模板）；不改 schema/CMS；样式不手改 public/templates/*/style.css；页面改动需 verify 脚本真实运行记录 | AGENTS §4/§5/§6 |
+
+## 影响面说明（AGENTS §6：公共数据结构）
+
+为避免改 `templates/contracts.ts`（会影响五套模板），本页采用 `/search` 的 **fallback 直出模式**：新增独立路由 `app/(frontend)/compare/page.tsx`，自带内联样式与模板无关的简洁表格；不注册到 `template.pages`，不改任何模板组件或 contracts。公共契约零改动。
+
+## 本轮定位
+
+做一个客户可见、可操作的"真实料号规格对比"：
+1. API `GET /api/compare?parts=A,B` —— 从真实 CMS 取两条已发布、非 Sample、参数确认的型号，逐字段规范化后给出 `match | differs | unknown` 与原始值，附判定依据（规则版本 + 哪些字段未知）。**只对比自有 FORESEE 型号，不输出替代/兼容结论**。
+2. 页面 `/compare` —— 两个料号输入（带真实料号 datalist 提示）、对比表格、依据说明、指向产品页与询盘的链接。英文优先、中文文案兜底。
+3. 复用 `lib/cross-reference-matching.ts` 的规范化纯函数，不另写一套。
+
+## 关键设计决定
+
+1. **只读真实数据**：`cms().find` 加 `publicationStatus=published`、`isSample!=true`、`specificationsConfirmed=true`；查不到的料号返回明确"未收录/未确认"，不猜测。
+2. **不碰替代结论**：页面与 API 文案固定为"规格对比/差异提示"，不含"兼容/替代/drop-in/百分比"（沿用 `CANDIDATE_LABELS` 边界）。
+3. **Unknown 不判等**：缺值字段标 `unknown`，不按默认相等处理。
+4. **不新增运行时依赖**：用 Next 内置路由 + 现有 `cms()`。
+5. **可验证**：新增 `scripts/verify-compare.ts`，对本地 3100 实测页面与 API，记录真实运行输出。
+
+## 影响面
+
+| 文件 | 改什么 |
+|---|---|
+| `lib/spec-compare.ts`（新，纯函数） | 两条规范化产品记录 → 逐字段 match/differs/unknown + 依据；单测 |
+| `tests/spec-compare.test.ts`（新） | 断言，先失败后实现 |
+| `app/api/compare/route.ts`（新） | 取真实 CMS 数据 → 调纯函数 → JSON；noindex 由页面侧处理 |
+| `app/(frontend)/compare/page.tsx`（新） | 服务端渲染对比 UI，自带样式，不碰模板契约 |
+| `scripts/verify-compare.ts`（新） | 本地 3100 真实运行验证 |
+| `docs/tasks/TASK.md` / `spec/test-baseline.json` | spec + baseline 上调 |
+
+不改 schema / payload-types / collections / templates/** / contracts.ts；不碰保护路径；不新增依赖。
+
+## 验收标准
+
+1. 页面 `/compare` 在 3100 返回 200，可输入两个真实料号，展示逐字段对比与依据。
+2. API 对真实料号返回 match/differs/unknown 三态；缺值字段为 unknown 不判等；查不到的料号明确报错。
+3. 页面与 API 不含"兼容/替代/drop-in/百分比"字样。
+4. `npm test` / `typecheck` / `gate` 通过；baseline 上调；`verify-compare.ts` 真实运行记录随交付。
+5. 阶段停在 human 前（verification）。
+
+## 明确不做
+
+- 不做竞品替代映射、不编造竞品数据、不输出兼容结论。
+- 不改模板契约与任何模板组件；不改 schema/CMS；不发邮件。
+
+## 真实运行记录 · 2026-12-16
+
+- `npx tsx scripts/verify-compare.ts`：通过。API 对 `F35SQA002G-WWT` 与 `FS35ND04G-S2Y2QWFI000` 返回 200，九字段中出现 `differs` 与 `unknown`；同料号仅有 `match`/`unknown`；未收录料号 404、单料号 400；页面在 1440×1000 与 390×844 均无横向溢出、无浏览器报错，判定、依据、noindex 与禁用词检查均通过。
+- 截图：`docs/verification/compare-desktop.png`、`docs/verification/compare-mobile.png`。
+- `npm test`：247/247 通过；`npm run typecheck`：通过；`npm run baseline`：基线升至 42 文件 / 265 用例 / 903 断言；`npm run gate`：六项 required 检查全部 PASS。
+- 阶段：已完成 `verification`，并于 2026-12-16 由人工确认 `human`；本轮未推送、未碰生产数据。
+
+---
+
 # Datasheet 证据与版本管线（datasheet-evidence-version-pipeline）：证据/校验/版本契约内核
 
 日期：2026-12-15。分支 `feature/cross-reference`；C03 human 门已过。用户"批准继续"启动 C04。逐个 Change 推进，每个到 verification 停下。
