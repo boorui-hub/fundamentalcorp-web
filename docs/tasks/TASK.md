@@ -1,3 +1,64 @@
+# 跨域与数据治理（cross-reference-domain-and-data-governance）：领域契约内核
+
+日期：2026-12-15。用户导入 `C01-cross-reference-domain-governance-openspec.zip` 到 `openspec/`，选择启动 change 1 实施，并明确**本人批准，按纯契约范围实施**（视为 G5 授权）。本轮只写领域契约纯函数与单测，不改 schema、不迁移 DB、不写 CMS、不做前台。
+
+## 依据与边界（动手前核实）
+
+| 项 | 现状 | 证据 |
+|---|---|---|
+| OpenSpec 包 | 5 文件已导入 `openspec/`：config.yaml + changes/cross-reference-domain-and-data-governance/{proposal,design,tasks,specs/cross-reference-domain/spec}.md | `find openspec -type f` |
+| 实施门 | `tasks.md` 全部未勾选；明确"实施不在本 Change 范围内，直到 Change 被批准且 G1–G5 审批证据记录" | 包内 tasks.md / proposal.md |
+| 禁止项 | 不授权数据库迁移、不批量采集竞品数据、不自动发布、不做搜索/匹配/AI/上传/CRM、不做全局 Pin-to-Pin 或兼容百分比 | 包内 Out of Scope / design.md |
+| 领域需求 | 精确 PN 身份与后缀保留；字段级证据状态；产品与替代映射分离；数据权利治理；四套独立状态维度；项目限定验证；关键决策可审计 | 包内 spec.md 7 条 Requirement |
+| 已存在内核 | `lib/cross-reference-matching.ts`（change 5）已实现证据值类型、候选状态机、项目限定验证；本轮不重复、只补治理侧 | 上一任务交付 |
+| 角色 | product_owner / data_owner / fae_owner / security_privacy_owner / product_data_admin / fae_reviewer / sales / customer；职责分离 | design.md §Roles |
+
+## 本轮定位
+
+change 1 的正式交付是 OpenSpec 文档 + 四类 owner 审批（G1–G4）。G1–G4 属人工门，不能由 Agent 代签。在 G5 授权下，本轮把其中**可用纯函数表达、且不触碰 schema/DB 的契约**落成 `lib/cross-reference-governance.ts` + 单测：身份/证据状态/独立状态机/角色权限/审计事件/数据权利。审批证据与文档勾选项仍留在 human 阶段由责任人完成。
+
+## 关键设计决定
+
+1. **纯函数、零运行时依赖**：新文件 `lib/cross-reference-governance.ts`，只消费显式入参；与 `cross-reference-matching.ts` 分职责——前者定义治理契约与状态机，后者做参数门槛判定。
+2. **身份契约**：复用 `parsePartIdentity` 的"原始码/规范化键/后缀分离"语义；新增 series-level / 未核验记录不得当作可订货 SKU 的判定。
+3. **证据状态**：`unreviewed / machine_extracted / needs_clarification / reviewed_accepted / reviewed_rejected / superseded`；只有 `reviewed_accepted` 计为可用；unknown/conflict 不得计 Pass（与 change 5 一致）。
+4. **四套独立状态维度**：产品生命周期、供货状态、映射分类、映射工作流各自独立；供货变化不得改变技术映射结论；withdrawn/revalidation_required 不再展示为 approved，但历史可追溯。
+5. **职责分离**：sales 不得审批技术映射；数据录入 admin 不得审批自己的关键证据；FAE 不得授予公开文档权利；customer 仅可访问自己的 case；一人多角色需书面授权且不放宽证据要求。
+6. **审计只记元数据**：事件含 actor / effectiveRole / action / entity+version / reason / timestamp / correlationId；payload 不得含密钥或原始客户敏感内容。
+7. **数据权利**：source_type / rights_basis / permitted_use / access_scope / retention_policy 齐全才允许存储复用；客户文件默认 case-private；权利不明只留元数据/链接且不公开。
+
+## 影响面
+
+| 文件 | 改什么 |
+|---|---|
+| `openspec/`（已导入） | 本轮不改包内文档勾选项——那属于审批动作，留 human 阶段 |
+| `lib/cross-reference-governance.ts`（新） | 身份/证据/状态/角色/审计/权利纯函数与类型 |
+| `tests/cross-reference-governance.test.ts`（新） | 上述契约断言，先失败再实现 |
+| `docs/tasks/TASK.md` | 本节 |
+| `spec/test-baseline.json` | 由 `npm run baseline` 上调，不手改 |
+
+不改 schema、`collections/**`、`payload-types.ts`、migrations、模板与 CSS；不新增运行时依赖；不碰 `.env.local` / `.runtime/` / `backups/` / `private/`。
+
+## 验收标准
+
+1. 精确 PN 与后缀分离；series-level / Sample / Draft / 未核验记录不得作为可订货 SKU 或已验证替代。
+2. 证据状态机完整；unknown/conflict/machine_extracted 未人审不得计 Pass。
+3. 四套状态维度独立：供货变化不改映射结论；withdrawn / revalidation 后不再展示为 approved 且历史保留。
+4. 职责分离：sales 不审批映射、admin 不审批自己的证据、FAE 不授予公开文档权利、customer 只见自己 case。
+5. 审计事件含必要字段，payload 拒绝密钥/原始敏感内容；关键动作全部可审计。
+6. 数据权利元数据齐全才准存储复用；客户文件默认 case-private；权利不明不公开。
+7. `npm test` / `npm run typecheck` / `npm run gate` 通过；`npm run baseline` 上调。
+8. 阶段停在 human；G1–G4 owner 审批与 tasks.md 勾选项作为人工项列出，不由 Agent 代签。
+
+## 明确不做
+
+- 不改 OpenSpec 包文档、不勾选审批项、不代签 G1–G4。
+- 不建 CMS collection、不写迁移、不写生产数据、不做数据库 baseline。
+- 不实现搜索/匹配/AI 提取/上传/CRM/前台路由；不引入权重打分或兼容百分比。
+- 不删除或弱化已有测试断言；不用 mock 绕过真实逻辑。
+
+---
+
 # 跨品牌替代引擎（cross-reference-matching-engine）：eMMC 确定性规则内核
 
 日期：2026-12-15。用户在多轮确认中选择：导入 `Fundamental_Cross_Reference_Project_Plan_2026-12-15.zip` → 启动某章节实施 → **第 5 项 `cross-reference-matching-engine`** → **本人批准，直接实施**（视为 G5 / human 授权）。本轮只写领域纯函数与单测，不接 CMS、不写数据库、不做前台。
