@@ -1,3 +1,62 @@
+# 竞品料号目录与导入（competitor-part-catalog-and-import）：来源/去重/版本契约内核
+
+日期：2026-12-15。分支 `feature/cross-reference`；C02 human 门已过。用户"批准继续"启动 C03。按主提示词命名，逐个 Change 推进，每个到 verification 停下。
+
+## 依据与现状（动手前核实）
+
+| 项 | 现状 | 证据 |
+|---|---|---|
+| 竞品目录 collection | `CrossBrandParts`：品牌 select、modelNumber、normalizedKey（`brand:COMPACT`）、category、规格文本、verified / verifiedAt、datasheetUrl / sourceUrl、发布门 = published && verified | `collections/selection.ts:23-79` |
+| 竞品品牌枚举 | Samsung / Kioxia / Micron / SK hynix / SanDisk-WD / YMTC / Winbond / Macronix / Other | `collections/selection.ts:8-18` |
+| 已有匹配语义 | `vendorOf` 只认 K4E/KLM/H9CC/MT52L/MT62F 前缀；`crossBrandOptions` 更广 | `lib/foresee-pn.ts:69-80` |
+| 权利规则 | C01 `canStoreSourceContent` / `canExposeSourcePublicly`：元数据齐全 + rights_basis 允许落库；客户资料默认私有 | `lib/cross-reference-governance.ts:150-162` |
+| 禁止项 | 不得未经授权批量抓取竞品站点；不得编造竞品规格 / Datasheet URL；不得自动发布 | 规划 README_CN:5 / 主提示词 §14 |
+| 未决 | 竞品资料实际来源与权利依据未提供；schema 决策（CMS vs 独立）仍属 owner 人工门 | C01 design.md:73 |
+
+## 影响面说明（AGENTS §6）
+
+本轮**不改** `payload-types.ts` / `collections/**` / `templates/contracts.ts`。新增纯函数 `lib/competitor-catalog.ts`，消费显式 typed 入参。对公共数据结构零改动；真实竞品记录的入库是后续 owner 授权 + schema 决策后的独立 Change。
+
+## 本轮定位
+
+C03 交付"导入前契约"：来源登记（权利基础/允许用途/访问范围/留存）、逐行校验、规范化键去重、冲突检测、版本记录、数据质量报告、发布资格门。不做真实采集、不写 collection、不生成 Datasheet URL。
+
+## 关键设计决定
+
+1. **权利优先**：来源权利元数据不全 → 该行 `blocked`，不进入待入库集（复用 C01 权利语义，不复制实现）。
+2. **去重键一致**：normalizedKey 规则与 `CrossBrandParts.beforeValidate`（`brand:COMPACT`）一致；同键不同规格 → `conflict` 交人工，不静默覆盖。
+3. **版本可追溯**：每行带 source / revision / importedAt / rowHash；重复导入同 hash 为 `duplicate`，不同 hash 为 `conflict`。
+4. **发布门**：只有 verified + 权利允许 + 关键规格齐全才 `publishable`；与 `collections/selection.ts:32-55` 同语义。
+5. **不编造**：空输入返回空报告；不生成料号、规格或 URL。品牌枚举来自真实 collection。
+
+## 影响面
+
+| 文件 | 改什么 |
+|---|---|
+| `lib/competitor-catalog.ts`（新） | 来源登记、逐行校验、去重、冲突、版本、质量报告、发布资格纯函数 |
+| `tests/competitor-catalog.test.ts`（新） | 上述断言，先失败再实现 |
+| `docs/tasks/TASK.md` | 本节 |
+| `spec/test-baseline.json` | 由 `npm run baseline` 上调 |
+
+不改 schema / migrations / payload-types / 模板 / 配置；不碰保护路径；不新增依赖。
+
+## 验收标准
+
+1. 来源权利元数据齐全且允许落库才放行；客户来源默认私有、不得公开。
+2. 规范化键与 `CrossBrandParts` 一致；同键不同内容 → conflict，不静默覆盖。
+3. 重复导入同 hash → duplicate；不同 hash → conflict。
+4. 只有 verified + 权利允许 + 关键规格齐全 → publishable。
+5. 空输入 → 空报告，无编造料号/URL。
+6. `npm test` / `typecheck` / `gate` 通过；baseline 上调；停在 human。
+
+## 明确不做
+
+- 不批量抓取竞品网站、不编造规格与 Datasheet URL、不写 collection / 迁移。
+- 不自动发布；不改 openspec 包（schema 决策属人工门）。
+- 不做匹配引擎 / AI / 前台（后续 Change）。
+
+---
+
 # FORESEE / H-FLASH 产品主数据（foresee-hflash-product-master）：规范化契约内核
 
 日期：2026-12-15。分支 `feature/cross-reference`；C01 已完成含 human 门并提交 `6bcb00a`。用户授权 A 方案：保留 human 门、逐个 Change 推进、每个到 verification 停下。C02 按主提示词命名实施。
