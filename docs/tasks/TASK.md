@@ -1,3 +1,76 @@
+# 高级存储类别扩展（ufs-lpddr-and-advanced-memory-expansion）：类别规则/门槛契约内核
+
+日期：2026-12-16。分支 `feature/cross-reference`；C09 已完成并提交 `fda987d`，用户要求继续。本轮实施规划第 10 项 `ufs-lpddr-and-advanced-memory-expansion` 的存储无关契约。不改 schema/CMS/模板。
+
+## 依据与现状（动手前核实）
+
+| 项 | 现状 | 证据 |
+|---|---|---|
+| 类别门 | 禁止跨不兼容器件类别匹配（如 eMMC 不得因容量相近匹配 UFS/裸 NAND） | `05_Matching_Engine/MATCHING_RULES.md:11` |
+| UFS 规则 | UFS/JEDEC 版本、Gear、Lane、HS-Gear、容量、封装、球位、电源轨、终端要求、WriteBooster/HPB、温度、主控/固件支持 | 同上 §4 UFS |
+| LPDDR/DRAM 规则 | 代际、数据速率、密度、总线宽度、组织结构、Package/Ball Map、VDD/VDDQ/VDD2、时序、刷新、温度、主控训练支持 | 同上 §4 LPDDR/DRAM |
+| eMCP/uMCP/ePOP | 必须整器件评估 NAND+DRAM 组合、封装、球位、接口、容量映射、电源域、时序、平台初始化；不能只比 NAND 容量 | 同上 §4 |
+| SPI NAND / SSD / Module / Card | SPI NAND 比较协议/密度/Page/Block/ECC/坏块/状态寄存器/时序/电压/封装/温度/驱动；SSD、DRAM Module、Cards 各自独立字段 | 同上 §4 |
+| 候选分类与安全 | 复用五类候选语义；Unknown/冲突不算 Pass；Ball Map 缺失不得标 Pin-to-Pin；不输出兼容百分比或单一分数 | 同上 §5-7 |
+| 现有类别 | 真实产品类别为 eMMC / UFS / SPI NAND / Parallel NAND / LPDDR / ePOP；高级类别规则尚缺 | `lib/product-catalog.ts:21-23` |
+| 硬规则 | 不编造规格/阈值/认证，不改 schema/CMS/模板 | AGENTS §4/§6 |
+
+## 影响面说明（AGENTS §6）
+
+本轮**不改** `payload-types.ts`、`collections/**`、`templates/contracts.ts`、产品主数据或页面。新增纯函数模块 `lib/advanced-memory.ts` 与单测 `tests/advanced-memory.test.ts`；复用 `CandidateClass` 类型与 `CANDIDATE_LABELS` 的分类语义，不复制 eMMC 字段门槛；不新增依赖。公共数据结构零改动。
+
+## 本轮定位
+
+交付高级存储类别的规则契约：类别兼容门、类别字段/关键度注册表、通用字段门槛评估、候选分类与人工审核标记。仅提供规则内核与确定性判定，不做类别页面、CMS 导入或完整替代结论；高级类别一律 `manualReviewRequired: true`，不得自动输出项目级已验证结论。
+
+## 关键设计决定
+
+1. **类别严格相等**：类别规范化后必须完全一致；eMMC/UFS/LPDDR/eMCP/uMCP/ePOP 等互相不可混配，未知类别直接拒绝。
+2. **规则注册表来自规划文档**：每类声明字段、标签、关键度（hard_gate/degrading/informative）与 Pin-to-Pin 必需标记；不声明未给出的数值阈值。
+3. **整器件标记**：eMCP/uMCP/ePOP 的 `wholeDevice=true`，NAND 与 DRAM 密度均为硬门槛，任一不同/缺失都不得通过。
+4. **缺证据不算 Pass**：字段必须有值、有出处且无 conflict；缺值/缺出处/冲突 → unknown；hard_gate unknown → insufficient_data，不进入 Pin-to-Pin。
+5. **门槛分层**：hard_gate fail → no_verified_match；Pin-to-Pin 必需字段 fail 或非信息性 degrading fail → potential_functional_alternative；全部硬门槛与 Pin-to-Pin 字段 pass → potential_pin_to_pin_candidate（仍仅候选，需板级验证与人工审核）。
+6. **不产出项目级结论**：本模块不接受项目验证证据，不输出 verified_for_specific_project；所有结果 `manualReviewRequired=true`。
+7. **未定义规则类别**：已知但尚无扩展规则的类别（eMMC / Parallel NAND）返回 insufficient_data 并提示人工审核；未知类别返回 no_verified_match，不套用其他类别规则。
+8. **不编造**：空输入/空字段只产生 unknown/拒绝，不生成规格值、证据或结论。
+
+## 影响面
+
+| 文件 | 改什么 |
+|---|---|
+| `lib/advanced-memory.ts`（新） | 类别门、类别规则注册表、字段门槛评估、分类与依据纯函数 |
+| `tests/advanced-memory.test.ts`（新） | 上述契约断言，先失败再实现 |
+| `docs/tasks/TASK.md` | 本节 |
+| `spec/test-baseline.json` | 由 `npm run baseline` 上调 |
+
+不改 schema / migrations / payload-types / collections / templates / CSS / 配置；不碰保护路径；不新增依赖。
+
+## 验收标准
+
+1. 跨类别（eMMC/UFS/LPDDR/eMCP/uMCP/ePOP/SPI NAND）永不通过；类别名大小写/空白规范化后相等才通过；未知类别拒绝。
+2. 高级类别规则覆盖规划文档字段；eMCP/uMCP/ePOP 标记整器件；所有高级规则 `manualReviewRequired=true`。
+3. UFS/LPDDR/eMCP/SPI NAND 全部门槛与证据通过时只能得到 `potential_pin_to_pin_candidate`，且仍标人工审核。
+4. 缺 Ball Map/关键字段、缺出处或 conflict → `insufficient_data`，不判 Pin-to-Pin。
+5. hard_gate fail → `no_verified_match`；degrading 或 Pin-to-Pin 必需字段 fail → `potential_functional_alternative`。
+6. eMCP/uMCP/ePOP NAND 相同但 DRAM 不同/缺失时不得通过。
+7. 未定义扩展规则的已知类别返回 `insufficient_data`；空输入不编造规则或结论。
+8. 文案/依据不含兼容百分比、单一分数或禁用措辞。
+9. `npm test` / `typecheck` / `gate` 通过；baseline 上调；停在 verification。
+
+## 明确不做
+
+- 不做 UFS/LPDDR/eMCP/SPI NAND/SSD/Module/Card 页面、CMS 导入或完整匹配引擎。
+- 不编造规格值、证据、阈值、认证或项目级验证结论。
+- 不修改 `lib/cross-reference-matching.ts` 的 eMMC 规则；不删除或弱化已有测试断言。
+
+## 真实运行记录 · 2026-12-16
+
+- `npx tsx --test tests/advanced-memory.test.ts`：先确认模块缺失导致红测；实现后 9/9 通过。
+- `npm test`：287/287 通过；`npm run typecheck`：通过；`npm run baseline -- --dry-run`：基线由 45 文件 / 296 用例 / 1159 断言上调至 46 文件 / 306 用例 / 1223 断言（仅新增 `advanced-memory.test.ts`）；`npm run gate`：六项 required 检查全部 PASS。
+- 阶段：推进至 `verification`，停在 `human` 人工确认门，未推送、未碰生产数据。
+
+---
+
 # 安全、隐私与 SEO（security-privacy-and-seo）：上传/隔离/审计/索引契约内核
 
 日期：2026-12-16。分支 `feature/cross-reference`；C08 已完成并提交 `83ccf72`，用户要求继续。本轮实施规划第 9 项 `security-privacy-and-seo` 的存储无关契约。不改上传端点、权限实现、schema 或 SEO 页面。
