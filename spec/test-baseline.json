@@ -1,8 +1,8 @@
 {
   "_note": "测试完整性基线，由 scripts/check-test-integrity.mjs 强制（统计前已剥离注释）。任何数值下降都会被 gate 拦截。用 `npm run baseline` 重算，不要手工编辑。",
-  "files": 40,
-  "cases": 254,
-  "asserts": 854,
+  "files": 41,
+  "cases": 260,
+  "asserts": 884,
   "perFile": {
     "admin-badges.test.ts": {
       "cases": 2,
@@ -55,6 +55,10 @@
     "cross-reference-matching.test.ts": {
       "cases": 11,
       "asserts": 52
+    },
+    "datasheet-evidence.test.ts": {
+      "cases": 6,
+      "asserts": 30
     },
     "datasheet-specs.test.ts": {
       "cases": 13,

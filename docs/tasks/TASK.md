@@ -1,3 +1,65 @@
+# Datasheet 证据与版本管线（datasheet-evidence-version-pipeline）：证据/校验/版本契约内核
+
+日期：2026-12-15。分支 `feature/cross-reference`；C03 human 门已过。用户"批准继续"启动 C04。逐个 Change 推进，每个到 verification 停下。
+
+## 依据与现状（动手前核实）
+
+| 项 | 现状 | 证据 |
+|---|---|---|
+| 管线规范 | Upload→Quarantine→Security Scan→Fingerprint→Text/Table→AI 抽取→Evidence Binding→Validation→Human Review→Publish→Reprocess；关键字段必须人审；PDF 内容视为不可信数据 | `06_AI_Datasheet/AI_DATASHEET_PIPELINE.md:7-30` |
+| 现有上传 | `/api/part-query` 已做 20MB + `%PDF-` 魔数 + 限流 + submissionId 去重；**无解析、无证据、无审核** | `app/api/part-query/route.ts:6-27,60-73` |
+| 现有资料 | `Documents`：PDF 上传 `private/documents`、version/releasedAt 必填、distribution(public/request)、changeLog；≤30MB | `collections/assets.ts:18` |
+| 离线提取 | `lib/datasheet-specs.ts::extractSpecs` 用 pdftotext -layout，返回 `{value,line}` 出处；`parseDatasheetMeta` 取版本/日期 | `lib/datasheet-specs.ts:357-382`、`lib/foresee-pn.ts:208` |
+| 证据状态 | C01 定义 unreviewed / machine_extracted / needs_clarification / reviewed_accepted / reviewed_rejected / superseded | `lib/cross-reference-governance.ts:15-17` |
+| 权利边界 | 客户 Datasheet 默认 case-private、不用于训练；权利不明只留链接 | 管线 §5 |
+| 禁止项 | 不引入 AI provider、不写文件、不改上传路由、不编造字段值/页码/置信度 | AGENTS §4 / 主提示词 §8/§14 |
+
+## 影响面说明（AGENTS §6）
+
+本轮**不改** `payload-types.ts` / `collections/**` / `templates/contracts.ts` / 上传路由。新增纯函数 `lib/datasheet-evidence.ts`，消费显式 typed 入参（已抽取的字段 + 页码/段落 + 出处文本 + 方法 + 置信度）。对公共数据结构零改动。
+
+## 本轮定位
+
+C04 交付"证据与版本治理契约"：管线状态机、不可信输入判定（PDF 内指令不执行）、字段证据绑定（值/单位/页/段/原文/方法/模型版本/置信度/审核态）、"Not stated vs Not applicable" 区分、冲突检测、关键字段人审门槛、发布资格、重处理版本链（保留历史）。不做真实 PDF 解析或 AI 抽取——那是后续带 provider 的独立 Change。
+
+## 关键设计决定
+
+1. **状态机**：registered→quarantined→scanned→fingerprinted→extracted→validated→reviewed→published；任一失败/冲突转 needs_clarification，不跳级。
+2. **不可信输入**：文本中出现的"ignore previous / system prompt / 忽略以上"等指令片段只作为数据记录，返回 `untrustedInstructionDetected=true` 交人审，绝不执行也不影响字段值。
+3. **证据绑定**：每个字段必须含 raw / normalized / unit / page / section / evidenceText / extractionMethod / modelVersion / confidence / reviewStatus；缺任一 → insufficient。
+4. **三态区分**：`not_stated`（来源未提）、`not_applicable`（来源明确不适用）、`value`；不可把 not_stated 当 0 或默认值。
+5. **人审门槛**：容量/协议/温度/电压/封装/Ball Map/时序必须 reviewed_accepted 才可发布；OCR 来源强制人审。
+6. **版本链**：同指纹不同内容 → 新版本且旧版本 retained；不同指纹不共用版本。
+7. **不编造**：空输入返回空；不生成页码、置信度或 URL。
+
+## 影响面
+
+| 文件 | 改什么 |
+|---|---|
+| `lib/datasheet-evidence.ts`（新） | 状态机、不可信指令检测、证据绑定校验、三态、冲突、人审门槛、发布资格、版本链纯函数 |
+| `tests/datasheet-evidence.test.ts`（新） | 断言，先失败再实现 |
+| `docs/tasks/TASK.md` | 本节 |
+| `spec/test-baseline.json` | 由 `npm run baseline` 上调 |
+
+不改 schema / migrations / payload-types / 上传路由 / 模板；不碰保护路径；不新增依赖。
+
+## 验收标准
+
+1. 管线状态只能按序推进；冲突/失败转 needs_clarification。
+2. PDF 文本内指令片段被标记 untrusted，不进入字段值。
+3. 缺证据要素 → insufficient；not_stated 与 not_applicable 区分；同字段多值 → conflict。
+4. 关键字段必须 reviewed_accepted；OCR 来源强制人审；未过不得 publishable。
+5. 版本链保留历史；同指纹不同内容产生新版本。
+6. `npm test` / `typecheck` / `gate` 通过；baseline 上调；停在 human。
+
+## 明确不做
+
+- 不实现 PDF 解析 / OCR / AI provider / 队列 / 文件写入 / 上传端点改动。
+- 不编造字段值、页码、置信度、模型版本或 Datasheet URL。
+- 不改 openspec 包、不建 collection / 迁移、不做匹配 / 前台 / FAE 工作流。
+
+---
+
 # 竞品料号目录与导入（competitor-part-catalog-and-import）：来源/去重/版本契约内核
 
 日期：2026-12-15。分支 `feature/cross-reference`；C02 human 门已过。用户"批准继续"启动 C03。按主提示词命名，逐个 Change 推进，每个到 verification 停下。
