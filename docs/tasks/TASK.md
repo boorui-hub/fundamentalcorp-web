@@ -1,3 +1,38 @@
+# Storage Cross-Reference V1：数据审计与 OpenSpec 规格（仅文档，不改源码）
+
+日期：2026-12-16。分支 `feature/cross-reference`。按产品决策先做现有代码库/数据库只读审计，并在 `openspec/changes/storage-cross-reference-v1/` 完成数据模型、来源授权机制、匹配规则、页面规格与验收标准；本轮不修改现有业务源码、schema、模板或数据库。
+
+## 交付
+
+- `docs/cross-reference-data-audit-2026-12-16.md`：只读审计结果（本地库 2026-12-16 实际查询：products 116、part-records 90、cross-brand-parts 0、documents 33；可候选 eMMC 25 / SPI NAND 4 / UFS 5，其余为 0）。
+- `openspec/changes/storage-cross-reference-v1/proposal.md`、`design.md`、`acceptance-criteria.md`、`tasks.md`。
+- `specs/{source-authorization,competitor-part-catalog,cross-reference-candidates,part-market-signals,reference-search-portal}/spec.md`。
+- 范围：首期搜索页 `/alternatives` 双向查询，仅启用 eMMC / SPI NAND；新增 `competitor-parts`、`cross-reference-candidates`、`part-market-signals` 三个集合的设计；禁止无授权爬取；来源/授权/发布门；逐字段三态对比、无单一数字分数、固定参考与样品测试声明。
+
+## 真实运行记录 · 2026-12-16
+
+- 只读数据库审计：Payload 只读查询（未写库）；`npm run gate`（文档改动后复核）通过；阶段进入 `spec` 后停在规格阶段，未进入开发、未提交。
+- 规格评审更新（同日）：按产品决策正式写入规格包——官方公开资料种子来源（Micron / Samsung / SK hynix，历史资料标记 historical/verify_lifecycle）、Owner 唯一责任（verifiedBy/verifiedAt/publishedBy/publishedAt）、en 默认 / zh 完整 / vi 回退 en、UFS 第一阶段内部测试 / 第二阶段公开、第三方平台 API 暂缓、开发批准与正式发布批准分离；8 项实施前必测项列入验收标准。`npm run gate` 复核通过；仍未修改业务源码、未写库、未提交。
+- 未修改现有业务源码；未推送、未碰生产数据。
+
+---
+
+# 跨品牌替代规划 · 验收归档整理（不新增功能代码）
+
+日期：2026-12-16。分支 `feature/cross-reference`；C01–C10 已完成并提交，用户选择“验收归档整理”。本轮只新增归档文档并记录对照结果，不改 `lib/`、`tests/`、schema、CMS、模板或依赖。
+
+## 交付
+
+- 新增 `docs/cross-reference-acceptance-2026-12-16.md`：变更清单（编号/Change ID/提交/交付物/测试）、本地验证证据、对照 `ACCEPTANCE_CRITERIA.md` A–G 的完成状态（区分契约已覆盖与待接入/待人工）、人工门禁与遗留事项。
+- 明确保留 `openspec/changes/cross-reference-domain-and-data-governance/` 未归档（tasks 未勾选、G1–G5 未批准）。
+
+## 真实运行记录 · 2026-12-16
+
+- `npm test`：287/287 通过；`npm run typecheck`：通过；`npm run gate`：六项 required 检查全部 PASS；`npm run phase -- advance` 推进到 `verification`。
+- 工作区仅 `docs/tasks/TASK.md` 与新增归档文档改动；未推送、未改生产数据。
+
+---
+
 # 高级存储类别扩展（ufs-lpddr-and-advanced-memory-expansion）：类别规则/门槛契约内核
 
 日期：2026-12-16。分支 `feature/cross-reference`；C09 已完成并提交 `fda987d`，用户要求继续。本轮实施规划第 10 项 `ufs-lpddr-and-advanced-memory-expansion` 的存储无关契约。不改 schema/CMS/模板。

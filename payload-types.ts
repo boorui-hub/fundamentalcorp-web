@@ -74,6 +74,9 @@ export interface Config {
     'cross-brand-parts': CrossBrandPart;
     'part-records': PartRecord;
     'part-queries': PartQuery;
+    'competitor-parts': CompetitorPart;
+    'cross-reference-candidates': CrossReferenceCandidate;
+    'part-market-signals': PartMarketSignal;
     series: Series;
     media: Media;
     videos: Video;
@@ -104,6 +107,9 @@ export interface Config {
     'cross-brand-parts': CrossBrandPartsSelect<false> | CrossBrandPartsSelect<true>;
     'part-records': PartRecordsSelect<false> | PartRecordsSelect<true>;
     'part-queries': PartQueriesSelect<false> | PartQueriesSelect<true>;
+    'competitor-parts': CompetitorPartsSelect<false> | CompetitorPartsSelect<true>;
+    'cross-reference-candidates': CrossReferenceCandidatesSelect<false> | CrossReferenceCandidatesSelect<true>;
+    'part-market-signals': PartMarketSignalsSelect<false> | PartMarketSignalsSelect<true>;
     series: SeriesSelect<false> | SeriesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     videos: VideosSelect<false> | VideosSelect<true>;
@@ -449,6 +455,26 @@ export interface Product {
   dimensions?: string | null;
   bitWidth?: string | null;
   dataRate?: string | null;
+  busWidth?: string | null;
+  componentConfiguration?: string | null;
+  sequentialRead?: string | null;
+  sequentialWrite?: string | null;
+  randomReadIops?: string | null;
+  randomWriteIops?: string | null;
+  sustainedPerformance?: string | null;
+  reliability?: string | null;
+  bootPartition?: string | null;
+  rpmb?: string | null;
+  emmcClass?: string | null;
+  pinCount?: string | null;
+  pageSize?: string | null;
+  blockSize?: string | null;
+  planeConfiguration?: string | null;
+  eccCapability?: string | null;
+  eccRequirement?: string | null;
+  badBlockManagement?: string | null;
+  endurance?: string | null;
+  commandCompatibility?: string | null;
   sortOrder?: number | null;
   applications?: ('automotive' | 'industrial' | 'security' | 'medical' | 'consumer')[] | null;
   isSample?: boolean | null;
@@ -696,6 +722,137 @@ export interface PartQuery {
   height?: number | null;
   focalX?: number | null;
   focalY?: number | null;
+}
+/**
+ * 有来源、可追溯的竞品料号参数。种子默认草稿+未核对；只有项目 Owner 核对来源与授权并发布后的公开品类记录才对外展示。UFS 仅内部测试，不可公开发布。
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "competitor-parts".
+ */
+export interface CompetitorPart {
+  id: number;
+  publicationStatus: 'draft' | 'published';
+  brand: 'Micron' | 'Samsung' | 'SK hynix';
+  modelNumber: string;
+  normalizedKey?: string | null;
+  category: 'eMMC' | 'SPI NAND' | 'UFS';
+  capacity?: string | null;
+  interface?: string | null;
+  protocol?: string | null;
+  temperature?: string | null;
+  package?: string | null;
+  voltage?: string | null;
+  dimensions?: string | null;
+  dataRate?: string | null;
+  nandFlash?: string | null;
+  busWidth?: string | null;
+  componentConfiguration?: string | null;
+  sequentialRead?: string | null;
+  sequentialWrite?: string | null;
+  randomReadIops?: string | null;
+  randomWriteIops?: string | null;
+  sustainedPerformance?: string | null;
+  reliability?: string | null;
+  bootPartition?: string | null;
+  rpmb?: string | null;
+  emmcClass?: string | null;
+  pinCount?: string | null;
+  pageSize?: string | null;
+  blockSize?: string | null;
+  planeConfiguration?: string | null;
+  eccCapability?: string | null;
+  eccRequirement?: string | null;
+  badBlockManagement?: string | null;
+  endurance?: string | null;
+  commandCompatibility?: string | null;
+  lifecycle: 'active' | 'nrnd' | 'eol' | 'discontinued' | 'unknown';
+  historicalStatus: 'current' | 'historical' | 'verify_lifecycle' | 'unknown';
+  sourceType:
+    | 'manufacturer_datasheet'
+    | 'manufacturer_product_page'
+    | 'authorized_distributor_export'
+    | 'authorized_api'
+    | 'customer_authorized'
+    | 'internal_test'
+    | 'other_approved';
+  sourceName: string;
+  sourceUrl: string;
+  /**
+   * 无版本号时填 not-stated。
+   */
+  sourceDocumentVersion: string;
+  collectedAt: string;
+  sourceLocator?: string | null;
+  lifecycleSource?: string | null;
+  verificationStatus: 'unverified' | 'source_checked' | 'rejected';
+  verifiedBy?: string | null;
+  verifiedAt?: string | null;
+  publishedBy?: string | null;
+  publishedAt?: string | null;
+  rightsStatus: 'pending' | 'approved' | 'restricted';
+  permittedUse: ('storage' | 'internal_display' | 'public_display')[];
+  accessScope: string;
+  retentionPolicy: string;
+  importBatchId?: string | null;
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * 竞品料号 ↔ FORESEE / 江波龙自有型号的候选关系。候选匹配不自动等于参数已验证或可直接替代；UFS 仅内部测试不可公开发布。
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cross-reference-candidates".
+ */
+export interface CrossReferenceCandidate {
+  id: number;
+  publicationStatus: 'draft' | 'published';
+  competitorPart: number | CompetitorPart;
+  fundamentalProduct: number | Product;
+  reviewStatus: 'candidate' | 'parameter_checked' | 'engineering_review' | 'approved' | 'rejected';
+  matchLevel?: ('candidate' | 'insufficient_data') | null;
+  differenceKeys?: string | null;
+  ruleVersion?: string | null;
+  note?: string | null;
+  sortOrder?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * 库存、供货商、交期、价格、内部热度等市场信号。与技术参数分离；未授权/无公开展示用途不可读取；禁止把库存或供货商数量当作销量。首期不接入第三方平台 API，页面不展示销量排序。
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "part-market-signals".
+ */
+export interface PartMarketSignal {
+  id: number;
+  subjectType: 'competitor-part' | 'fundamental-product';
+  competitorPart?: (number | null) | CompetitorPart;
+  fundamentalProduct?: (number | null) | Product;
+  signalType:
+    | 'stock'
+    | 'supplier_count'
+    | 'lead_time'
+    | 'price'
+    | 'actual_sales'
+    | 'internal_inquiries'
+    | 'internal_quotes'
+    | 'internal_orders';
+  value: string;
+  unit?: string | null;
+  currency?: string | null;
+  sourcePlatform: 'nexar_octopart' | 'mouser' | 'digikey' | 'internal' | 'other_approved';
+  sourceName: string;
+  sourceUrl: string;
+  collectedAt: string;
+  periodStart?: string | null;
+  periodEnd?: string | null;
+  rightsStatus: 'pending' | 'approved' | 'restricted';
+  permittedUse: ('storage' | 'internal_display' | 'public_display')[];
+  retentionUntil: string;
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1050,6 +1207,18 @@ export interface PayloadLockedDocument {
         value: number | PartQuery;
       } | null)
     | ({
+        relationTo: 'competitor-parts';
+        value: number | CompetitorPart;
+      } | null)
+    | ({
+        relationTo: 'cross-reference-candidates';
+        value: number | CrossReferenceCandidate;
+      } | null)
+    | ({
+        relationTo: 'part-market-signals';
+        value: number | PartMarketSignal;
+      } | null)
+    | ({
         relationTo: 'series';
         value: number | Series;
       } | null)
@@ -1265,6 +1434,26 @@ export interface ProductsSelect<T extends boolean = true> {
   dimensions?: T;
   bitWidth?: T;
   dataRate?: T;
+  busWidth?: T;
+  componentConfiguration?: T;
+  sequentialRead?: T;
+  sequentialWrite?: T;
+  randomReadIops?: T;
+  randomWriteIops?: T;
+  sustainedPerformance?: T;
+  reliability?: T;
+  bootPartition?: T;
+  rpmb?: T;
+  emmcClass?: T;
+  pinCount?: T;
+  pageSize?: T;
+  blockSize?: T;
+  planeConfiguration?: T;
+  eccCapability?: T;
+  eccRequirement?: T;
+  badBlockManagement?: T;
+  endurance?: T;
+  commandCompatibility?: T;
   sortOrder?: T;
   applications?: T;
   isSample?: T;
@@ -1354,6 +1543,110 @@ export interface PartQueriesSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "competitor-parts_select".
+ */
+export interface CompetitorPartsSelect<T extends boolean = true> {
+  publicationStatus?: T;
+  brand?: T;
+  modelNumber?: T;
+  normalizedKey?: T;
+  category?: T;
+  capacity?: T;
+  interface?: T;
+  protocol?: T;
+  temperature?: T;
+  package?: T;
+  voltage?: T;
+  dimensions?: T;
+  dataRate?: T;
+  nandFlash?: T;
+  busWidth?: T;
+  componentConfiguration?: T;
+  sequentialRead?: T;
+  sequentialWrite?: T;
+  randomReadIops?: T;
+  randomWriteIops?: T;
+  sustainedPerformance?: T;
+  reliability?: T;
+  bootPartition?: T;
+  rpmb?: T;
+  emmcClass?: T;
+  pinCount?: T;
+  pageSize?: T;
+  blockSize?: T;
+  planeConfiguration?: T;
+  eccCapability?: T;
+  eccRequirement?: T;
+  badBlockManagement?: T;
+  endurance?: T;
+  commandCompatibility?: T;
+  lifecycle?: T;
+  historicalStatus?: T;
+  sourceType?: T;
+  sourceName?: T;
+  sourceUrl?: T;
+  sourceDocumentVersion?: T;
+  collectedAt?: T;
+  sourceLocator?: T;
+  lifecycleSource?: T;
+  verificationStatus?: T;
+  verifiedBy?: T;
+  verifiedAt?: T;
+  publishedBy?: T;
+  publishedAt?: T;
+  rightsStatus?: T;
+  permittedUse?: T;
+  accessScope?: T;
+  retentionPolicy?: T;
+  importBatchId?: T;
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cross-reference-candidates_select".
+ */
+export interface CrossReferenceCandidatesSelect<T extends boolean = true> {
+  publicationStatus?: T;
+  competitorPart?: T;
+  fundamentalProduct?: T;
+  reviewStatus?: T;
+  matchLevel?: T;
+  differenceKeys?: T;
+  ruleVersion?: T;
+  note?: T;
+  sortOrder?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "part-market-signals_select".
+ */
+export interface PartMarketSignalsSelect<T extends boolean = true> {
+  subjectType?: T;
+  competitorPart?: T;
+  fundamentalProduct?: T;
+  signalType?: T;
+  value?: T;
+  unit?: T;
+  currency?: T;
+  sourcePlatform?: T;
+  sourceName?: T;
+  sourceUrl?: T;
+  collectedAt?: T;
+  periodStart?: T;
+  periodEnd?: T;
+  rightsStatus?: T;
+  permittedUse?: T;
+  retentionUntil?: T;
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
