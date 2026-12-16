@@ -1,3 +1,76 @@
+# 安全、隐私与 SEO（security-privacy-and-seo）：上传/隔离/审计/索引契约内核
+
+日期：2026-12-16。分支 `feature/cross-reference`；C08 已完成并提交 `83ccf72`，用户要求继续。本轮实施规划第 9 项 `security-privacy-and-seo` 的存储无关契约。不改上传端点、权限实现、schema 或 SEO 页面。
+
+## 依据与现状（动手前核实）
+
+| 项 | 现状 | 证据 |
+|---|---|---|
+| 上传安全 | 文件先隔离再扫描/解析；禁止公开 URL 访问原始文件；限制类型/大小/页数/解压大小/解析时间/并发；PDF 解析沙箱化，不执行脚本/链接/附件 | `09_Security_SEO/SECURITY_AND_SEO.md:5-11` |
+| 训练与访问 | 客户上传默认 case-private、不得用于模型训练（除非单独明确授权）；客户项目/文件按 account/case 隔离 | 同上 §1、PRD 首期限制 |
+| 审计与 MFA | 查询/导出/下载/批准/撤销/删除等敏感操作留审计；管理员与 FAE 审核员在身份系统支持时启用 MFA | 同上 §1 |
+| 竞品来源治理 | 记录来源 URL/版本/发布日期/访问日期/权利依据；不绕过访问限制批量抓取；不暗示官方合作/认证；需品牌免责声明 | 同上 §2 |
+| SEO | 公开索引介绍/说明/人工批准的独立文章；结果页、客户报告、带原始 PN/客户输入页面默认 noindex；查询参数不产生无限索引；EN 主、ZH 辅、正确 hreflang；结构化数据只用可信字段 | 同上 §3 |
+| 可复用内核 | C01 `SourceRights` / `canExposeSourcePublicly`；C08 `canViewConversionCase`；现有 `lib/seo.ts` 仅负责页面 metadata/schema 输出 | `lib/cross-reference-governance.ts`、`lib/inquiry-conversion.ts`、`lib/seo.ts` |
+| 硬规则 | 不改 schema / payload-types / collections / 上传路由 / 页面；不编造认证、SLA 或权限 | AGENTS §4/§6 |
+
+## 影响面说明（AGENTS §6）
+
+本轮**不改** `payload-types.ts`、`collections/**`、`templates/contracts.ts`、上传路由、`/api/*` 或页面。新增纯函数模块 `lib/security-privacy-seo.ts` 与单测 `tests/security-privacy-seo.test.ts`；复用 C01 权利判定与 C08 项目可见性，不重复实现；不新增依赖。公共数据结构零改动。
+
+## 本轮定位
+
+交付安全、隐私与 SEO 的存储无关契约：上传配额校验与隔离状态机、沙箱解析计划、客户文件训练同意与公开门、MFA 要求、敏感操作审计判定、竞品来源元数据完整性与自动采集门、参考页索引策略/robots、hreflang、可信结构化数据门。不做真实文件扫描、WAF、MFA 登录或页面改动。
+
+## 关键设计决定
+
+1. **上传先隔离**：状态只能 `received → quarantined → scanned → parsed`，不得跳过隔离/扫描直接解析；扫描未通过不能解析；拒绝态可终止。
+2. **默认拒绝超限**：类型、大小、页数、解压大小、解析时间、并发任一超限即拒绝并返回原因；默认策略值作为项目配置常量（20MB/200页/100MB/30s/4并发，与现有 20MB 上传上限一致）。
+3. **永不执行文档内容**：解析计划只在隔离 worker 中运行，脚本/链接/附件执行标记固定为 false；不支持的文档类型不进入 worker。
+4. **客户文件严格隔离**：客户上传永不可公开；训练用途需单独明确授权；访问复用 C08 项目可见性（本人/授权且分配/管理员）。
+5. **敏感操作可审计**：query/export/download/approve/withdraw/delete 必须触发审计；普通公开浏览不要求。
+6. **MFA 可降级但显式**：admin/fae_reviewer/fae_owner 要求 MFA；身份系统不支持时 `enforced=false`，不伪装已启用。
+7. **竞品来源先合规**：来源 URL/版本/发布日期/访问日期/权利依据缺一不可；受限访问或权利不允许自动化时禁止采集。
+8. **SEO 白名单索引**：仅 `/cross-reference` 与 `/cross-reference/how-it-works`（规范化尾斜杠）可索引；结果页、含查询参数、未知参考路径默认 noindex；robots 与 hreflang 由策略函数统一生成。
+9. **不编造**：空输入返回缺失原因或拒绝，不生成来源元数据、索引许可或结构化数据许可。
+
+## 影响面
+
+| 文件 | 改什么 |
+|---|---|
+| `lib/security-privacy-seo.ts`（新） | 上传策略/状态机/沙箱、训练同意、文件公开门、MFA、审计、来源治理、SEO/robots/hreflang/schema 纯函数 |
+| `tests/security-privacy-seo.test.ts`（新） | 上述契约断言，先失败再实现 |
+| `docs/tasks/TASK.md` | 本节 |
+| `spec/test-baseline.json` | 由 `npm run baseline` 上调 |
+
+不改 schema / migrations / payload-types / collections / templates / CSS / 配置；不碰保护路径；不新增依赖。
+
+## 验收标准
+
+1. 上传任一限制超限被拒并列出原因；隔离状态不可跳步，扫描失败不能解析。
+2. 解析计划固定隔离 worker，脚本/链接/附件执行恒为 false；不支持类型不进入 worker。
+3. 客户上传不可公开，默认不可用于训练；仅显式授权可用于训练；文件访问与项目可见性一致。
+4. admin/FAE MFA 要求正确，身份系统不支持时 `enforced=false`；其他角色不强制。
+5. 六类敏感操作均要求审计；普通公开浏览不要求。
+6. 竞品来源五项元数据缺失即不完整；受限访问/权利不允许时禁止自动采集；免责声明文案不含未授权承诺。
+7. 公开页可索引；结果页、带查询参数、未知参考路径 noindex；robots 与策略一致；hreflang EN 为 x-default、ZH 完整；未人审/无证据/示例数据不得输出可索引结构化数据。
+8. 空输入不编造来源、许可或索引结论。
+9. `npm test` / `typecheck` / `gate` 通过；baseline 上调；停在 verification。
+
+## 明确不做
+
+- 不做真实 PDF 扫描/解析/沙箱 worker、WAF、MFA 登录、上传端点或页面 SEO 改造。
+- 不批量采集竞品内容；不改 `lib/seo.ts` 现有输出逻辑。
+- 不替代 C01/C08 既有判定；不删除或弱化已有测试断言。
+
+## 真实运行记录 · 2026-12-16
+
+- `npx tsx --test tests/security-privacy-seo.test.ts`：先确认模块缺失导致红测；实现后 12/12 通过。
+- `npm test`：278/278 通过；`npm run typecheck`：通过；`npm run baseline`：基线升至 45 文件 / 296 用例 / 1159 断言；`npm run gate`：六项 required 检查全部 PASS。
+- 阶段：已完成 `verification`，并于 2026-12-16 由人工确认 `human`；本轮未推送、未碰生产数据。
+
+---
+
 # 询盘与 CRM 转化（inquiry-crm-conversion）：Case/Ticket/CRM 字段/回执契约内核
 
 日期：2026-12-16。分支 `feature/cross-reference`；C06 已完成并提交 `e84449d`，用户要求继续。本轮实施规划第 8 项 `inquiry-crm-conversion` 的存储无关契约。不改 schema/CMS/邮件发送。
