@@ -322,7 +322,8 @@ export function Header({
   // 融合 CMS 自定义导航与默认体系，确保始终保持高雅黑色 FPT 半导体设计
   const effectiveNavItems: NavItemDef[] = (menuItems && menuItems.length > 0)
     ? menuItems.map((m, idx) => {
-        const fallback = navItems[idx] || navItems.find((t) => t.label === m.label) || navItems.find((t) => t.id === m.label.toLowerCase())
+        // 只按 URL 匹配默认导航的下拉/多语言配置；新增自定义入口不能按数组下标错配到别的菜单。
+        const fallback = navItems.find((t) => t.href === m.url || (m.url === '/products' && t.id === 'products'))
         const id = fallback?.id || `menu_${idx}`
         const href = m.url || fallback?.href || '/'
         const stageId = href.startsWith('/#') ? href.replace('/#', '') : undefined
