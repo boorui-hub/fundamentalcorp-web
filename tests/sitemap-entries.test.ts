@@ -7,7 +7,7 @@ const urls = (entries: Array<{url: string}>) => entries.map(entry => entry.url)
 
 test('静态页包含选型表、选型中心与资料下载', () => {
   const entries = sitemapEntries({base: BASE})
-  for (const path of ['', '/products', '/products/catalog', '/products/selection', '/applications', '/documents', '/about', '/blog', '/inquiry', '/privacy', '/cookie-policy']) {
+  for (const path of ['', '/products', '/products/catalog', '/products/selection', '/applications', '/documents', '/about', '/standard-storage', '/standard-storage/ssd', '/standard-storage/dram', '/standard-storage/tf-sd', '/blog', '/inquiry', '/privacy', '/cookie-policy']) {
     assert.ok(urls(entries).includes(BASE + path), `缺少 ${path}`)
   }
   /* 搜索页是 noindex，不能进 sitemap。 */

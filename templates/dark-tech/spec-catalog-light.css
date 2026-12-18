@@ -17,31 +17,35 @@
 /* Series tabs */
 .spec-catalog-tabs {
   display: flex;
-  flex-wrap: nowrap;
-  gap: 20px;
-  overflow-x: auto;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  overflow-x: visible;
   border-bottom: 1px solid #e2e8f0;
 }
 
 .spec-catalog-tabs button {
   display: inline-flex;
-  align-items: center;
-  flex: 0 0 auto;
+  align-items: flex-start;
+  flex: 0 1 auto;
   gap: 7px;
+  max-width: 100%;
   margin-bottom: -1px;
   padding: 2px 0 12px;
   font-size: 14px;
   font-weight: 600;
+  line-height: 1.45;
+  text-align: left;
   color: #4a5568;
   background: none;
   border: 0;
   border-bottom: 2px solid transparent;
-  white-space: nowrap;
+  white-space: normal;
   cursor: pointer;
   transition: color 0.18s ease, border-color 0.18s ease;
 }
 
 .spec-catalog-tabs button small {
+  flex: 0 0 auto;
   font-size: 11px;
   font-weight: 700;
   color: #94a3b8;
@@ -208,21 +212,22 @@
 /* Table */
 .spec-catalog-tablewrap {
   margin-top: 18px;
-  overflow: auto;
+  overflow-x: auto;
 }
 
 .spec-catalog-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 12.5px;
 }
 
 .spec-catalog-table th,
 .spec-catalog-table td {
-  padding: 10px;
+  padding: 9px 8px;
   border-bottom: 1px solid #eef2f6;
   color: #475569;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: break-word;
   text-align: left;
 }
 
@@ -231,7 +236,7 @@
   position: sticky;
   top: 0;
   z-index: 2;
-  padding: 10px;
+  padding: 9px 8px;
   text-align: left;
   vertical-align: bottom;
   font-weight: 700;
@@ -280,18 +285,21 @@
 
 .spec-doc-list {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 4px 10px;
 }
 
 .spec-doc-link {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 5px;
   font-size: 13px;
   font-weight: 600;
+  line-height: 1.45;
   color: #0066FF;
   text-decoration: none;
+  white-space: normal;
 }
 
 .spec-doc-link:hover {
@@ -506,5 +514,109 @@
 
   .spec-catalog-help {
     padding: 22px 18px;
+  }
+
+  .spec-catalog .spec-catalog-tablewrap {
+    max-height: none;
+    overflow: visible;
+  }
+
+  /* Stack the wide specification table into cards so tablet/mobile never needs a horizontal scrollbar. */
+  .spec-catalog-table:not(.is-compare) {
+    display: block;
+    width: 100%;
+  }
+
+  .spec-catalog-table:not(.is-compare) thead {
+    display: none;
+  }
+
+  .spec-catalog-table:not(.is-compare) tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .spec-catalog-table:not(.is-compare) tr {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px 14px;
+    padding: 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+  }
+
+  .spec-catalog-table:not(.is-compare) tr.is-chosen {
+    border-color: #bfdbfe;
+    background: #f8fbff;
+  }
+
+  .spec-catalog-table:not(.is-compare) td {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    white-space: normal;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  .spec-catalog-table:not(.is-compare) td::before {
+    content: attr(data-label);
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #94a3b8;
+  }
+
+  .spec-catalog-table:not(.is-compare) tbody tr:hover td,
+  .spec-catalog-table:not(.is-compare) tbody tr.is-chosen td {
+    background: transparent;
+  }
+
+  .spec-catalog-table:not(.is-compare) td.spec-col-check {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: block;
+    width: auto;
+    padding: 0;
+  }
+
+  .spec-catalog-table:not(.is-compare) td.spec-col-check::before {
+    display: none;
+  }
+
+  .spec-catalog-table:not(.is-compare) td.spec-col-pn {
+    grid-column: 1 / -1;
+    padding-right: 28px;
+    font-size: 14px;
+  }
+
+  .spec-catalog-table:not(.is-compare) td.spec-col-pn::before {
+    display: none;
+  }
+
+  .spec-catalog-table:not(.is-compare) td.spec-col-docs {
+    grid-column: 1 / -1;
+  }
+
+  .spec-catalog-table.is-compare {
+    width: 100%;
+    table-layout: fixed;
+    font-size: 12px;
+  }
+
+  .spec-catalog-table.is-compare th,
+  .spec-catalog-table.is-compare td {
+    padding: 8px 6px;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }

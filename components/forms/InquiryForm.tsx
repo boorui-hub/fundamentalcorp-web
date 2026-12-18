@@ -21,6 +21,8 @@ function getAppLabel(appKey: string, t: (key: string, def?: string) => string, l
 
 export default function InquiryForm({product='',application='',scenario='',scenarioTitle='',document='',documentTitle='',productId='',model='',intent=''}:InquiryQuery){
   const {t, locale} = useI18n()
+  const initialType = ['product','consult','sample','bom'].includes(intent) ? intent : 'product'
+  const [inquiryType,setInquiryType] = useState(initialType)
   const missingDatasheet = intent === 'datasheet'
   const missingLine = missingDatasheet && (product || model)
     ? `${t('inquiry.ds_prefix', '申请补充规格书')}${locale === 'zh' ? '：' : ': '}${[product, model].filter(Boolean).join(' · ')}`
@@ -46,12 +48,16 @@ export default function InquiryForm({product='',application='',scenario='',scena
       setMessage('')
       if(!id.current)id.current=crypto.randomUUID()
       const data=Object.fromEntries(new FormData(form))
+      const typeLabel = t(`inquiry.type_${inquiryType}`, inquiryType)
+      const typePrefix = `${t('inquiry.form_type_label', '询价类型')}${locale === 'zh' ? '：' : ': '}${typeLabel}\n`
+      const requirement = `${typePrefix}${String(data.requirement || '')}`.slice(0, 5000)
       try{
         const res=await fetch('/api/lead',{
           method:'POST',
           headers:{'Content-Type':'application/json'},
           body:JSON.stringify({
             ...data,
+            requirement,
             consent:data.consent==='on',
             submissionId:id.current,
             utmSource:inquirySource(),
@@ -100,6 +106,21 @@ export default function InquiryForm({product='',application='',scenario='',scena
           />
         </div>
       ))}
+
+      <div className="field full-width">
+        <label htmlFor="inquiryType">{t('inquiry.form_type_label', '询价类型')}</label>
+        <select
+          id="inquiryType"
+          value={inquiryType}
+          onChange={e=>setInquiryType(e.target.value)}
+          disabled={success}
+        >
+          <option value="product">{t('inquiry.type_product', '产品咨询')}</option>
+          <option value="consult">{t('inquiry.type_consult', '技术支持与选型咨询')}</option>
+          <option value="sample">{t('inquiry.type_sample', '样品申请')}</option>
+          <option value="bom">{t('inquiry.type_bom', 'BOM 报价')}</option>
+        </select>
+      </div>
 
       <div className="field full-width">
         <label htmlFor="application">{t('inquiry.form_app_label', '应用领域')}</label>

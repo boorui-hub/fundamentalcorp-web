@@ -223,7 +223,7 @@ export default function About({ settings }: { settings?: SiteSetting }) {
             </div>
           </article>
 
-          <article className="ab-pillar" data-reveal>
+          <article id="standard-storage" className="ab-pillar" data-reveal>
             <aside className="ab-pillar-aside">
               <div className="ab-pillar-no">
                 <span>{copy.pillars.innovation.index}</span>
@@ -243,10 +243,35 @@ export default function About({ settings }: { settings?: SiteSetting }) {
               <div className="ab-feature-grid">
                 {copy.pillars.innovation.features.map((feature, i) => {
                   const Icon = FEATURE_ICONS[i] || Cpu
+                  const featureId = ['embedded-emmc-ufs', 'embedded-lpddr', 'standard-storage-ssd-dram', 'standard-storage-tf-sd'][i]
+                  const featureLinks = [
+                    [],
+                    [],
+                    [
+                      { label: 'SSD', href: '/standard-storage/ssd' },
+                      { label: locale === 'zh' ? 'DDR 内存条' : 'DDR memory', href: '/standard-storage/dram' },
+                    ],
+                    [
+                      {
+                        label: locale === 'zh' ? 'TF / SD 存储卡' : 'TF / SD cards',
+                        href: '/standard-storage/tf-sd',
+                      },
+                    ],
+                  ][i] || []
                   return (
-                    <div key={feature.title} className="ab-feature">
+                    <div key={feature.title} id={featureId} className="ab-feature">
                       <h5><Icon size={16} aria-hidden="true" />{feature.title}</h5>
                       <p>{feature.body}</p>
+                      {featureLinks.length > 0 ? (
+                        <p className="ab-feature-links">
+                          {featureLinks.map((link) => (
+                            <Link key={link.href} className="ab-feature-link" href={link.href}>
+                              {link.label}
+                              <ArrowRight size={13} aria-hidden="true" />
+                            </Link>
+                          ))}
+                        </p>
+                      ) : null}
                     </div>
                   )
                 })}
@@ -255,7 +280,7 @@ export default function About({ settings }: { settings?: SiteSetting }) {
             </div>
           </article>
 
-          <article className="ab-pillar" data-reveal>
+          <article id="quality" className="ab-pillar" data-reveal>
             <aside className="ab-pillar-aside">
               <div className="ab-pillar-no">
                 <span>{copy.pillars.quality.index}</span>

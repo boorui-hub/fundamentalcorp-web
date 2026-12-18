@@ -34,6 +34,7 @@ const styles = `
 .crx-kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#075BC7;font-weight:700;margin:0}
 .crx-wrap h1{font-size:34px;line-height:1.2;margin:10px 0 10px}
 .crx-sub{color:#526773;font-size:15px;line-height:1.7;max-width:780px;margin:0}
+.crx-brand{margin:12px 0 0;font-size:13px;font-weight:700;color:#075BC7}
 .crx-form{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 8px}
 .crx-input{flex:1;min-width:220px;padding:12px 14px;border:1px solid #CAD5D5;border-radius:4px;font-size:15px}
 .crx-button{padding:12px 22px;background:#075BC7;color:#fff;border:0;border-radius:4px;font-size:15px;cursor:pointer}
@@ -390,6 +391,8 @@ export default async function Page({searchParams}: {searchParams: Promise<RawSea
   const q = pick(params, 'q').slice(0, 160)
   const rawDirection = pick(params, 'direction')
   const direction = rawDirection === 'competitor-to-own' || rawDirection === 'own-to-competitor' ? rawDirection : null
+  const rawBrand = pick(params, 'brand')
+  const brand = ['Samsung', 'SK hynix', 'Micron'].find((item) => item.toLowerCase() === rawBrand.toLowerCase()) || ''
   const locale = await getServerLocale()
   const copy = crossReferenceCopy(locale)
 
@@ -408,9 +411,17 @@ export default async function Page({searchParams}: {searchParams: Promise<RawSea
       <style dangerouslySetInnerHTML={{__html: styles}} />
       <p className="crx-kicker">{copy.kicker}</p>
       <h1>{copy.title}</h1>
+      {brand ? (
+        <p className="crx-brand">
+          {locale === 'zh'
+            ? `品牌专项：${brand} 料号查询`
+            : `Brand focus: ${brand} part number lookup`}
+        </p>
+      ) : null}
       <p className="crx-sub">{copy.subtitle}</p>
       <form className="crx-form" action="/alternatives" method="get">
         <input className="crx-input" name="q" placeholder={copy.searchPlaceholder} defaultValue={q} maxLength={160} />
+        {brand ? <input type="hidden" name="brand" value={brand} /> : null}
         <button className="crx-button" type="submit">
           {copy.searchButton}
         </button>

@@ -7,9 +7,9 @@ import {contactEmailChannels} from '@/lib/contact-emails'
 export const template:SiteTemplate={
   id:'dark-tech',
   name:'工业影像',
-  version:'4.2.1',
+  version:'4.9.0',
   contractVersion:1,
-  stylesheet:'/templates/dark-tech/style.css?v=4.2.1',
+  stylesheet:'/templates/dark-tech/style.css?v=4.9.0',
   Shell:({settings,children,builder,catalogMenu,locale})=>(
     <I18nProvider initialLocale={locale}>
       <Header brand={settings.brandName||'Fundamental'} navigation={builder?.customNavigation?builder.navigation:undefined} catalogMenu={catalogMenu}/>

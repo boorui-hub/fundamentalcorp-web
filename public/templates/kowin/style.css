@@ -1096,11 +1096,6 @@
   .gap-16 {
     gap: calc(var(--spacing) * 16);
   }
-  :where(.space-y-1 > :not(:last-child)) {
-    --tw-space-y-reverse: 0;
-    margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse));
-    margin-block-end: calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)));
-  }
   :where(.space-y-2 > :not(:last-child)) {
     --tw-space-y-reverse: 0;
     margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
@@ -1156,9 +1151,6 @@
   }
   .gap-y-1\.5 {
     row-gap: calc(var(--spacing) * 1.5);
-  }
-  .gap-y-2 {
-    row-gap: calc(var(--spacing) * 2);
   }
   .gap-y-2\.5 {
     row-gap: calc(var(--spacing) * 2.5);
@@ -3605,6 +3597,9 @@
     .sm\:inline-block {
       display: inline-block;
     }
+    .sm\:h-9 {
+      height: calc(var(--spacing) * 9);
+    }
     .sm\:h-11 {
       height: calc(var(--spacing) * 11);
     }
@@ -3808,6 +3803,9 @@
     .md\:col-span-7 {
       grid-column: span 7 / span 7;
     }
+    .md\:inline {
+      display: inline;
+    }
     .md\:h-\[200px\] {
       height: 200px;
     }
@@ -3927,9 +3925,6 @@
     }
     .lg\:inline-block {
       display: inline-block;
-    }
-    .lg\:h-10 {
-      height: calc(var(--spacing) * 10);
     }
     .lg\:min-h-\[420px\] {
       min-height: 420px;
@@ -4167,11 +4162,26 @@
     }
   }
   @media (width >= 80rem) {
+    .xl\:flex {
+      display: flex;
+    }
+    .xl\:hidden {
+      display: none;
+    }
+    .xl\:h-10 {
+      height: calc(var(--spacing) * 10);
+    }
+    .xl\:gap-5 {
+      gap: calc(var(--spacing) * 5);
+    }
     .xl\:gap-8 {
       gap: calc(var(--spacing) * 8);
     }
     .xl\:p-14 {
       padding: calc(var(--spacing) * 14);
+    }
+    .xl\:px-10 {
+      padding-inline: calc(var(--spacing) * 10);
     }
     .xl\:pr-14 {
       padding-right: calc(var(--spacing) * 14);
@@ -4193,6 +4203,9 @@
   @media (width >= 96rem) {
     .\32 xl\:gap-10 {
       gap: calc(var(--spacing) * 10);
+    }
+    .\32 xl\:px-12 {
+      padding-inline: calc(var(--spacing) * 12);
     }
     .\32 xl\:text-\[18px\] {
       font-size: 18px;

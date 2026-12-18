@@ -1,6 +1,6 @@
 import type {SiteLocale} from './locale'
 
-export type StaticPageKey = 'about' | 'partnership' | 'applications' | 'inquiry' | 'blog' | 'privacy' | 'cookie-policy' | 'products' | 'catalog' | 'selection' | 'search' | 'documents'
+export type StaticPageKey = 'about' | 'partnership' | 'applications' | 'inquiry' | 'blog' | 'privacy' | 'cookie-policy' | 'products' | 'catalog' | 'selection' | 'search' | 'documents' | 'standard-storage' | 'standard-storage-ssd' | 'standard-storage-dram' | 'standard-storage-tf-sd'
 
 type Copy = {title: string; description: string}
 
@@ -56,6 +56,22 @@ const COPY: Record<StaticPageKey, {zh: Copy; en: Copy; vi?: Copy}> = {
     zh: {title: '技术资料与规格书下载', description: '下载 FORESEE 官方公开的产品总览、选型指南与系列单页 PDF：按 eMMC、UFS、SPI NAND、LPDDR 等产品线归类，并可向 FAE 索取完整电气参数书。'},
     en: {title: 'Datasheets & Technical Documents', description: 'Download officially published FORESEE catalogues, selection guides and product flyers as PDF, grouped by eMMC, UFS, SPI NAND and LPDDR product lines, with FAE support for full electrical datasheets.'},
     vi: {title: 'Tải Datasheet & Tài liệu kỹ thuật', description: 'Tải về catalogue, hướng dẫn lựa chọn và tài liệu giới thiệu FORESEE do hãng công bố dưới dạng PDF, phân nhóm theo eMMC, UFS, SPI NAND và LPDDR; liên hệ FAE để nhận datasheet đầy đủ.'},
+  },
+  'standard-storage': {
+    zh: {title: '标准存储', description: 'Fundamental H-FLASH 标准存储产品线：SSD（2.5-inch SATA / M.2 SATA / M.2 PCIe Gen3.0 / Gen4.0）、DDR3 / DDR4 / DDR5 内存条与 Micro SD / SD 存储卡，按容量、接口、速度等级与工作温度选型。'},
+    en: {title: 'Standard Storage', description: 'Fundamental H-FLASH standard storage line: SSDs (2.5-inch SATA, M.2 SATA, M.2 PCIe Gen3.0 / Gen4.0), DDR3 / DDR4 / DDR5 memory modules and Micro SD / SD cards, selected by capacity, interface, speed class and operating temperature.'},
+  },
+  'standard-storage-ssd': {
+    zh: {title: '固态硬盘 SSD', description: '标准存储 SSD 产品系列：2.5-inch SATA、M.2 SATA、M.2 PCIe Gen3.0 / Gen4.0，覆盖 128GB–2TB 容量与 500–7000MB/s 读取速度，适用于笔记本、台式机与一体机的存储升级。'},
+    en: {title: 'SSD · Solid State Drives', description: 'Standard storage SSD series: 2.5-inch SATA, M.2 SATA and M.2 PCIe Gen3.0 / Gen4.0, with 128GB–2TB capacities and read speeds from 500 to 7000MB/s for notebook, desktop and all-in-one upgrades.'},
+  },
+  'standard-storage-dram': {
+    zh: {title: 'DDR 内存条', description: '标准存储 DDR 内存条：DDR3 / DDR4 / DDR5，提供 SO-DIMM 与 U-DIMM 规格，覆盖 4GB–48GB 容量、1333MHz–6000MHz 频率与 1.1V–1.5V 工作电压。'},
+    en: {title: 'DDR Memory Modules', description: 'Standard storage DDR memory modules: DDR3 / DDR4 / DDR5 in SO-DIMM and U-DIMM form factors, covering 4GB–48GB capacities, 1333MHz–6000MHz frequencies and 1.1V–1.5V operating voltages.'},
+  },
+  'standard-storage-tf-sd': {
+    zh: {title: 'TF / SD 存储卡', description: '标准存储 TF / SD 存储卡：Micro SD 与 SD Card 系列，覆盖 Class 10 到 V90 速度等级，适合手机扩容、行车记录仪、运动相机、无人机与专业影像记录。'},
+    en: {title: 'TF / SD Memory Cards', description: 'Standard storage TF / SD memory cards: Micro SD and SD Card series spanning Class 10 to V90 speed classes for phone expansion, dash cams, action cameras, drones and professional imaging.'},
   },
 }
 

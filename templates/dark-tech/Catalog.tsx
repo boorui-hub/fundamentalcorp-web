@@ -208,7 +208,7 @@ export default function Catalog({products,query,series=[],documents=[],scenarios
               {t('catalog.select_none', '清空')}
             </button>
             <span aria-live="polite">
-              {t('catalog.selected_count', '已选 {n} 项').replace('{n}', String(selected.length))}
+              {t('catalog.selected', '已选 {n} 项').replace('{n}', String(selected.length))}
             </span>
           </div>
           <div className="spec-catalog-search">
@@ -290,7 +290,7 @@ export default function Catalog({products,query,series=[],documents=[],scenarios
                           <input type="checkbox" aria-label={`${t('catalog.compare_pick', '选择')} ${p.modelNumber || p.name}`} checked={selected.includes(p.id)} onChange={() => toggle(p.id)} />
                         </td>
                         {columns.map((column, idx) => (
-                          <td key={`${column.source}-${idx}`} className={column.source === 'modelNumber' ? 'spec-col-pn' : ''}>
+                          <td key={`${column.source}-${idx}`} data-label={column.label} className={column.source === 'modelNumber' ? 'spec-col-pn' : ''}>
                             {column.source === 'modelNumber' ? (
                               resolveSpecCell(p, 'modelNumber') ? (
                                 <Link href={`/products/${p.slug}`}>{resolveSpecCell(p, 'modelNumber')}</Link>
@@ -302,7 +302,7 @@ export default function Catalog({products,query,series=[],documents=[],scenarios
                             )}
                           </td>
                         ))}
-                        <td className="spec-col-docs">
+                        <td className="spec-col-docs" data-label={t('catalog.th_docs', '资料')}>
                           {primary ? (
                             <span className="spec-doc-list">
                               {primary.distribution === 'public' && primary.url ? (

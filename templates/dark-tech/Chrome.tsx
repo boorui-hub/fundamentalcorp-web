@@ -2,97 +2,15 @@
 import Link from 'next/link'
 import type {SiteBuilder} from '@/payload-types'
 import type {CatalogMenuData} from '../contracts'
-import {NavigationItems} from '@/components/builder/NavigationItems'
 import {consentCopy} from '@/lib/consent-copy'
 import {useEffect,useRef,useState} from 'react'
 import {usePathname} from 'next/navigation'
-import {
-  Menu,
-  X,
-  ArrowUpRight,
-  Search,
-  ArrowRight,
-  Phone,
-  Mail,
-  ArrowUp,
-  ChevronDown,
-  ChevronRight,
-  Cpu,
-  Layers,
-  FileText,
-  ShieldCheck,
-  Wrench,
-  BookOpen,
-  Building2,
-  Sparkles,
-  Compass,
-  DownloadCloud
-} from 'lucide-react'
+import {Menu, X, Search, ChevronDown, ArrowUp, Phone} from 'lucide-react'
 import {HOT_SEARCHES} from '@/lib/search-shared'
 import type {ContactChannel} from '@/lib/contact-emails'
 import {useI18n} from './i18n'
 import LanguageSwitcher from './LanguageSwitcher'
-
-interface SubLink {
-  title: string
-  titleEn?: string
-  titleVi?: string
-  subtitle?: string
-  subtitleEn?: string
-  subtitleVi?: string
-  href: string
-  stageId?: string
-  badge?: string
-}
-
-interface MegaCol {
-  category: string
-  categoryEn: string
-  categoryVi: string
-  icon: typeof Cpu
-  items: SubLink[]
-}
-
-interface SpotlightCard {
-  title: string
-  titleEn: string
-  titleVi: string
-  subtitle: string
-  subtitleEn: string
-  subtitleVi: string
-  href: string
-  stageId?: string
-  badge?: string
-  icon: typeof Sparkles
-}
-
-interface NavItemDef {
-  id: string
-  label: string
-  labelEn: string
-  labelVi: string
-  href: string
-  stageId?: string
-  type: 'mega' | 'dropdown'
-  megaCols?: MegaCol[]
-  spotlight?: {
-    tag: string
-    tagEn: string
-    tagVi: string
-    heading: string
-    headingEn: string
-    headingVi: string
-    cards: SpotlightCard[]
-  }
-  dropdownItems?: SubLink[]
-  quickLink?: {
-    label: string
-    labelEn: string
-    labelVi: string
-    href: string
-    stageId?: string
-  }
-}
+import {NAV_UI, REQUEST_QUOTE_HREF, resolveHeaderNav, uiText, type NavItem} from './nav-config'
 
 export function Header({
   brand='Fundamental',
@@ -107,669 +25,77 @@ export function Header({
   const displayBrand = locale === 'zh' ? (brand || 'Fundamental') : 'Fundamental'
   const [open,setOpen]=useState(false)
   const [search,setSearch]=useState(false)
+  const [openMenu,setOpenMenu]=useState<string|null>(null)
+  const [mobileSection,setMobileSection]=useState<string|null>(null)
   const [scrolled,setScrolled]=useState(false)
   const [tucked,setTucked]=useState(false)
   const path=usePathname()
   const isHome = path === '/'
-  const [activeStageId, setActiveStageId] = useState('hero')
-  const [stageMap, setStageMap] = useState<Record<string, number>>({
-    hero: 0,
-    products: 1,
-    solutions: 2,
-    technology: 3,
-    process: 4,
-    news: 5,
-    cta: 6
-  })
   const menuButton=useRef<HTMLButtonElement>(null)
   const searchButton=useRef<HTMLButtonElement>(null)
   const headerRef=useRef<HTMLElement>(null)
+  const triggerRefs=useRef<Record<string, HTMLButtonElement | null>>({})
+  const suppressFocusOpen=useRef(false)
+  const closeTimer=useRef<number | null>(null)
 
-  // 一级菜单结构定义（支持从数据库 catalogMenu 动态渲染产品与方案）
-  const dbSeriesItems: SubLink[] = catalogMenu?.series && catalogMenu.series.length > 0
-    ? [
-        ...catalogMenu.series.map(s => ({
-          title: s.name,
-          titleEn: s.name,
-          titleVi: s.name,
-          subtitle: s.description || (s.category === 'eMMC' ? '工业级/车规级 eMMC 5.1 / 4GB~256GB' : s.category === 'UFS' ? 'UFS 2.2 / 3.1 / 读写达 2100MB/s' : s.category === 'LPDDR' ? '低功耗 DRAM / 16~64Gbit' : '穿戴设备用 ePOP 集成存储'),
-          subtitleEn: s.category === 'eMMC' ? 'eMMC 5.1 / 4GB~256GB' : s.category === 'UFS' ? 'UFS 2.2 / 3.1 / High Speed' : s.category === 'LPDDR' ? 'LPDDR4x / LPDDR5' : 'ePOP SiP for wearables',
-          href: `/products?category=${encodeURIComponent(s.slug || s.category)}`,
-          badge: s.category === 'eMMC' ? '主流' : s.category === 'UFS' ? '高速' : s.category === 'LPDDR' ? '内存' : 'SiP'
-        })),
-      ].slice(0, 6)
-    : [
-        { title: 'eMMC', subtitle: '工业级/车规级 eMMC 5.1 / 4GB~256GB', subtitleEn: 'eMMC 5.1 / 4GB~256GB', href: '/products?category=emmc', badge: '主流' },
-        { title: 'UFS', subtitle: 'UFS 2.2 / 3.1 / 读写达 2100MB/s', subtitleEn: 'UFS 2.2 / 3.1 / High Speed', href: '/products?category=ufs', badge: '高速' },
-        { title: 'ePOP', subtitle: '贴片 CPU 上的超紧凑穿戴封装', subtitleEn: 'Ultra-compact Package', href: '/products?category=epop' }
-      ]
+  const effectiveNavItems: NavItem[] = resolveHeaderNav(menuItems, locale)
+  const quoteLabel = uiText(NAV_UI.requestQuote, locale)
 
-  /* 下拉只放勾选了「首页展示」的场景，其余靠 quickLink 进总览页看；
-     全部应用场景已经十几条，铺满会把面板撑出视口。 */
-  const dbAppItems: SubLink[] = catalogMenu?.applications && catalogMenu.applications.length > 0
-    ? catalogMenu.applications.filter(app => app.featured).slice(0, 9).map(app => ({
-        title: app.title,
-        titleEn: app.eyebrow ? `${app.title} (${app.eyebrow})` : app.title,
-        subtitle: app.headline || '高可靠嵌入式存储应用方案',
-        subtitleEn: app.headline || 'Reliable Embedded Storage Architecture',
-        href: `/applications/${app.slug}`,
-        badge: app.industry ? app.industry.toUpperCase() : undefined
-      }))
-    : [
-        { title: '汽车电子', titleEn: 'Automotive', subtitle: '智能座舱、ADAS、T-BOX 与行车记录仪', subtitleEn: 'Cockpit, ADAS & T-BOX', href: '/applications/smart-car', badge: '宽温' },
-        { title: 'AI 与边缘计算', titleEn: 'AI & Edge Computing', subtitle: '边缘推理盒、机器视觉加速与边缘服务器', subtitleEn: 'Edge AI & Machine Vision', href: '/applications/industrial-pc' },
-        { title: '工业控制', titleEn: 'Industrial Automation', subtitle: 'PLC、工控机、HMI 人机交互与电力监测', subtitleEn: 'PLC, IPC & Power Grid', href: '/applications/industrial-pc' },
-        { title: '智能终端', titleEn: 'Smart Terminals', subtitle: '手持终端、移动扫码、智慧商显平板', subtitleEn: 'Handheld & Commercial Display', href: '/applications/tablet' },
-        { title: '安防监控', titleEn: 'Security Surveillance', subtitle: '网络摄像机 IPC、持续多路视频存储写入', subtitleEn: 'IPC & Sustained Video Recording', href: '/applications' },
-        { title: '网络通信', titleEn: 'Networking', subtitle: '5G 工业路由器、以太网交换机与边缘网关', subtitleEn: '5G Routers & Enterprise Switches', href: '/applications' },
-        { title: '智能家居与穿戴', titleEn: 'Smart Wearables & Home', subtitle: 'AR/VR 智能眼镜、穿戴式设备与全屋中控', subtitleEn: 'AR/VR & Smart Wearables', href: '/applications/xr-ar' }
-      ]
+  const activeHref = effectiveNavItems.reduce((best, item) => {
+    const matches = path === item.href || (item.href !== '/' && path.startsWith(`${item.href}/`))
+    return matches && item.href.length > best.length ? item.href : best
+  }, '')
 
-  const navItems: NavItemDef[] = [
-    {
-      id: 'products',
-      label: t('nav.products', '产品中心'),
-      labelEn: 'Products',
-      labelVi: 'Sản phẩm',
-      href: '/#products',
-      stageId: 'products',
-      type: 'mega',
-      megaCols: [
-        {
-          category: '嵌入式存储',
-          categoryEn: 'Embedded Memory',
-          categoryVi: 'Bộ nhớ nhúng',
-          icon: Cpu,
-          items: dbSeriesItems
-        },
-        {
-          category: 'DRAM',
-          categoryEn: 'DRAM Memory',
-          categoryVi: 'Bộ nhớ DRAM',
-          icon: Layers,
-          items: [
-            { title: 'LPDDR', subtitle: '车规与工业宽温内存 / 16~64Gbit', subtitleEn: 'Automotive & Industrial DRAM', href: '/products?category=lpddr', badge: '内存' },
-            { title: 'ePOP', subtitle: '穿戴设备用 ePOP 集成存储', subtitleEn: 'ePOP SiP for wearables', href: '/products?category=epop', badge: 'SiP' }
-          ]
-        }
-      ],
-      spotlight: {
-        tag: '选型与服务专区',
-        tagEn: 'Selection & Samples',
-        tagVi: 'Chọn mẫu & Dịch vụ',
-        heading: '工程落地与技术评估支持',
-        headingEn: 'Engineering Validation & Support',
-        headingVi: 'Hỗ trợ kỹ thuật & Kiểm định',
-        cards: [
-          {
-            title: '产品选型矩阵',
-            titleEn: 'Product Matrix',
-            titleVi: 'Ma trận sản phẩm',
-            subtitle: '交互式检视芯片引脚、宽温与性能参数',
-            subtitleEn: 'Interactive PIN & Spec Comparison',
-            subtitleVi: 'So sánh chân PIN & thông số kỹ thuật',
-            href: '/#products',
-            stageId: 'products',
-            badge: '交互体验',
-            icon: Compass
-          },
-          {
-            title: '产品规格书下载',
-            titleEn: 'Datasheet Center',
-            titleVi: 'Tải Datasheet',
-            subtitle: '官方产品手册、选型指南与系列单页 PDF',
-            subtitleEn: 'Official catalogues, selection guides and product flyers',
-            subtitleVi: 'Catalogue, hướng dẫn lựa chọn & tài liệu giới thiệu',
-            href: '/documents',
-            icon: DownloadCloud
-          },
-          {
-            title: '样品申请',
-            titleEn: 'Sample Request',
-            titleVi: 'Đăng ký nhận mẫu',
-            subtitle: '按项目需求协调样品与规格资料',
-            subtitleEn: 'Samples and specifications coordinated per project',
-            subtitleVi: 'Mẫu và tài liệu thông số theo yêu cầu dự án',
-            href: '/inquiry?topic=sample',
-            badge: '按项目协调',
-            icon: Sparkles
-          }
-        ]
-      }
-    },
-    {
-      id: 'solutions',
-      label: t('nav.solutions', '行业解决方案'),
-      labelEn: 'Solutions',
-      labelVi: 'Giải pháp',
-      href: '/applications',
-      type: 'dropdown',
-      dropdownItems: dbAppItems,
-      quickLink: {
-        label: '查看解决方案全景与选型建议',
-        labelEn: 'Explore Full Industry Solutions',
-        labelVi: 'Xem toàn bộ giải pháp ngành',
-        href: '/applications'
-      }
-    },
-    {
-      id: 'partnership',
-      label: '合作伙伴计划',
-      labelEn: 'Partner Program',
-      labelVi: 'Chương trình đối tác',
-      href: '/partnership',
-      type: 'dropdown'
-    },
-    {
-      id: 'tech_support',
-      label: t('nav.tech_support', '技术资源'),
-      labelEn: 'Resources',
-      labelVi: 'Tài nguyên',
-      href: '/#technology',
-      stageId: 'technology',
-      type: 'dropdown',
-      dropdownItems: [
-        { title: '选型指导', titleEn: 'Selection Guide', subtitle: '基于主控芯片平台与环境工况快速评估匹配', subtitleEn: 'SoC Platform & Temp Matching', href: '/#process', stageId: 'process' },
-        { title: '规格书与技术资料', titleEn: 'Datasheets & Documents', subtitle: '官方产品总览、选型指南与系列单页 PDF 直接下载', subtitleEn: 'Official catalogues, selection guides and product flyers', href: '/documents' },
-        { title: '硬件设计', titleEn: 'Hardware Design', subtitle: '封装走线阻抗匹配、电源滤波与信号完整性', subtitleEn: 'PCB Routing & Signal Integrity', href: '/#technology', stageId: 'technology' },
-        { title: '驱动与固件支持', titleEn: 'Firmware & Drivers', subtitle: '自研 FTL 掉电保护、坏块平衡与主控固件优化', subtitleEn: 'Custom FTL & Power-loss Protection', href: '/#technology', stageId: 'technology' },
-        { title: '兼容性测试', titleEn: 'Compatibility Testing', subtitle: '主流工业与车规芯片平台交叉验证与实测报告', subtitleEn: 'Cross-platform Validation', href: '/#process', stageId: 'process' },
-        { title: '应用笔记与白皮书', titleEn: 'App Notes & Whitepapers', subtitle: '硬件设计参考、走线建议与掉电保护架构评测', subtitleEn: 'Reference Designs, Power-Loss & Reliability', href: '/blog' },
-        { title: '技术文章与案例', titleEn: 'Articles & Case Studies', subtitle: '协议标准、寿命算法选型实战与标杆客户落地实测', subtitleEn: 'Protocol Insights & Field Validations', href: '/blog' },
-        { title: '故障排查', titleEn: 'Troubleshooting', subtitle: '芯片失效分析、异常日志抓取与 FAE 现场排查', subtitleEn: 'Failure Analysis & Field Support', href: '/inquiry?topic=troubleshooting' },
-        { title: 'RMA 服务', titleEn: 'RMA Services', subtitle: '原厂返修返检售后闭环与 8D 根本原因分析', subtitleEn: '8D Root-cause Analysis & RMA', href: '/inquiry?topic=rma' },
-        { title: '常见问题与 FAQ', titleEn: 'Procurement FAQ', subtitle: '起订量 MOQ、样品申请、交期与原厂质保问答', subtitleEn: 'MOQ, Samples, Lead Times & Warranty', href: '/#faq', stageId: 'faq' }
-      ],
-      quickLink: {
-        label: '了解 Fundamental 工程与全流程验证体系',
-        labelEn: 'Explore Our Engineering Methodology',
-        labelVi: 'Tìm hiểu quy trình kiểm thử kỹ thuật',
-        href: '/#process',
-        stageId: 'process'
-      }
-    },
-    {
-      id: 'about',
-      label: '关于我们',
-      labelEn: 'About Us',
-      labelVi: 'Về chúng tôi',
-      href: '/about',
-      type: 'dropdown'
-    }
-  ]
-
-  // 导航项与常用子项全语系映射表（确保中/英/越全端一致）
-  const NAV_LABEL_MAP: Record<string, { en: string; vi: string }> = {
-    '产品中心': { en: 'Products', vi: 'Sản phẩm' },
-    '行业解决方案': { en: 'Solutions', vi: 'Giải pháp' },
-    '合作伙伴计划': { en: 'Partner Program', vi: 'Chương trình đối tác' },
-    '技术资源': { en: 'Resources', vi: 'Tài nguyên' },
-    '关于我们': { en: 'About Us', vi: 'Về chúng tôi' },
-    '提交询价': { en: 'Request a Quote', vi: 'Yêu cầu báo giá' },
-    '搜索': { en: 'Search', vi: 'Tìm kiếm' }
-  }
-
-  const resolveNavLabel = (item: NavItemDef): string => {
-    if (locale === 'en') {
-      return item.labelEn || NAV_LABEL_MAP[item.label]?.en || NAV_LABEL_MAP[item.id]?.en || item.label
-    }
-    if (locale === 'vi') {
-      return item.labelVi || NAV_LABEL_MAP[item.label]?.vi || NAV_LABEL_MAP[item.id]?.vi || item.label
-    }
-    return item.label
-  }
-
-  // 融合 CMS 自定义导航与默认体系，确保始终保持高雅黑色 FPT 半导体设计
-  const effectiveNavItems: NavItemDef[] = (menuItems && menuItems.length > 0)
-    ? menuItems.map((m, idx) => {
-        // 只按 URL 匹配默认导航的下拉/多语言配置；新增自定义入口不能按数组下标错配到别的菜单。
-        const fallback = navItems.find((t) => t.href === m.url || (m.url === '/products' && t.id === 'products'))
-        const id = fallback?.id || `menu_${idx}`
-        const href = m.url || fallback?.href || '/'
-        const stageId = href.startsWith('/#') ? href.replace('/#', '') : undefined
-        const dropdownItems: SubLink[] = (m.children && m.children.length > 0)
-          ? m.children.map((c) => ({
-              title: c.label,
-              href: c.url,
-              stageId: c.url.startsWith('/#') ? c.url.replace('/#', '') : undefined
-            }))
-          : (fallback?.dropdownItems || [])
-
-        return {
-          id,
-          label: m.label,
-          labelEn: fallback?.labelEn || NAV_LABEL_MAP[m.label]?.en || m.label,
-          labelVi: fallback?.labelVi || NAV_LABEL_MAP[m.label]?.vi || m.label,
-          href,
-          stageId,
-          type: fallback?.type || 'dropdown',
-          megaCols: fallback?.megaCols,
-          spotlight: fallback?.spotlight,
-          dropdownItems,
-          quickLink: fallback?.quickLink
-        }
-      })
-    : navItems
-
-  const getMegaProductsData = () => {
-    const dbSeries = catalogMenu?.series || []
-
-    // 1. 第一列：产品系列 —— 完全依据 /products?category=<slug> 的真实分类生成（数据库 series 集合）。
-    //    CMS 分类缺失时回退到规范的 7 个产品分类，保证菜单不出现与分类无关的冗余项。
-    const fallbackCategories = locale === 'en'
-      ? [
-          { name: 'eMMC Embedded Storage', slug: 'emmc' },
-          { name: 'UFS High-Speed Storage', slug: 'ufs' },
-          { name: 'Automotive / Industrial eMMC', slug: 'automotive-industrial-emmc' },
-          { name: 'Sub-size eMMC', slug: 'subsize-emmc' },
-          { name: 'Automotive UFS', slug: 'automotive-ufs' },
-          { name: 'LPDDR Memory', slug: 'lpddr' },
-          { name: 'ePOP Wearable Storage', slug: 'epop' }
-        ]
-      : locale === 'vi'
-      ? [
-          { name: 'Bộ nhớ nhúng eMMC', slug: 'emmc' },
-          { name: 'Lưu trữ tốc độ cao UFS', slug: 'ufs' },
-          { name: 'eMMC ô tô & công nghiệp', slug: 'automotive-industrial-emmc' },
-          { name: 'eMMC kích thước nhỏ', slug: 'subsize-emmc' },
-          { name: 'UFS ô tô', slug: 'automotive-ufs' },
-          { name: 'Bộ nhớ LPDDR', slug: 'lpddr' },
-          { name: 'Bộ nhớ đeo ePOP', slug: 'epop' }
-        ]
-      : [
-          { name: 'eMMC 嵌入式存储', slug: 'emmc' },
-          { name: 'UFS 高速存储', slug: 'ufs' },
-          { name: '车规 / 工业级 eMMC', slug: 'automotive-industrial-emmc' },
-          { name: '小尺寸 eMMC', slug: 'subsize-emmc' },
-          { name: '车规级 UFS', slug: 'automotive-ufs' },
-          { name: 'LPDDR 内存', slug: 'lpddr' },
-          { name: 'ePOP 穿戴存储', slug: 'epop' }
-        ]
-
-    const source = dbSeries.length > 0
-      ? dbSeries.map(s => ({ name: s.name, slug: s.slug || s.category }))
-      : fallbackCategories
-
-    const col1Items = source.map(c => ({
-      name: c.name,
-      href: `/products?category=${encodeURIComponent(c.slug)}`
-    }))
-
-    const col1Title = locale === 'en' ? 'Product Lines' : locale === 'vi' ? 'Dòng sản phẩm' : '产品系列'
-
-    // 2. 第二列：选型与技术支持专区
-    const col4Title = locale === 'en' ? 'Selection & Tech Support' : locale === 'vi' ? 'Lựa chọn & Hỗ trợ kỹ thuật' : '选型与技术支持'
-    const col4Items = locale === 'en'
-      ? [
-          { name: 'Interactive Parametric Matrix ↗', href: '/#products', stageId: 'products' },
-          { name: 'Official Datasheets (PDFs) ↗', href: '/documents' },
-          { name: 'Free Engineering Samples Request ↗', href: '/inquiry?topic=sample' },
-          { name: 'Pinout & Package Drawings ↗', href: '/products' }
-        ]
-      : locale === 'vi'
-      ? [
-          { name: 'Ma trận chọn sản phẩm tương tác ↗', href: '/#products', stageId: 'products' },
-          { name: 'Tài liệu thông số kỹ thuật (Datasheets) ↗', href: '/documents' },
-          { name: 'Đăng ký mẫu kỹ thuật miễn phí ↗', href: '/inquiry?topic=sample' },
-          { name: 'Sơ đồ chân & Bản vẽ đóng gói ↗', href: '/products' }
-        ]
-      : [
-          { name: '交互式产品选型矩阵 ↗', href: '/#products', stageId: 'products' },
-          { name: '官方产品规格书 (Datasheets) ↗', href: '/documents' },
-          { name: '免费工程样品申请 ↗', href: '/inquiry?topic=sample' },
-          { name: '芯片引脚定义与封装图纸 ↗', href: '/products' }
-        ]
-
-    return {
-      col1Title,
-      col1Items,
-      col4Title,
-      col4Items
+  const cancelClose = () => {
+    if (closeTimer.current !== null) {
+      window.clearTimeout(closeTimer.current)
+      closeTimer.current = null
     }
   }
-
-  const getMegaSolutionsData = () => {
-    const dbApps = catalogMenu?.applications || []
-
-    if (dbApps.length > 0) {
-      const half = Math.ceil(dbApps.length / 2)
-      const col1Apps = dbApps.slice(0, half)
-      const col2Apps = dbApps.slice(half)
-
-      const mapApp = (app: typeof dbApps[0]) => {
-        let name = app.title
-        if (locale === 'en' && app.eyebrow) {
-          name = `${app.title} (${app.eyebrow})`
-        }
-        return {
-          name,
-          href: `/applications/${app.slug}`
-        }
-      }
-
-      return {
-        col1: col1Apps.map(mapApp),
-        col2: col2Apps.map(mapApp),
-        col3Title: locale === 'en' ? 'Solutions Hub' : locale === 'vi' ? 'Trung tâm giải pháp' : '方案中心',
-        col3: [
-          {
-            name: locale === 'en' ? 'Explore Full Architecture ↗' : locale === 'vi' ? 'Xem toàn bộ kiến trúc giải pháp ↗' : '查看解决方案全景架构 ↗',
-            href: '/#solutions',
-            stageId: 'solutions'
-          },
-          {
-            name: locale === 'en' ? 'Consult Storage Specialists ↗' : locale === 'vi' ? 'Tư vấn chuyên gia lưu trữ ↗' : '咨询行业存储专家 ↗',
-            href: '/inquiry'
-          },
-          {
-            name: locale === 'en' ? 'Custom Storage Architecture RFQ ↗' : locale === 'vi' ? 'Đánh giá giải pháp tùy chỉnh ↗' : '定制化存储方案评估 ↗',
-            href: '/inquiry'
-          }
-        ]
-      }
-    }
-
-    if (locale === 'en') {
-      return {
-        col1: [
-          { name: 'Automotive Electronics', href: '/applications/smart-car' },
-          { name: 'Smart Cockpit & Advanced ADAS', href: '/applications/smart-car' },
-          { name: 'AI & Edge Computing Servers', href: '/applications/industrial-pc' },
-          { name: 'Machine Vision & Industrial AI', href: '/applications/industrial-pc' },
-          { name: 'Power Grid & Rail Transit Systems', href: '/applications/industrial-pc' }
-        ],
-        col2: [
-          { name: 'Industrial Automation & PLC/HMI', href: '/applications/industrial-pc' },
-          { name: 'Smart Handhelds & Digital Signage', href: '/applications/tablet' },
-          { name: 'Surveillance & Multi-stream Recording', href: '/applications' },
-          { name: 'Networking & 5G Industrial Gateways', href: '/applications' },
-          { name: 'Smart Home & AR/VR Wearables', href: '/applications/xr-ar' }
-        ],
-        col3Title: 'Solutions Hub',
-        col3: [
-          { name: 'Explore Full Architecture ↗', href: '/#solutions', stageId: 'solutions' },
-          { name: 'Consult Storage Specialists ↗', href: '/inquiry' },
-          { name: 'Custom Storage Architecture RFQ ↗', href: '/inquiry' }
-        ]
-      }
-    }
-    if (locale === 'vi') {
-      return {
-        col1: [
-          { name: 'Điện tử ô tô', href: '/applications/smart-car' },
-          { name: 'Khoang lái thông minh & ADAS cao cấp', href: '/applications/smart-car' },
-          { name: 'Máy chủ AI & Điện toán biên', href: '/applications/industrial-pc' },
-          { name: 'Thị giác máy & Tăng tốc AI công nghiệp', href: '/applications/industrial-pc' },
-          { name: 'Lưới điện & Điều khiển đường sắt', href: '/applications/industrial-pc' }
-        ],
-        col2: [
-          { name: 'Tự động hóa công nghiệp & PLC/HMI', href: '/applications/industrial-pc' },
-          { name: 'Thiết bị cầm tay & Màn hình thương mại', href: '/applications/tablet' },
-          { name: 'Giám sát an ninh & Ghi liên tục đa luồng', href: '/applications' },
-          { name: 'Truyền thông mạng & Gateway 5G', href: '/applications' },
-          { name: 'Nhà thông minh & Thiết bị AR/VR', href: '/applications/xr-ar' }
-        ],
-        col3Title: 'Trung tâm giải pháp',
-        col3: [
-          { name: 'Xem toàn bộ kiến trúc giải pháp ↗', href: '/#solutions', stageId: 'solutions' },
-          { name: 'Tư vấn chuyên gia lưu trữ ↗', href: '/inquiry' },
-          { name: 'Đánh giá giải pháp tùy chỉnh ↗', href: '/inquiry' }
-        ]
-      }
-    }
-    return {
-      col1: [
-        { name: '汽车电子', href: '/applications/smart-car' },
-        { name: '智能座舱与高阶 ADAS 方案', href: '/applications/smart-car' },
-        { name: 'AI 与边缘计算服务器', href: '/applications/industrial-pc' },
-        { name: '机器视觉与工业推理加速', href: '/applications/industrial-pc' },
-        { name: '电力电网与轨道交通控制', href: '/applications/industrial-pc' }
-      ],
-      col2: [
-        { name: '工业控制与 PLC 人机交互', href: '/applications/industrial-pc' },
-        { name: '智能移动终端与智慧商显', href: '/applications/tablet' },
-        { name: '安防监控多路高清持续写入', href: '/applications' },
-        { name: '网络通信与 5G 工业网关', href: '/applications' },
-        { name: '智能家居与 AR/VR 穿戴设备', href: '/applications/xr-ar' }
-      ],
-      col3Title: '方案中心',
-      col3: [
-        { name: '查看解决方案全景架构 ↗', href: '/#solutions', stageId: 'solutions' },
-        { name: '咨询行业存储专家 ↗', href: '/inquiry' },
-        { name: '定制化存储方案评估 ↗', href: '/inquiry' }
-      ]
-    }
+  const openMega = (id: string) => {
+    cancelClose()
+    setOpenMenu(id)
+  }
+  const scheduleClose = () => {
+    cancelClose()
+    closeTimer.current = window.setTimeout(() => {
+      setOpenMenu(null)
+      closeTimer.current = null
+    }, 160)
   }
 
-  const getMegaTechSupportData = () => {
-    if (locale === 'en') {
-      return {
-        col1: [
-          { name: 'Selection Guide & Platform Matching', href: '/#process', stageId: 'process' },
-          { name: 'Hardware Design & Signal Integrity', href: '/#technology', stageId: 'technology' },
-          { name: 'Proprietary Firmware & Power-Loss FTL', href: '/#technology', stageId: 'technology' },
-          { name: 'Power-Fail & Wide-Temp Simulation', href: '/#technology', stageId: 'technology' }
-        ],
-        col2: [
-          { name: 'Cross-Platform Compatibility Testing', href: '/#process', stageId: 'process' },
-          { name: 'Failure Analysis & On-site Support', href: '/inquiry?topic=troubleshooting' },
-          { name: 'Factory RMA Inspection & Service', href: '/inquiry?topic=rma' },
-          { name: '8D Root-Cause Analysis Reports', href: '/inquiry?topic=rma' }
-        ],
-        col3Title: 'Technical Support Hub',
-        col3: [
-          { name: 'Closed-Loop Engineering Validation ↗', href: '/#process', stageId: 'process' },
-          { name: 'Submit Support Ticket / RFQ ↗', href: '/inquiry' },
-          { name: '48-Hour Rapid Engineering SLA ↗', href: '/inquiry' }
-        ]
-      }
-    }
-    if (locale === 'vi') {
-      return {
-        col1: [
-          { name: 'Hướng dẫn chọn mẫu & Nền tảng', href: '/#process', stageId: 'process' },
-          { name: 'Thiết kế phần cứng & Toàn vẹn tín hiệu', href: '/#technology', stageId: 'technology' },
-          { name: 'Firmware tự phát triển & Bảo vệ mất nguồn FTL', href: '/#technology', stageId: 'technology' },
-          { name: 'Đánh giá mất nguồn bất ngờ & Nhiệt độ rộng', href: '/#technology', stageId: 'technology' }
-        ],
-        col2: [
-          { name: 'Kiểm thử tương thích nền tảng chip', href: '/#process', stageId: 'process' },
-          { name: 'Phân tích lỗi chip & Hỗ trợ tại chỗ', href: '/inquiry?topic=troubleshooting' },
-          { name: 'Dịch vụ bảo hành & Kiểm tra RMA', href: '/inquiry?topic=rma' },
-          { name: 'Phản hồi báo cáo nguyên nhân gốc 8D', href: '/inquiry?topic=rma' }
-        ],
-        col3Title: 'Hỗ trợ kỹ thuật trực tiếp',
-        col3: [
-          { name: 'Xác thực kỹ thuật khép kín ↗', href: '/#process', stageId: 'process' },
-          { name: 'Gửi yêu cầu hỗ trợ kỹ thuật ↗', href: '/inquiry' },
-          { name: 'Phản hồi kỹ thuật trong 48 giờ ↗', href: '/inquiry' }
-        ]
-      }
-    }
-    return {
-      col1: [
-        { name: '选型指导与平台匹配', href: '/#process', stageId: 'process' },
-        { name: '硬件设计与信号完整性指导', href: '/#technology', stageId: 'technology' },
-        { name: '自研固件算法与 FTL 掉电保护', href: '/#technology', stageId: 'technology' },
-        { name: '异常掉电与宽温仿真评测', href: '/#technology', stageId: 'technology' }
-      ],
-      col2: [
-        { name: '主流芯片平台兼容性跑机测试', href: '/#process', stageId: 'process' },
-        { name: '芯片失效分析与现场技术排查', href: '/inquiry?topic=troubleshooting' },
-        { name: '原厂 RMA 返修返检闭环服务', href: '/inquiry?topic=rma' },
-        { name: '8D 根本原因分析报告响应', href: '/inquiry?topic=rma' }
-      ],
-      col3Title: '技术支持响应',
-      col3: [
-        { name: '全流程工程闭环验证 ↗', href: '/#process', stageId: 'process' },
-        { name: '提交技术支持工单 ↗', href: '/inquiry' },
-        { name: '48小时快速工程响应 ↗', href: '/inquiry' }
-      ]
-    }
-  }
-
-  const getMegaAboutData = () => {
-    if (locale === 'en') {
-      return {
-        col1: [
-          { name: 'About Fundamental', href: '/about' },
-          { name: 'Automotive & Industrial Innovation', href: '/about' },
-          { name: 'Executive & Quality Research', href: '/about' },
-          { name: 'Developer & Industry Events', href: '/about' },
-          { name: 'Ecosystem Partners & Alliance', href: '/about' }
-        ],
-        col2: [
-          { name: 'R&D Leadership & Engineering Team', href: '/about' },
-          { name: 'Milestones & Corporate History', href: '/about' },
-          { name: 'ESG & Environmental Commitment', href: '/about' },
-          { name: 'Blog & Technical Articles', href: '/blog' },
-          { name: 'Global Footprint & Supply Chain', href: '/about' }
-        ],
-        col3Title: 'Resource Center',
-        col3: [
-          { name: 'Customer Testimonials & Recognition', href: '/about' },
-          { name: 'Industry Case Studies', href: '/applications' },
-          { name: 'Technical Whitepapers', href: '/blog' },
-          { name: 'IC Technology Blog', href: '/blog' }
-        ]
-      }
-    }
-    if (locale === 'vi') {
-      return {
-        col1: [
-          { name: 'Về Fundamental', href: '/about' },
-          { name: 'Đổi mới lưu trữ ô tô & công nghiệp', href: '/about' },
-          { name: 'Lãnh đạo & Nghiên cứu chất lượng', href: '/about' },
-          { name: 'Sự kiện ngành & Dành cho nhà phát triển', href: '/about' },
-          { name: 'Đối tác & Liên minh sinh thái', href: '/about' }
-        ],
-        col2: [
-          { name: 'Đội ngũ lãnh đạo R&D', href: '/about' },
-          { name: 'Lịch sử & Cột mốc phát triển', href: '/about' },
-          { name: 'Phát triển bền vững & Môi trường', href: '/about' },
-          { name: 'Blog & Bài viết kỹ thuật', href: '/blog' },
-          { name: 'Mạng lưới cung ứng & Hiện diện toàn cầu', href: '/about' }
-        ],
-        col3Title: 'Trung tâm tài nguyên',
-        col3: [
-          { name: 'Đánh giá & Sự công nhận từ khách hàng', href: '/about' },
-          { name: 'Nghiên cứu ứng dụng ngành', href: '/applications' },
-          { name: 'Sách trắng công nghệ', href: '/blog' },
-          { name: 'Blog công nghệ IC', href: '/blog' }
-        ]
-      }
-    }
-    return {
-      col1: [
-        { name: '关于我们', href: '/about' },
-        { name: '车规与工业存储创新', href: '/about' },
-        { name: '企业与车规高管研究', href: '/about' },
-        { name: '开发者与行业活动', href: '/about' },
-        { name: '合作伙伴和生态联盟', href: '/about' }
-      ],
-      col2: [
-        { name: '我们的研发领导人', href: '/about' },
-        { name: 'Fundamental 历史与里程碑', href: '/about' },
-        { name: '可持续性与环境承诺', href: '/about' },
-        { name: '博客与技术文章', href: '/blog' },
-        { name: '供应网络', href: '/about' }
-      ],
-      col3Title: '资源中心',
-      col3: [
-        { name: '客户评价与认可', href: '/about' },
-        { name: '行业案例研究', href: '/applications' },
-        { name: '核心技术白皮书', href: '/blog' },
-        { name: 'Fundamental 博客', href: '/blog' }
-      ]
-    }
-  }
-
-  type CompactLink = { name: string; href: string; stageId?: string }
-  type CompactGroup = { title?: string; items: CompactLink[] }
-  const COMPACT_CAP = 4
-  const compactLabel = (sub: SubLink): string =>
-    locale === 'en' ? (sub.titleEn || sub.title) : locale === 'vi' ? (sub.titleVi || sub.title) : sub.title
-  const toCompactLink = (sub: SubLink): CompactLink => ({ name: compactLabel(sub), href: sub.href, stageId: sub.stageId })
-  const capLinks = (items: CompactLink[] = []): CompactLink[] => items.slice(0, COMPACT_CAP)
-  const moreLink = (zh: string, en: string, vi: string, href: string, stageId?: string): CompactLink => ({
-    name: locale === 'en' ? en : locale === 'vi' ? vi : zh,
-    href,
-    stageId
-  })
-
-  // 紧凑下拉卡片数据：每个分组最多 4 条，其余通过底部“查看全部”入口承接
-  const getCompactMenu = (item: NavItemDef): { groups: CompactGroup[]; more?: CompactLink } => {
-    if (item.id === 'products') {
-      const d = getMegaProductsData()
-      return {
-        groups: [
-          { title: d.col1Title, items: d.col1Items },
-          { title: d.col4Title, items: capLinks(d.col4Items) }
-        ],
-        more: moreLink('查看全部产品与料号 →', 'Browse all products & part numbers →', 'Xem toàn bộ sản phẩm →', '/products')
-      }
-    }
-    if (item.id === 'solutions') {
-      const d = getMegaSolutionsData()
-      return {
-        groups: [{ items: capLinks(d.col1) }, { items: capLinks(d.col2) }],
-        more: moreLink('浏览全部行业方案 →', 'Browse all solutions →', 'Xem toàn bộ giải pháp →', '/applications')
-      }
-    }
-    if (item.id === 'tech_support') {
-      const d = getMegaTechSupportData()
-      return {
-        groups: [{ items: capLinks(d.col1) }, { items: capLinks(d.col2) }],
-        more: moreLink('提交技术支持工单 →', 'Open a support ticket →', 'Gửi yêu cầu hỗ trợ →', '/inquiry')
-      }
-    }
-    if (item.id === 'about') {
-      const d = getMegaAboutData()
-      return {
-        groups: [{ items: capLinks(d.col1) }, { items: capLinks(d.col2) }],
-        more: moreLink('访问公司主页 →', 'Visit company overview →', 'Xem giới thiệu công ty →', '/about')
-      }
-    }
-    const fallback = capLinks((item.dropdownItems || []).map(toCompactLink))
-    const quick = item.quickLink
-    const quickName = quick ? (locale === 'en' ? quick.labelEn : locale === 'vi' ? quick.labelVi : quick.label) : ''
-    return {
-      groups: fallback.length > 0 ? [{ items: fallback }] : [],
-      more: quick ? { name: quickName, href: quick.href, stageId: quick.stageId } : undefined
-    }
-  }
-
-  // 单页 Stage 监听与事件
   useEffect(() => {
-    const onStageInit = (e: Event) => {
-      const detail = (e as CustomEvent).detail
-      if (Array.isArray(detail?.panels)) {
-        const nextMap: Record<string, number> = {}
-        detail.panels.forEach((p: { id: string; index: number }) => {
-          nextMap[p.id] = p.index
-          if (p.id === 'applications') nextMap['solutions'] = p.index
-        })
-        setStageMap(nextMap)
-      }
-    }
-    const onStageActive = (e: Event) => {
-      const detail = (e as CustomEvent).detail
-      if (typeof detail?.id === 'string') {
-        setActiveStageId(detail.id === 'applications' ? 'solutions' : detail.id)
-      }
-    }
-    window.addEventListener('stage:init', onStageInit)
-    window.addEventListener('stage:active', onStageActive)
     return () => {
-      window.removeEventListener('stage:init', onStageInit)
-      window.removeEventListener('stage:active', onStageActive)
+      if (closeTimer.current !== null) window.clearTimeout(closeTimer.current)
     }
   }, [])
+
+  // 点击头部之外关闭桌面 Mega Menu
+  useEffect(() => {
+    if (!openMenu) return
+    const onPointerDown = (event: PointerEvent) => {
+      if (headerRef.current && !headerRef.current.contains(event.target as Node)) setOpenMenu(null)
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    return () => document.removeEventListener('pointerdown', onPointerDown)
+  }, [openMenu])
 
   useEffect(() => {
     setOpen(false)
     setSearch(false)
+    setOpenMenu(null)
+    setMobileSection(null)
   }, [path])
+
+  // 移动端抽屉打开时锁定背景滚动
+  useEffect(() => {
+    if (!open) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = previous
+    }
+  }, [open])
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 15)
@@ -778,8 +104,8 @@ export function Header({
     return () => window.removeEventListener('scroll', update)
   }, [])
 
-  /* 头部是覆盖在内容之上的固定栏。横幅只有 320px，往下滚一点统计数字就会卡在头部下面被切成半行，
-     所以向下滚动时把头部收起、向上滚动时立刻放回。面板展开或焦点还在头部里时不收起，否则下拉菜单会跟着飞走。 */
+  /* 头部是覆盖在内容之上的固定栏。向下滚动时把头部收起、向上滚动时立刻放回。
+     面板展开或焦点还在头部里时不收起，否则下拉菜单会跟着飞走。 */
   useEffect(() => {
     const LOCK_ABOVE = 90
     const Deltas = 6
@@ -790,7 +116,7 @@ export function Header({
       const delta = y - lastY
       if (Math.abs(delta) < Deltas) return
 
-      const panelOpen = open || search
+      const panelOpen = open || search || Boolean(openMenu)
       const focusInside = Boolean(headerRef.current && document.activeElement && headerRef.current.contains(document.activeElement))
       const next = !panelOpen && !focusInside && y > lastY && y > LOCK_ABOVE
 
@@ -801,7 +127,7 @@ export function Header({
     update()
     window.addEventListener('scroll', update, {passive: true})
     return () => window.removeEventListener('scroll', update)
-  }, [open, search])
+  }, [open, search, openMenu])
 
   useEffect(() => {
     const root = document.documentElement
@@ -810,7 +136,7 @@ export function Header({
     return () => root.removeAttribute('data-header-tucked')
   }, [tucked])
 
-  // ESC 关闭搜索或移动端抽屉
+  // ESC 关闭搜索、Mega Menu 或移动端抽屉
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return
@@ -819,16 +145,24 @@ export function Header({
         searchButton.current?.focus()
       } else if (open) {
         setOpen(false)
+        setMobileSection(null)
         menuButton.current?.focus()
+      } else if (openMenu) {
+        const id = openMenu
+        setOpenMenu(null)
+        suppressFocusOpen.current = true
+        triggerRefs.current[id]?.focus()
       }
     }
     document.addEventListener('keydown', handleKeyDown)
     return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [open, search])
+  }, [open, search, openMenu])
 
   // 处理导航链接点击（支持首页单页 Stage 直达与多页路由）
   const handleLinkClick = (e: React.MouseEvent, targetHref: string, targetStageId?: string) => {
     setOpen(false)
+    setOpenMenu(null)
+    setMobileSection(null)
 
     const stageId = targetStageId || (targetHref.startsWith('/#') ? targetHref.replace('/#', '') : undefined)
 
@@ -836,8 +170,12 @@ export function Header({
       e.preventDefault()
       const normalizedId = stageId === 'solutions' ? 'applications' : stageId
       window.dispatchEvent(new CustomEvent('stage:goto', { detail: { id: normalizedId } }))
-      setActiveStageId(stageId)
     }
+  }
+
+  const handleMegaToggle = (id: string) => {
+    cancelClose()
+    setOpenMenu((current) => (current === id ? null : id))
   }
 
   return (
@@ -851,9 +189,9 @@ export function Header({
         pointerEvents: tucked ? 'none' : undefined,
       }}
     >
-      {/* 顶部主导航栏（纯黑底色、高质感无边框全宽，1:1 复刻 FPT 参考图片设计） */}
-      <div className="w-full max-w-[1440px] mx-auto px-6 lg:px-12 h-16 flex items-center justify-between">
-        
+      {/* 顶部主导航栏 */}
+      <div className="ts-header-bar w-full max-w-[1440px] mx-auto px-4 sm:px-6 xl:px-10 2xl:px-12 h-16 flex items-center justify-between gap-3">
+
         {/* 左侧品牌 Logo */}
         <Link
           href="/"
@@ -864,45 +202,126 @@ export function Header({
           <img
             src="/brand/logo-horizontal-white.svg"
             alt={displayBrand}
-            className="h-9 lg:h-10 w-auto group-hover:scale-105 transition-transform duration-200"
+            className="h-8 sm:h-9 xl:h-10 w-auto transition-transform duration-200"
           />
         </Link>
 
-        {/* 一级菜单直达：只保留菜单入口，不展开任何子菜单 */}
-        <nav className="hidden lg:flex relative items-center gap-4 xl:gap-8 2xl:gap-10 shrink-0 whitespace-nowrap" aria-label={t('nav.main_label')}>
+        {/* 桌面端：6 个一级菜单 + 独立询价按钮，悬停/点击展开 Mega Menu */}
+        <nav className="ts-desktop-nav hidden xl:flex items-center" aria-label={t('nav.main_label')}>
           {effectiveNavItems.map((item) => {
-            const isCurrentActive = isHome
-              ? (item.stageId ? activeStageId === item.stageId : false)
-              : (item.href !== '/' && path.startsWith(item.href))
-
+            const isOpen = openMenu === item.id
+            const isCurrentActive = activeHref === item.href
+            const label = item.label
             return (
-              <Link
+              <div
                 key={item.id}
-                href={item.href}
-                onClick={(e) => handleLinkClick(e, item.href, item.stageId)}
-                aria-current={isCurrentActive ? 'page' : undefined}
-                className={`py-2 text-[14px] xl:text-[16px] 2xl:text-[18px] font-normal leading-[24px] tracking-normal transition-colors focus:outline-none ${
-                  isCurrentActive ? 'text-[#f37021]' : 'text-white hover:text-[#f37021]'
-                }`}
+                className="ts-nav-item"
+                onMouseEnter={() => openMega(item.id)}
+                onMouseLeave={scheduleClose}
+                onFocusCapture={() => {
+                  if (suppressFocusOpen.current) {
+                    suppressFocusOpen.current = false
+                    return
+                  }
+                  openMega(item.id)
+                }}
+                onBlurCapture={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                    setOpenMenu((current) => (current === item.id ? null : current))
+                  }
+                }}
               >
-                {resolveNavLabel(item)}
-              </Link>
+                <Link
+                  href={item.href}
+                  onClick={(e) => handleLinkClick(e, item.href)}
+                  aria-current={isCurrentActive ? 'page' : undefined}
+                  className="ts-nav-link"
+                >
+                  {label}
+                </Link>
+                <button
+                  type="button"
+                  ref={(el) => { triggerRefs.current[item.id] = el }}
+                  className="ts-nav-toggle"
+                  aria-label={`${uiText(isOpen ? NAV_UI.collapseSubmenu : NAV_UI.expandSubmenu, locale)} ${label}`}
+                  aria-expanded={isOpen}
+                  aria-controls={`ts-mega-${item.id}`}
+                  aria-haspopup="true"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    handleMegaToggle(item.id)
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Escape') {
+                      e.stopPropagation()
+                      setOpenMenu(null)
+                    }
+                  }}
+                >
+                  <ChevronDown size={13} className={`ts-nav-chevron ${isOpen ? 'is-open' : ''}`} aria-hidden="true" />
+                </button>
+
+                {isOpen && (
+                  <div
+                    id={`ts-mega-${item.id}`}
+                    className="ts-mega"
+                    role="region"
+                    aria-label={`${label} ${uiText(NAV_UI.menuSections, locale)}`}
+                    onMouseEnter={cancelClose}
+                  >
+                    <div className="ts-mega-inner">
+                      <div className="ts-mega-grid">
+                        {item.groups.map((group) => (
+                          <div key={group.id} className="ts-mega-col">
+                            <p className="ts-mega-heading">{group.heading}</p>
+                            <ul className="ts-mega-list">
+                              {group.links.map((link, index) => (
+                                <li key={`${link.href}-${index}`}>
+                                  <Link
+                                    href={link.href}
+                                    className="ts-mega-link"
+                                    onClick={(e) => handleLinkClick(e, link.href, link.stageId)}
+                                  >
+                                    <span className="ts-mega-link-title">{link.label}</span>
+                                    {link.desc && <span className="ts-mega-link-desc">{link.desc}</span>}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="ts-mega-foot">
+                        {item.note ? <p className="ts-mega-note">{item.note}</p> : <span />}
+                        {item.footer && (
+                          <Link
+                            href={item.footer.href}
+                            className="ts-mega-all"
+                            onClick={(e) => handleLinkClick(e, item.footer!.href)}
+                          >
+                            {item.footer.label}
+                            <span aria-hidden="true">→</span>
+                          </Link>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
             )
           })}
 
-          {/* 右侧直接入口：联系工程师 */}
           <Link
-            href={isHome ? '/#cta' : '/inquiry'}
-            onClick={(e) => handleLinkClick(e, '/#cta', 'cta')}
-            className="text-[14px] xl:text-[16px] 2xl:text-[18px] font-normal leading-[24px] text-white hover:text-[#f37021] transition-colors"
+            href={REQUEST_QUOTE_HREF}
+            onClick={(e) => handleLinkClick(e, REQUEST_QUOTE_HREF)}
+            className="ts-nav-cta ts-nav-cta--desktop"
           >
-            {locale === 'en' ? 'Request a Quote' : locale === 'vi' ? 'Yêu cầu báo giá' : t('nav.contact', '提交询价')}
+            {quoteLabel}
           </Link>
         </nav>
 
-        {/* 右侧工具区（搜索与多语言，仿图样式） */}
-        <div className="flex items-center gap-5 sm:gap-7 shrink-0">
-          {/* 搜索入口 */}
+        {/* 右侧工具区：搜索、语言、移动端询价入口与抽屉开关 */}
+        <div className="ts-header-tools flex items-center gap-2 sm:gap-3 xl:gap-5 shrink-0">
           <button
             ref={searchButton}
             type="button"
@@ -912,29 +331,38 @@ export function Header({
             onClick={() => {
               setSearch(!search)
               setOpen(false)
+              setOpenMenu(null)
             }}
-            className="flex items-center gap-2 text-[15px] font-normal text-white hover:text-[#f37021] transition-colors focus:outline-none"
+            className="ts-header-search flex items-center gap-2 text-white hover:text-[#f37021] transition-colors focus:outline-none"
           >
             <Search size={16} strokeWidth={2} />
-            <span className="hidden sm:inline">
+            <span className="hidden md:inline">
               {locale === 'en' ? 'Search' : locale === 'vi' ? 'Tìm kiếm' : '搜索'}
             </span>
           </button>
 
-          {/* 多语言切换（与图片 🌐 EN ˇ 保持一致） */}
           <LanguageSwitcher variant="dark" />
 
-          {/* 移动端汉堡菜单 */}
+          <Link
+            href={REQUEST_QUOTE_HREF}
+            onClick={(e) => handleLinkClick(e, REQUEST_QUOTE_HREF)}
+            className="ts-nav-cta ts-nav-cta--compact xl:hidden"
+          >
+            {quoteLabel}
+          </Link>
+
           <button
             ref={menuButton}
             type="button"
-            className="lg:hidden text-white/90 hover:text-white p-1 focus:outline-none"
+            className="ts-mobile-trigger xl:hidden text-white/90 hover:text-white p-1 focus:outline-none"
             aria-label={open ? t('nav.menu_close') : t('nav.menu_open')}
             aria-controls="ts-mobile-navigation"
             aria-expanded={open}
             onClick={() => {
               setOpen(!open)
+              if (open) setMobileSection(null)
               setSearch(false)
+              setOpenMenu(null)
             }}
           >
             {open ? <X size={22} /> : <Menu size={22} />}
@@ -942,7 +370,7 @@ export function Header({
         </div>
       </div>
 
-      {/* 站内搜索弹出框（全宽深色系）：整行一个圆角控件，聚焦只换边框色。 */}
+      {/* 站内搜索弹出框（全宽深色系） */}
       {search && (
         <div className="w-full bg-black/98 border-b border-white/15 py-7 px-6 sm:px-12 animate-in fade-in duration-150">
           <form id="ts-site-search" role="search" action="/search" className="max-w-3xl mx-auto">
@@ -982,72 +410,116 @@ export function Header({
         </div>
       )}
 
-      {/* 移动端抽屉（暗黑极简） */}
+      {/* 移动端抽屉：固定视口高度，内容区可滚动，底部询价按钮始终可达 */}
       {open && (
-        <div
-          id="ts-mobile-navigation"
-          className="lg:hidden w-full bg-black/98 border-b border-white/15 p-6 max-h-[85vh] overflow-y-auto animate-in fade-in duration-150"
-        >
-          {/* 语言选择与搜索 */}
-          <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
-            <span className="text-xs text-white/50 uppercase tracking-wider">{t('nav.lang_switch', '切换语言')}</span>
-            <LanguageSwitcher variant="dark" />
-          </div>
-
-          <form role="search" action="/search" className="mb-5">
-            <div className="flex items-center gap-2 border border-white/20 rounded-full px-4 py-1.5 bg-white/5 focus-within:border-[#0066FF] transition-colors">
-              <Search size={16} className="shrink-0 text-white/50" aria-hidden />
-              <input
-                name="q"
-                type="search"
-                aria-label={t('nav.search_label', '搜索产品与技术')}
-                placeholder={t('nav.search_placeholder', '搜索存储产品...')}
-                className="ts-search-drawer-input w-full min-w-0 bg-transparent border-none text-sm text-white placeholder-white/30 focus:outline-none focus-visible:outline-none [&::-webkit-search-cancel-button]:appearance-none"
-              />
-              <button
-                type="submit"
-                className="shrink-0 whitespace-nowrap rounded-full bg-[#0066FF] px-3.5 py-1.5 text-xs font-bold text-white"
-              >
-                {t('nav.search_btn', '搜索')}
-              </button>
+        <div id="ts-mobile-navigation" className="ts-mobile-drawer xl:hidden">
+          <div className="ts-mobile-scroll">
+            <div className="ts-mobile-tools">
+              <span>{t('nav.lang_switch', '切换语言')}</span>
+              <LanguageSwitcher variant="dark" />
             </div>
-          </form>
-          <div className="mb-5 flex flex-wrap gap-x-2 gap-y-2">
-            {HOT_SEARCHES[locale].map((tag) => (
-              <Link
-                key={tag}
-                href={`/search?q=${encodeURIComponent(tag)}`}
-                onClick={() => setOpen(false)}
-                className="text-xs text-white/70 border border-white/15 rounded-full px-2.5 py-1"
-              >
-                {tag}
-              </Link>
-            ))}
-          </div>
 
-          {/* 移动端一级菜单：直达链接，不展开子菜单 */}
-          <div className="space-y-1">
-            {effectiveNavItems.map((item) => (
-              <Link
-                key={item.id}
-                href={item.href}
-                onClick={(e) => handleLinkClick(e, item.href, item.stageId)}
-                className="block border-b border-white/10 py-3 text-sm font-medium text-white/90 hover:text-[#0066FF] transition-colors"
-              >
-                {resolveNavLabel(item)}
-              </Link>
-            ))}
+            <form role="search" action="/search" className="ts-mobile-search">
+              <div className="ts-mobile-search-row">
+                <Search size={16} className="shrink-0 text-white/50" aria-hidden />
+                <input
+                  name="q"
+                  type="search"
+                  aria-label={t('nav.search_label', '搜索产品与技术')}
+                  placeholder={t('nav.search_placeholder', '搜索存储产品...')}
+                  className="ts-search-drawer-input w-full min-w-0 bg-transparent border-none text-sm text-white placeholder-white/30 focus:outline-none focus-visible:outline-none [&::-webkit-search-cancel-button]:appearance-none"
+                />
+                <button type="submit" className="ts-mobile-search-btn">
+                  {t('nav.search_btn', '搜索')}
+                </button>
+              </div>
+            </form>
 
-            <div className="pt-4">
-              <Link
-                href={isHome ? '/#cta' : '/inquiry'}
-                onClick={(e) => handleLinkClick(e, '/#cta', 'cta')}
-                className="w-full flex items-center justify-center gap-2 h-11 rounded-lg bg-[#0066FF] hover:bg-[#0052CC] text-white font-medium text-sm transition-all"
-              >
-                <span>{locale === 'en' ? 'Request a Quote' : locale === 'vi' ? 'Yêu cầu báo giá' : t('nav.contact', '提交询价')}</span>
-                <ArrowUpRight size={16} />
-              </Link>
+            <div className="ts-mobile-hot">
+              {HOT_SEARCHES[locale].map((tag) => (
+                <Link
+                  key={tag}
+                  href={`/search?q=${encodeURIComponent(tag)}`}
+                  onClick={() => setOpen(false)}
+                  className="ts-mobile-hot-link"
+                >
+                  {tag}
+                </Link>
+              ))}
             </div>
+
+            <nav aria-label={t('nav.main_label')} className="ts-mobile-nav">
+              {effectiveNavItems.map((item) => {
+                const expanded = mobileSection === item.id
+                return (
+                  <div key={item.id} className="ts-mobile-group">
+                    <div className="ts-mobile-row">
+                      <Link
+                        href={item.href}
+                        onClick={(e) => handleLinkClick(e, item.href)}
+                        className="ts-mobile-link"
+                        aria-current={activeHref === item.href ? 'page' : undefined}
+                      >
+                        {item.label}
+                      </Link>
+                      <button
+                        type="button"
+                        className="ts-mobile-toggle"
+                        aria-expanded={expanded}
+                        aria-controls={`ts-mobile-panel-${item.id}`}
+                        aria-label={`${uiText(expanded ? NAV_UI.collapseSubmenu : NAV_UI.expandSubmenu, locale)} ${item.label}`}
+                        onClick={() => setMobileSection((current) => (current === item.id ? null : item.id))}
+                      >
+                        <ChevronDown size={18} className={`ts-nav-chevron ${expanded ? 'is-open' : ''}`} aria-hidden="true" />
+                      </button>
+                    </div>
+                    {expanded && (
+                      <div id={`ts-mobile-panel-${item.id}`} className="ts-mobile-panel">
+                        {item.groups.map((group) => (
+                          <div key={group.id} className="ts-mobile-subgroup">
+                            <p className="ts-mobile-heading">{group.heading}</p>
+                            <ul>
+                              {group.links.map((link, index) => (
+                                <li key={`${link.href}-${index}`}>
+                                  <Link
+                                    href={link.href}
+                                    onClick={(e) => handleLinkClick(e, link.href, link.stageId)}
+                                    className="ts-mobile-sublink"
+                                  >
+                                    <span>{link.label}</span>
+                                    {link.desc && <small>{link.desc}</small>}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                        {item.note && <p className="ts-mobile-note">{item.note}</p>}
+                        {item.footer && (
+                          <Link
+                            href={item.footer.href}
+                            onClick={(e) => handleLinkClick(e, item.footer!.href)}
+                            className="ts-mobile-all"
+                          >
+                            {item.footer.label}
+                            <span aria-hidden="true">→</span>
+                          </Link>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                )
+              })}
+            </nav>
+          </div>
+          <div className="ts-mobile-cta">
+            <Link
+              href={REQUEST_QUOTE_HREF}
+              onClick={(e) => handleLinkClick(e, REQUEST_QUOTE_HREF)}
+              className="ts-nav-cta ts-nav-cta--block"
+            >
+              {quoteLabel}
+            </Link>
           </div>
         </div>
       )}
@@ -1160,10 +632,10 @@ export function Footer({
   ]
   const supportLinks = [
     {label: t('footer.doc_download', '规格书下载'), href: '/documents'},
-    {label: t('footer.eng_service', '售后'), href: '/inquiry?topic=aftersales'},
-    {label: t('footer.eng_consult', '选型与技术咨询'), href: '/inquiry?topic=consult'},
-    {label: t('footer.eng_sample', '工程样品申请'), href: '/inquiry?topic=sample'},
-    {label: t('footer.eng_apply', '在线申请样品 →'), href: '/inquiry'}
+    {label: t('footer.eng_consult', '选型与技术咨询'), href: '/products/selection'},
+    {label: t('footer.eng_sample', '工程样品申请'), href: '/inquiry?intent=sample'},
+    {label: t('footer.eng_service', '品质与技术支持'), href: '/about#quality'},
+    {label: t('footer.eng_faq', '常见问题'), href: '/#faq'}
   ]
 
   return (
@@ -1345,9 +817,7 @@ export function Footer({
               {consentCopy(locale).settings}
             </button>
             <span className="text-white/20">|</span>
-            <Link href="/inquiry" className="hover:text-white transition-colors">{t('footer.link_spec')}</Link>
-            <span className="text-white/20">|</span>
-            <Link href="/admin" className="hover:text-white transition-colors">{t('footer.link_admin')}</Link>
+            <Link href="/documents" className="hover:text-white transition-colors">{t('footer.link_spec')}</Link>
           </div>
         </div>
       </div>
