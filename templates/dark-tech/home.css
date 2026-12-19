@@ -521,14 +521,10 @@ html.stage-active {
 }
 
 .ts-hero-title-link span {
-  text-decoration: underline transparent;
-  text-decoration-thickness: .055em;
-  text-underline-offset: .16em;
-  transition: text-decoration-color .18s ease;
+  text-decoration: none;
 }
 
 .ts-hero-title-link:hover { color: #8fd3ff; }
-.ts-hero-title-link:hover span { text-decoration-color: currentColor; }
 
 .ts-hero-title-link:focus-visible {
   outline: 3px solid #00a2ff;
