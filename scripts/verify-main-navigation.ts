@@ -255,13 +255,15 @@ try {
   await page.screenshot({path: `${OUT}/nav-desktop-1440-resources.png`})
   await desktopCtx.close()
 
-  /* ---------- 3. 中文与越南语（回退英文）结构一致 ---------- */
+  /* ---------- 3. 中文与越南语结构一致，越南语菜单完整本地化 ---------- */
+  const VIETNAMESE_DIACRITIC = /[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/i
+  const VI_TOP = ['Sản phẩm', 'Giải pháp', 'Tra cứu thay thế', 'Kỹ thuật', 'Tài nguyên', 'Công ty']
   for (const locale of ['zh', 'vi'] as const) {
     const context = await browser.newContext({viewport: {width: 1440, height: 900}, reducedMotion: 'reduce'})
     const locPage = await context.newPage()
     await gotoLocale(locPage, '/', locale)
     const expected = expectedFor(locale)
-    const labels = await locPage.locator('.ts-desktop-nav .ts-nav-item > .ts-nav-link').allInnerTexts()
+    const labels = (await locPage.locator('.ts-desktop-nav .ts-nav-item > .ts-nav-link').allInnerTexts()).map((value) => value.trim())
     assert.deepEqual(labels, expected.map((item) => item.label), `${locale} 一级菜单不一致`)
     await locPage.locator('.ts-desktop-nav .ts-nav-item').first().locator(':scope > .ts-nav-link').hover()
     const mega = locPage.locator('#ts-mega-products')
@@ -271,10 +273,45 @@ try {
     const cta = (await locPage.locator('.ts-desktop-nav .ts-nav-cta--desktop').innerText()).trim()
     assert.equal(cta, uiText(NAV_UI.requestQuote, locale))
     if (locale === 'vi') {
+      assert.deepEqual(labels, VI_TOP, 'vi 一级菜单应显示越南语')
+      assert.equal(cta, 'Yêu cầu báo giá', 'vi 询价按钮应显示越南语')
       assert.ok(!/[\u4e00-\u9fff]/.test(labels.join(' ') + links.join(' ') + cta), 'vi 导航不得出现中文')
+      // 不再回退英文：全部 6 个菜单的分组标题与底部链接都必须是越南语（带变音符号），
+      // 且 Products 第一个子项标题从英文 "Embedded Storage" 变为越南语。
+      assert.equal(links[0], 'Bộ nhớ nhúng', 'vi Products 首个子项未本地化')
+      const headings = expected.flatMap((item) => item.groups.map((group) => group.heading))
+      const footers = expected.flatMap((item) => (item.footer ? [item.footer.label] : []))
+      const untranslated = [...headings, ...footers].filter((text) => !VIETNAMESE_DIACRITIC.test(text))
+      assert.deepEqual(untranslated, [], `vi 菜单仍有英文回退文案: ${untranslated.join(' | ')}`)
+      assert.ok(NAV_UI.requestQuote.vi !== NAV_UI.requestQuote.en, 'vi Request a Quote 不应回退英文')
+      // 越南语标签更长：在 1280（桌面导航显示下限）与 1366 下头部元素不得重叠/溢出。
+      for (const width of [1280, 1366]) {
+        await locPage.setViewportSize({width, height: 800})
+        const metrics = await locPage.evaluate(() => {
+          const header = document.querySelector<HTMLElement>('.ts-header-bar')!
+          const logo = header.querySelector<HTMLElement>('a')!.getBoundingClientRect()
+          const nav = document.querySelector<HTMLElement>('.ts-desktop-nav')!.getBoundingClientRect()
+          const tools = document.querySelector<HTMLElement>('.ts-header-tools')!.getBoundingClientRect()
+          const cta = document.querySelector<HTMLElement>('.ts-nav-cta--desktop')!.getBoundingClientRect()
+          const items = [...document.querySelectorAll<HTMLElement>('.ts-desktop-nav .ts-nav-item')].map((el) => el.getBoundingClientRect())
+          return {
+            overflow: document.documentElement.scrollWidth <= innerWidth + 1,
+            navVisible: nav.width > 0 && nav.height > 0,
+            logoBeforeNav: logo.right <= nav.left + 1,
+            navBeforeTools: nav.right <= tools.left + 1,
+            ctaInsideNav: cta.right <= nav.right + 1,
+            itemsFit: items.every((rect, index) => rect.left >= nav.left - 1 && rect.right <= nav.right + 1 && (index === 0 || rect.left >= items[index - 1].right - 1)),
+            navCount: items.length,
+          }
+        })
+        assert.ok(metrics.overflow, `vi ${width}px 横向溢出`)
+        assert.ok(metrics.navVisible && metrics.navCount === 6, `vi ${width}px 应展示 6 个一级菜单`)
+        assert.ok(metrics.logoBeforeNav && metrics.navBeforeTools && metrics.ctaInsideNav && metrics.itemsFit, `vi ${width}px 头部元素重叠: ${JSON.stringify(metrics)}`)
+      }
+      await locPage.setViewportSize({width: 1440, height: 900})
     }
     await locPage.screenshot({path: `${OUT}/nav-${locale}-1440-mega.png`})
-    note(`${locale === 'zh' ? '中文' : '越南语（回退英文）'}导航结构与英文一致且链接相同`)
+    note(`${locale === 'zh' ? '中文' : '越南语'}导航结构与英文一致且链接相同${locale === 'vi' ? '，顶部菜单与 Mega Menu 已完整本地化' : ''}`)
     await context.close()
   }
 
