@@ -2,15 +2,15 @@ import type {Metadata} from 'next'
 import Link from 'next/link'
 import {cms} from '@/lib/payload'
 import {getServerLocale} from '@/lib/locale'
+import {compareCopy, type CompareCopy} from '@/lib/compare-copy'
 import {compareSpecs, COMPARE_RULE_VERSION, type CompareInput, type CompareResult} from '@/lib/spec-compare'
 import {pageMetadata} from '@/lib/seo'
 
-const description = '逐字段对比两个已发布的真实料号规格；仅展示规格事实与差异。'
-
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getServerLocale()
+  const copy = compareCopy(locale)
   return {
-    ...pageMetadata({title: '规格对比 · Specification Compare', description, path: '/compare', locale}),
+    ...pageMetadata({title: copy.metadataTitle, description: copy.metaDescription, path: '/compare', locale}),
     robots: {index: false, follow: true},
   }
 }
@@ -80,18 +80,18 @@ a{color:#075BC7}
 @media(max-width:640px){h1{font-size:26px}table{font-size:12px}td.label{width:auto}.mobile-verdict{display:block;margin-top:4px;font-size:11px}}
 `
 
-function Table({result}: {result: CompareResult}) {
-  const badge: Record<string, string> = {match: 'MATCH', differs: 'DIFFERS', unknown: 'UNKNOWN'}
+function Table({result, copy}: {result: CompareResult; copy: CompareCopy}) {
+  const badge = copy.verdictLabels
   return (
     <>
       <div className="table-scroll">
         <table>
           <thead>
             <tr>
-              <th>Specification</th>
+              <th>{copy.specificationColumn}</th>
               <th>{result.a.modelNumber}</th>
               <th>{result.b.modelNumber}</th>
-              <th>Result</th>
+              <th>{copy.resultColumn}</th>
             </tr>
           </thead>
           <tbody>
@@ -107,13 +107,13 @@ function Table({result}: {result: CompareResult}) {
         </table>
       </div>
       <div className="basis">
-        <strong>判定依据 · Basis ({result.ruleVersion})</strong>
+        <strong>{copy.basisTitle.replace('{version}', result.ruleVersion)}</strong>
         <ul>{result.basis.map((line, i) => <li key={i}>{line}</li>)}</ul>
       </div>
       <div className="links">
-        <Link href={result.a.href}>查看 {result.a.modelNumber} 产品页 →</Link>
-        <Link href={result.b.href}>查看 {result.b.modelNumber} 产品页 →</Link>
-        <Link href="/inquiry">询价 / 索取样品 →</Link>
+        <Link href={result.a.href}>{copy.viewProductPage.replace('{model}', result.a.modelNumber)}</Link>
+        <Link href={result.b.href}>{copy.viewProductPage.replace('{model}', result.b.modelNumber)}</Link>
+        <Link href="/inquiry">{copy.inquiryLink}</Link>
       </div>
     </>
   )
@@ -123,6 +123,8 @@ export default async function Page({searchParams}: {searchParams: Promise<RawSea
   const params = await searchParams
   const a = pick(params, 'a')
   const b = pick(params, 'b')
+  const locale = await getServerLocale()
+  const copy = compareCopy(locale)
 
   const payload = await cms()
   const {docs: options} = await payload.find({
@@ -147,32 +149,42 @@ export default async function Page({searchParams}: {searchParams: Promise<RawSea
   if (a && b) {
     const [partA, partB] = await Promise.all([loadPart(a), loadPart(b)])
     if (!partA || !partB) {
-      error = `未收录或未确认参数的料号：${[!partA ? a : '', !partB ? b : ''].filter(Boolean).join(', ')}。请使用下方列表中的真实型号，或到选型中心提交料号由 FAE 核验。`
+      const missing = [!partA ? a : '', !partB ? b : ''].filter(Boolean).join(', ')
+      error = copy.errorMissingModels.replace('{models}', missing)
     } else {
-      result = compareSpecs(partA, partB)
+      result = compareSpecs(partA, partB, locale)
     }
   }
 
   return (
     <main className="wrap">
       <style dangerouslySetInnerHTML={{__html: styles}} />
-      <p className="kicker">Engineering tools · 工程工具</p>
-      <h1>规格对比 / Specification Compare</h1>
-      <p className="sub">逐字段对比两个已发布、参数已确认的真实料号。仅展示规格事实与差异。判定版本 {COMPARE_RULE_VERSION}。</p>
+      <p className="kicker">{copy.kicker}</p>
+      <h1>{copy.title}</h1>
+      <p className="sub">{copy.subtitle.replace('{version}', COMPARE_RULE_VERSION)}</p>
 
       <form action="/compare" method="get">
-        <input name="a" list="models" placeholder="料号 A，例如 F35SQA002G-WWT" defaultValue={a} required />
-        <input name="b" list="models" placeholder="料号 B，例如 FS35ND04G-S2Y2QWFI000" defaultValue={b} required />
+        <input name="a" list="models" placeholder={copy.inputPlaceholderA} defaultValue={a} required />
+        <input name="b" list="models" placeholder={copy.inputPlaceholderB} defaultValue={b} required />
         <datalist id="models">{modelNumbers.map((m) => <option key={m} value={m} />)}</datalist>
-        <button type="submit">对比 / Compare</button>
+        <button type="submit">{copy.submit}</button>
       </form>
-      <p className="datalist">可选真实型号 {modelNumbers.length} 个 · 未收录型号请到 <Link href="/products/selection">选型中心</Link> 提交由 FAE 核验</p>
+      <p className="datalist">
+        {copy.optionsCount.replace('{count}', String(modelNumbers.length))}
+        {copy.optionsBeforeLink}
+        <Link href="/products/selection">{copy.optionsLinkLabel}</Link>
+        {copy.optionsAfterLink}
+      </p>
 
       {error && <div className="note">{error}</div>}
       {result && (
         <>
-          {result.categoryDiffers && <div className="note">两个料号品类不同（{result.a.category} / {result.b.category}）；下表仅逐字段展示。</div>}
-          <Table result={result} />
+          {result.categoryDiffers && (
+            <div className="note">
+              {copy.categoryDiffers.replace('{a}', result.a.category).replace('{b}', result.b.category)}
+            </div>
+          )}
+          <Table result={result} copy={copy} />
         </>
       )}
     </main>

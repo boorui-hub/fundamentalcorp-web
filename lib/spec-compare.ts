@@ -6,6 +6,8 @@ import {
   normalizeTemperature,
   normalizeVoltage,
 } from './cross-reference-matching'
+import {compareCopy} from './compare-copy'
+import type {SiteLocale} from './locale'
 
 export type CompareInput = {
   modelNumber: string
@@ -30,17 +32,18 @@ export type CompareResult = {
   basis: string[]
 }
 
-const FIELD_LABELS: Record<string, {en: string; zh: string}> = {
-  capacity: {en: 'Capacity', zh: '容量'},
-  interface: {en: 'Interface', zh: '接口'},
-  protocol: {en: 'Protocol', zh: '协议'},
-  temperature: {en: 'Operating temperature', zh: '工作温度'},
-  package: {en: 'Package', zh: '封装'},
-  voltage: {en: 'Voltage', zh: '电压'},
-  dimensions: {en: 'Dimensions', zh: '尺寸'},
-  dataRate: {en: 'Data rate', zh: '数据速率'},
-  nandFlash: {en: 'NAND type', zh: '介质类型'},
-}
+/* 字段顺序固定；标签与依据文案按 locale 取 compare-copy，en 默认、zh 完整、vi 回退 en。 */
+const FIELD_KEYS = [
+  'capacity',
+  'interface',
+  'protocol',
+  'temperature',
+  'package',
+  'voltage',
+  'dimensions',
+  'dataRate',
+  'nandFlash',
+] as const
 
 /* 真实 CMS 电压多为单轨 "3.3V"，没有 VCC/VCCQ 成对表达，内核 normalizeVoltage 会返回 null。
    对比场景下先试成对规范，取不到则退化为"所有印出的电压数字"集合，缺值为 null 交 unknown。 */
@@ -65,11 +68,12 @@ const normalized = (key: string, value: string | null | undefined): string | nul
   return text.toUpperCase().replace(/\s+/g, ' ')
 }
 
-export function compareSpecs(a: CompareInput, b: CompareInput): CompareResult {
+export function compareSpecs(a: CompareInput, b: CompareInput, locale: SiteLocale = 'en'): CompareResult {
+  const copy = compareCopy(locale)
   const fields: CompareField[] = []
   const unknownKeys: string[] = []
 
-  for (const [key, label] of Object.entries(FIELD_LABELS)) {
+  for (const key of FIELD_KEYS) {
     const rawA = a.specs[key]
     const rawB = b.specs[key]
     const normA = normalized(key, rawA)
@@ -83,7 +87,7 @@ export function compareSpecs(a: CompareInput, b: CompareInput): CompareResult {
     }
     fields.push({
       key,
-      label: label.en,
+      label: copy.fieldLabels[key] ?? key,
       a: rawA?.trim() || '—',
       b: rawB?.trim() || '—',
       verdict,
@@ -91,10 +95,12 @@ export function compareSpecs(a: CompareInput, b: CompareInput): CompareResult {
   }
 
   const basis = [
-    `规则版本 ${COMPARE_RULE_VERSION}`,
-    '字段按规范化值比较；原始值一并显示',
-    unknownKeys.length ? `未知字段不计为相等：${unknownKeys.join(', ')}` : '关键字段均有值',
-    '本页仅做规格对比，按原始值展示差异',
+    copy.basisRuleVersion.replace('{version}', COMPARE_RULE_VERSION),
+    copy.basisNormalized,
+    unknownKeys.length
+      ? copy.basisUnknownFields.replace('{keys}', unknownKeys.join(', '))
+      : copy.basisAllKeyFields,
+    copy.basisFooter,
   ]
 
   return {

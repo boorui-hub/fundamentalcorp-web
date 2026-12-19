@@ -1,6 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {compareSpecs, type CompareInput, type Verdict} from '../lib/spec-compare'
+import {compareCopy} from '../lib/compare-copy'
 
 const part = (overrides: Partial<CompareInput> = {}): CompareInput => ({
   modelNumber: 'F35SQA002G-WWT',
@@ -80,4 +81,57 @@ test('同料号对比全部 match（未知字段仍 unknown）', () => {
   const result = compareSpecs(a, a)
   assert.equal(result.fields.every((f) => f.verdict === 'match' || f.verdict === 'unknown'), true)
   assert.equal(verdict(result, 'dimensions'), 'unknown')
+})
+
+const CJK = /[\u4e00-\u9fff]/
+
+test('默认语言为 en，字段标签与判定依据输出英文且不含中文', () => {
+  const a = part()
+  const result = compareSpecs(a, part({specs: {...a.specs, voltage: ''}}))
+  assert.equal(result.fields.find((f) => f.key === 'capacity')?.label, 'Capacity')
+  assert.equal(result.fields.find((f) => f.key === 'nandFlash')?.label, 'NAND type')
+  assert.equal(result.fields.length, 9)
+  assert.ok(result.basis.some((line) => line.includes('Rule version')))
+  assert.ok(result.basis.some((line) => line.includes('Unknown fields') && line.includes('voltage')))
+  assert.equal(CJK.test(JSON.stringify(result)), false, 'en 输出不应含中文')
+})
+
+test('zh 输出完整中文标签与判定依据', () => {
+  const a = part()
+  const result = compareSpecs(a, part({specs: {...a.specs, voltage: ''}}), 'zh')
+  assert.equal(result.fields.find((f) => f.key === 'capacity')?.label, '容量')
+  assert.equal(result.fields.find((f) => f.key === 'nandFlash')?.label, '介质类型')
+  assert.equal(result.fields.length, 9)
+  assert.ok(result.basis.some((line) => line.includes('规则版本') && line.includes('spec-compare-2026-12-15')))
+  assert.ok(result.basis.some((line) => line.includes('未知字段') && line.includes('voltage')))
+})
+
+test('vi 未翻译文案回退 en，禁止回退中文', () => {
+  const a = part()
+  const result = compareSpecs(a, part({specs: {...a.specs, voltage: ''}}), 'vi')
+  const en = compareSpecs(a, part({specs: {...a.specs, voltage: ''}}), 'en')
+  assert.deepEqual(result, en)
+  assert.equal(CJK.test(JSON.stringify(result)), false, 'vi 回退 en 时不应含中文')
+  const vi = compareCopy('vi')
+  const enCopy = compareCopy('en')
+  assert.deepEqual(vi, enCopy)
+  assert.equal(CJK.test(JSON.stringify(vi)), false, 'vi 页面文案回退 en 时不应含中文')
+})
+
+test('三语页面文案不含禁用词，模板占位符齐全', () => {
+  for (const locale of ['en', 'zh', 'vi'] as const) {
+    const copy = compareCopy(locale)
+    const text = JSON.stringify(copy)
+    for (const word of ['兼容', '替代', 'drop-in', '百分比', '即插即用']) {
+      assert.equal(text.toLowerCase().includes(word.toLowerCase()), false, `${locale} 文案不应含 ${word}`)
+    }
+    for (const key of Object.keys(copy.fieldLabels)) {
+      assert.ok(copy.fieldLabels[key].trim().length > 0, `${locale} 字段标签 ${key} 不应为空`)
+    }
+    assert.ok(copy.subtitle.includes('{version}'), `${locale} 副标题应含版本占位符`)
+    assert.ok(copy.basisTitle.includes('{version}'), `${locale} 依据标题应含版本占位符`)
+    assert.ok(copy.errorMissingModels.includes('{models}'), `${locale} 错误文案应含料号占位符`)
+    assert.ok(copy.apiMissingModels.includes('{models}'), `${locale} API 错误文案应含料号占位符`)
+    assert.ok(copy.viewProductPage.includes('{model}'), `${locale} 产品页链接应含料号占位符`)
+  }
 })
