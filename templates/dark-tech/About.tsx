@@ -1,489 +1,323 @@
 'use client'
 
 import type { SiteSetting } from '@/payload-types'
-import Image from 'next/image'
 import Link from 'next/link'
-import { useEffect, useRef } from 'react'
 import {
   ArrowRight,
-  ArrowUpRight,
-  BadgeCheck,
-  Box,
-  Boxes,
-  Check,
-  CircleCheckBig,
-  Cpu,
-  Factory,
-  FileCheck,
-  FileCheck2,
-  GitMerge,
-  Globe,
-  Headphones,
-  LayoutTemplate,
-  Layers,
+  ClipboardList,
   Mail,
   MapPin,
-  Microscope,
-  Network,
-  PackageCheck,
+  MessageSquare,
+  PackageOpen,
   PhoneCall,
-  Quote,
-  ReceiptText,
-  Scan,
-  SearchCheck,
-  ShieldAlert,
   ShieldCheck,
-  TrendingUp,
-  Upload,
-  UsersRound,
-  Zap
 } from 'lucide-react'
 import { useI18n } from './i18n'
 import { ABOUT_COPY } from './about-copy'
 
-const METRIC_ICONS = [Layers, Zap, ShieldCheck, UsersRound]
-const OVERVIEW_ICONS = [BadgeCheck, BadgeCheck, BadgeCheck]
-const INNOVATION_ICONS = [Cpu, GitMerge, Zap]
-const QUALITY_ICONS = [ShieldAlert, FileCheck, Headphones]
-const FEATURE_ICONS = [FileCheck2, LayoutTemplate, Box, TrendingUp]
-const PROCESS_ICONS = [Upload, SearchCheck, ReceiptText, PackageCheck]
-const PROCESS_TONES = ['is-blue', 'is-navy', 'is-emerald', 'is-violet']
-const HUB_IMAGES = ['/images/about/hub-shenzhen.jpg', '/images/about/hub-hongkong.jpg']
-const TEAM_IMAGES = ['/images/about/team-fae.jpg', '/images/about/team-supply.jpg', '/images/about/team-warehouse.jpg']
+const PROCESS_ICONS = [MessageSquare, PackageOpen, ClipboardList, ShieldCheck]
 
-const HIGHLIGHTS = ({ items, icons }: { items: string[]; icons: typeof OVERVIEW_ICONS }) => (
-  <ul className="ab-highlights">
-    {items.map((item, i) => {
-      const Icon = icons[i] || BadgeCheck
-      return (
-        <li key={item}>
-          <Icon size={16} aria-hidden="true" />
-          <span>{item}</span>
-        </li>
-      )
-    })}
-  </ul>
-)
+const APP_IMAGES = [
+  '/images/about/about-app-industrial.webp',
+  '/images/about/about-app-automotive.webp',
+  '/images/about/about-app-medical.webp',
+  '/images/about/about-app-aiot.webp',
+  '/images/about/about-app-mobile.webp',
+]
+const APP_LINKS = [
+  '/applications/industrial-pc',
+  '/applications/automotive',
+  '/applications/medical',
+  '/applications/ai-edge',
+  '/applications/consumer',
+]
 
 export default function About({ settings }: { settings?: SiteSetting }) {
   const { locale } = useI18n()
   const copy = ABOUT_COPY[locale]
-  const root = useRef<HTMLDivElement>(null)
   const sitePhone = settings?.phone?.trim()
   const siteEmail = settings?.contactEmail?.trim()
 
-  useEffect(() => {
-    const page = root.current
-    if (!page) return
-    const nodes = Array.from(page.querySelectorAll<HTMLElement>('[data-reveal]'))
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      nodes.forEach(node => node.classList.add('is-visible'))
-      return
-    }
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return
-          entry.target.classList.add('is-visible')
-          observer.unobserve(entry.target)
-        })
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -8% 0px' }
-    )
-    nodes.forEach(node => observer.observe(node))
-    return () => observer.disconnect()
-  }, [])
-
   return (
-    <div className="ab-page" ref={root}>
-      <section id="about" className="ab-hero">
-        <div className="ab-wrap">
-          <header className="ab-hero-head">
-            <div className="ab-kicker">
-              <span>{copy.hero.kicker}</span>
-              <i aria-hidden="true">/</i>
-              <span>{copy.hero.kickerNative}</span>
+    <div className="abv-page">
+      <section className="abv-hero">
+        <img
+          src="/images/about/about-hero.webp"
+          alt=""
+          className="abv-hero-bg"
+          fetchPriority="high"
+          decoding="async"
+        />
+        <div className="abv-hero-shade" aria-hidden="true" />
+        <div className="abv-container abv-hero-grid">
+          <div className="abv-hero-copy">
+            <p className="abv-hero-label">{copy.hero.label}</p>
+            <h1>{copy.hero.title}</h1>
+            <p className="abv-hero-body">{copy.hero.body}</p>
+            <div className="abv-hero-actions">
+              <Link href="/products" className="abv-btn abv-btn-primary">
+                {copy.hero.primaryCta}
+                <span aria-hidden="true">→</span>
+              </Link>
+              <Link href="/inquiry" className="abv-btn abv-btn-ghost">
+                {copy.hero.secondaryCta}
+              </Link>
             </div>
-            <h1>
-              <span className="ab-title-lead">{copy.hero.titleLead}</span>
-              <span className="ab-title-accent">{copy.hero.titleAccent}</span>
-            </h1>
-            <p className="ab-hero-sub">
-              {copy.hero.subtitle.map((line, i) => (
-                <span key={i} className="ab-subline">{line}</span>
+          </div>
+          <ul className="abv-chips" aria-label={copy.hero.categoriesLabel}>
+            {copy.hero.categories.map((category) => (
+              <li key={category}>{category}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="about" className="abv-section">
+        <div className="abv-container abv-about-grid">
+          <div className="abv-about-copy">
+            <span className="abv-eyebrow">{copy.about.eyebrow}</span>
+            <h2>{copy.about.title}</h2>
+            <p className="abv-lead">{copy.about.body}</p>
+            <div className="abv-stats">
+              {copy.about.stats.map((stat) => (
+                <div key={stat.label} className="abv-stat">
+                  <strong>{stat.value}</strong>
+                  <span>{stat.label}</span>
+                </div>
               ))}
-            </p>
-          </header>
-
-          <div className="ab-gallery" data-reveal>
-            <figure className="ab-photo ab-photo-main">
-              <Image
-                src="/images/about/team.jpg"
-                alt={copy.hero.team.alt}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 58vw"
+            </div>
+          </div>
+          <figure className="abv-city">
+            <div className="abv-city-media">
+              <img
+                src="/images/about/about-city.webp"
+                alt={copy.about.cityImageAlt}
+                loading="lazy"
+                decoding="async"
               />
-              <div className="ab-photo-shade" aria-hidden="true" />
-              <figcaption>
-                <span className="ab-photo-tag">{copy.hero.team.tag}</span>
-                <p className="ab-photo-title">{copy.hero.team.title}</p>
-                <p className="ab-photo-body">{copy.hero.team.body}</p>
-              </figcaption>
-            </figure>
-
-            <div className="ab-gallery-side">
-              <figure className="ab-photo ab-photo-small is-logistics">
-                <Image
-                  src="/images/about/logistics.jpg"
-                  alt={copy.hero.logistics.alt}
-                  fill
-                  sizes="(max-width: 760px) 100vw, (max-width: 1024px) 50vw, 28vw"
-                />
-                <div className="ab-photo-shade" aria-hidden="true" />
-                <figcaption>
-                  <span className="ab-photo-label"><Boxes size={15} aria-hidden="true" />{copy.hero.logistics.label}</span>
-                  <p className="ab-photo-small-title">{copy.hero.logistics.title}</p>
-                  <p className="ab-photo-meta">{copy.hero.logistics.meta}</p>
-                </figcaption>
-              </figure>
-
-              <figure className="ab-photo ab-photo-small is-lab">
-                <Image
-                  src="/images/about/lab.jpg"
-                  alt={copy.hero.lab.alt}
-                  fill
-                  sizes="(max-width: 760px) 100vw, (max-width: 1024px) 50vw, 28vw"
-                />
-                <div className="ab-photo-shade" aria-hidden="true" />
-                <figcaption>
-                  <span className="ab-photo-label"><Microscope size={15} aria-hidden="true" />{copy.hero.lab.label}</span>
-                  <p className="ab-photo-small-title">{copy.hero.lab.title}</p>
-                  <p className="ab-photo-meta">{copy.hero.lab.meta}</p>
-                </figcaption>
-              </figure>
             </div>
-          </div>
+            <figcaption className="abv-city-note">
+              <span className="abv-pin" aria-hidden="true">
+                <MapPin size={18} />
+              </span>
+              <span>
+                <b>{copy.about.noteTitle}</b>
+                <small>{copy.about.noteBody}</small>
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
 
-          <div className="ab-metrics">
-            {copy.hero.metrics.map((metric, i) => {
-              const Icon = METRIC_ICONS[i] || Layers
-              return (
-                <div key={metric.label} className={`ab-metric is-${metric.tone}`} data-reveal>
-                  <span className="ab-metric-icon"><Icon size={23} aria-hidden="true" /></span>
-                  <div>
-                    <p className="ab-metric-value">{metric.value}</p>
-                    <p className="ab-metric-label">{metric.label}</p>
-                  </div>
-                </div>
-              )
-            })}
+      <section id="products" className="abv-section abv-products">
+        <div className="abv-container">
+          <span id="hardware" className="abv-anchor" aria-hidden="true" />
+          <span id="firmware" className="abv-anchor" aria-hidden="true" />
+          <div className="abv-head">
+            <span className="abv-eyebrow">{copy.products.eyebrow}</span>
+            <h2>{copy.products.title}</h2>
+            <p className="abv-lead">{copy.products.lead}</p>
+          </div>
+          <div className="abv-product-grid">
+            {copy.products.items.map((item, index) => (
+              <div
+                key={item}
+                className={`abv-product${index === 2 || index === 7 ? ' is-green' : ''}`}
+              >
+                <span className="abv-chip-ico" aria-hidden="true" />
+                <b>{item}</b>
+              </div>
+            ))}
+          </div>
+          <div className="abv-product-links">
+            <Link href="/products" className="abv-link-arrow">
+              {copy.products.allLink}
+              <span aria-hidden="true">→</span>
+            </Link>
+            <Link href="/standard-storage/ssd" className="abv-link-arrow">
+              {copy.products.storageLink}
+              <span aria-hidden="true">→</span>
+            </Link>
           </div>
         </div>
       </section>
 
-      <section id="pillars" className="ab-section ab-pillars">
-        <div className="ab-wrap">
-          <header className="ab-section-head" data-reveal>
-            <span className="ab-eyebrow">{copy.pillars.eyebrow}</span>
-            <h2>{copy.pillars.title}</h2>
-            <p>{copy.pillars.desc}</p>
-          </header>
-
-          <article className="ab-pillar" data-reveal>
-            <aside className="ab-pillar-aside">
-              <div className="ab-pillar-no">
-                <span>{copy.pillars.overview.index}</span>
-                <div>
-                  <span className="ab-pillar-label">{copy.pillars.overview.label}</span>
-                  <h3>{copy.pillars.overview.title}</h3>
-                </div>
-              </div>
-              <p className="ab-pillar-intro">{copy.pillars.overview.intro}</p>
-              <HIGHLIGHTS items={copy.pillars.overview.highlights} icons={OVERVIEW_ICONS} />
-            </aside>
-            <div className="ab-pillar-body">
-              <p>{copy.pillars.overview.lead}</p>
-              <div className="ab-callout">
-                <h4><Network size={17} aria-hidden="true" />{copy.pillars.overview.network.title}</h4>
-                <p>{copy.pillars.overview.network.intro}</p>
-                <ul>
-                  {copy.pillars.overview.network.hubs.map(hub => (
-                    <li key={hub.name}>
-                      <strong>{hub.name}</strong>
-                      <span>{hub.body}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <p className="ab-pillar-closing">
-                {copy.pillars.overview.closingLead}
-                <mark>{copy.pillars.overview.closingStrong}</mark>
-              </p>
+      <section id="apps" className="abv-section abv-apps">
+        <img
+          src="/images/about/about-hero.webp"
+          alt=""
+          className="abv-apps-bg"
+          loading="lazy"
+          decoding="async"
+        />
+        <div className="abv-apps-shade" aria-hidden="true" />
+        <div className="abv-container abv-apps-inner">
+          <div className="abv-apps-head">
+            <div>
+              <span className="abv-eyebrow">{copy.applications.eyebrow}</span>
+              <h2>{copy.applications.title}</h2>
+              <p className="abv-lead">{copy.applications.lead}</p>
             </div>
-          </article>
-
-          <article id="standard-storage" className="ab-pillar" data-reveal>
-            <aside className="ab-pillar-aside">
-              <div className="ab-pillar-no">
-                <span>{copy.pillars.innovation.index}</span>
-                <div>
-                  <span className="ab-pillar-label">{copy.pillars.innovation.label}</span>
-                  <h3>{copy.pillars.innovation.title}</h3>
-                </div>
-              </div>
-              <p className="ab-pillar-intro">{copy.pillars.innovation.intro}</p>
-              <HIGHLIGHTS items={copy.pillars.innovation.highlights} icons={INNOVATION_ICONS} />
-            </aside>
-            <div className="ab-pillar-body">
-              <p>
-                {copy.pillars.innovation.lead}
-                <strong>{copy.pillars.innovation.leadStrong}</strong>
-              </p>
-              <div className="ab-feature-grid">
-                {copy.pillars.innovation.features.map((feature, i) => {
-                  const Icon = FEATURE_ICONS[i] || Cpu
-                  const featureId = ['embedded-emmc-ufs', 'embedded-lpddr', 'standard-storage-ssd-dram', 'standard-storage-tf-sd'][i]
-                  const featureLinks = [
-                    [],
-                    [],
-                    [
-                      { label: 'SSD', href: '/standard-storage/ssd' },
-                      { label: locale === 'zh' ? 'DDR 内存条' : 'DDR memory', href: '/standard-storage/dram' },
-                    ],
-                    [
-                      {
-                        label: locale === 'zh' ? 'TF / SD 存储卡' : 'TF / SD cards',
-                        href: '/standard-storage/tf-sd',
-                      },
-                    ],
-                  ][i] || []
-                  return (
-                    <div key={feature.title} id={featureId} className="ab-feature">
-                      <h5><Icon size={16} aria-hidden="true" />{feature.title}</h5>
-                      <p>{feature.body}</p>
-                      {featureLinks.length > 0 ? (
-                        <p className="ab-feature-links">
-                          {featureLinks.map((link) => (
-                            <Link key={link.href} className="ab-feature-link" href={link.href}>
-                              {link.label}
-                              <ArrowRight size={13} aria-hidden="true" />
-                            </Link>
-                          ))}
-                        </p>
-                      ) : null}
-                    </div>
-                  )
-                })}
-              </div>
-              <p className="ab-pillar-outro">{copy.pillars.innovation.outro}</p>
-            </div>
-          </article>
-
-          <article id="quality" className="ab-pillar" data-reveal>
-            <aside className="ab-pillar-aside">
-              <div className="ab-pillar-no">
-                <span>{copy.pillars.quality.index}</span>
-                <div>
-                  <span className="ab-pillar-label">{copy.pillars.quality.label}</span>
-                  <h3>{copy.pillars.quality.title}</h3>
-                </div>
-              </div>
-              <p className="ab-pillar-intro">{copy.pillars.quality.intro}</p>
-              <HIGHLIGHTS items={copy.pillars.quality.highlights} icons={QUALITY_ICONS} />
-            </aside>
-            <div className="ab-pillar-body">
-              <p>
-                {copy.pillars.quality.leadStart}
-                <strong>{copy.pillars.quality.leadStrong}</strong>
-                {copy.pillars.quality.leadEnd}
-              </p>
-              <div className="ab-inspection">
-                <h4><Scan size={17} aria-hidden="true" />{copy.pillars.quality.inspection.title}</h4>
-                <div className="ab-inspection-grid">
-                  {copy.pillars.quality.inspection.levels.map(level => (
-                    <div key={level.title}>
-                      <strong>{level.title}</strong>
-                      <p>{level.body}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div className="ab-services">
-                <h4>{copy.pillars.quality.services.title}</h4>
-                <ul>
-                  {copy.pillars.quality.services.items.map(item => (
-                    <li key={item.title}>
-                      <Check size={16} aria-hidden="true" />
-                      <span>
-                        <strong>{item.title}</strong>
-                        {item.body}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="warehouses" className="ab-section ab-warehouses">
-        <div className="ab-wrap">
-          <header className="ab-section-head ab-center" data-reveal>
-            <span className="ab-eyebrow">{copy.warehouses.eyebrow}</span>
-            <h2>{copy.warehouses.title}</h2>
-            <p>{copy.warehouses.desc}</p>
-          </header>
-
-          <div className="ab-hub-grid">
-            {copy.warehouses.hubs.map((hub, i) => (
-              <article key={hub.title} className={`ab-hub is-${hub.tone}`} data-reveal>
-                <div className="ab-hub-media">
-                  <Image
-                    src={HUB_IMAGES[i] || HUB_IMAGES[0]}
-                    alt={hub.alt}
-                    fill
-                    sizes="(max-width: 900px) 100vw, 45vw"
-                  />
-                  <span className="ab-hub-badge">
-                    {hub.tone === 'blue' ? <MapPin size={14} aria-hidden="true" /> : <Globe size={14} aria-hidden="true" />}
-                    {hub.badge}
-                  </span>
-                  <span className="ab-hub-overlay">{hub.overlay}</span>
-                </div>
-                <div className="ab-hub-content">
-                  <div className="ab-hub-title">
-                    <h3>{hub.title}</h3>
-                    <span>{hub.tag}</span>
-                  </div>
-                  <p className="ab-hub-operator">{hub.operator}</p>
-                  <p className="ab-hub-desc">{hub.body}</p>
-                  <ul className="ab-hub-specs">
-                    {hub.specs.map(spec => (
-                      <li key={spec}>
-                        <CircleCheckBig size={15} aria-hidden="true" />
-                        <span>{spec}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="ab-hub-foot">
-                  <span>{hub.coverage}</span>
-                  <Link href={`/inquiry?product=${encodeURIComponent(hub.action)}`}>
-                    {hub.action}
-                    <ArrowRight size={14} aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
+            <Link href="/inquiry" className="abv-btn abv-btn-light">
+              {copy.applications.cta}
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          <div className="abv-app-grid">
+            {copy.applications.items.map((item, index) => (
+              <Link
+                key={item.title}
+                href={APP_LINKS[index] || '/applications'}
+                className="abv-app-card"
+              >
+                <img
+                  src={APP_IMAGES[index] || APP_IMAGES[0]}
+                  alt={item.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span>{item.title}</span>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="process" className="ab-section ab-process">
-        <div className="ab-wrap">
-          <header className="ab-section-head ab-center" data-reveal>
-            <span className="ab-eyebrow">{copy.process.eyebrow}</span>
-            <h2>
-              {copy.process.titleLine1}
-              <span>{copy.process.titleLine2}</span>
-            </h2>
-            <p>{copy.process.desc}</p>
-          </header>
+      <section id="brands" className="abv-section">
+        <div className="abv-container">
+          <span id="warehouses" className="abv-anchor" aria-hidden="true" />
+          <span id="supply-chain" className="abv-anchor" aria-hidden="true" />
+          <span id="partners" className="abv-anchor" aria-hidden="true" />
+          <div className="abv-brands-grid">
+          <div className="abv-map" role="img" aria-label={copy.brands.mapAlt}>
+            <svg viewBox="0 0 560 300" aria-hidden="true">
+              <defs>
+                <linearGradient id="abv-map-grad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stopColor="#e3edfa" />
+                  <stop offset="1" stopColor="#d3e2f5" />
+                </linearGradient>
+              </defs>
+              <g fill="url(#abv-map-grad)">
+                <path d="M52 96c14-18 38-27 62-24l18 12 8 20-12 12 6 16-16 24-22 6-10 22-18-8-6-30-16-20z" />
+                <path d="M142 158c12-6 22 2 26 16l-4 34-14 40-12-12 2-34-10-24z" />
+                <path d="M232 84c22-16 54-20 82-12 20 6 34 4 52-6 18-8 42-6 58 6l10 20-22 12-6 24-30 10-14 24-24 4-18-18-30 2-18-20-30-6-8-22z" />
+                <path d="M268 146c20-10 42-8 56 6l10 30-16 44-20 26-14-14-4-40-16-28z" />
+                <path d="M390 172c18-12 38-10 52 2l16 24-10 18-32 6-22-16z" />
+                <path d="M452 214c14-8 28-4 34 8l-8 14-22 4-10-12z" />
+              </g>
+              <g fill="#0a68ff" opacity=".9">
+                <circle cx="110" cy="118" r="5" />
+                <circle cx="264" cy="104" r="5" />
+                <circle cx="320" cy="150" r="5" />
+                <circle cx="420" cy="188" r="5" />
+              </g>
+              <g fill="none" stroke="#9dc4f7" strokeWidth="1.4" strokeDasharray="5 6" opacity=".8">
+                <path d="M110 118Q190 60 264 104" />
+                <path d="M264 104Q300 130 320 150" />
+                <path d="M320 150Q380 150 420 188" />
+              </g>
+            </svg>
+          </div>
+          <div>
+            <span className="abv-eyebrow">{copy.brands.eyebrow}</span>
+            <h2>{copy.brands.title}</h2>
+            <p className="abv-lead">{copy.brands.lead}</p>
+            <div className="abv-brand-list">
+              {copy.brands.items.map((brand) => (
+                <div key={brand.name} className={`abv-brand${brand.muted ? ' is-muted' : ''}`}>
+                  {brand.name}
+                </div>
+              ))}
+            </div>
+            <div className="abv-brand-cta">
+              <Link href="/products" className="abv-btn abv-btn-outline">
+                {copy.brands.more}
+                <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
+          </div>
+        </div>
+      </section>
 
-          <div className="ab-process-grid">
-            <div className="ab-process-line" aria-hidden="true" />
-            {copy.process.steps.map((step, i) => {
-              const Icon = PROCESS_ICONS[i] || Upload
+      <section id="process" className="abv-section abv-process">
+        <div className="abv-container">
+          <span id="quality" className="abv-anchor" aria-hidden="true" />
+          <span id="testing" className="abv-anchor" aria-hidden="true" />
+          <div className="abv-process-head">
+            <span className="abv-eyebrow">{copy.process.eyebrow}</span>
+            <h2>{copy.process.title}</h2>
+            <p className="abv-lead">{copy.process.lead}</p>
+          </div>
+          <div className="abv-steps">
+            {copy.process.steps.map((step, index) => {
+              const Icon = PROCESS_ICONS[index] || MessageSquare
               return (
-                <article key={step.title} className={`ab-step ${PROCESS_TONES[i] || 'is-blue'}`} data-reveal>
-                  <div className="ab-step-top">
-                    <span className="ab-step-icon"><Icon size={21} aria-hidden="true" /></span>
-                    <span className="ab-step-no">{String(i + 1).padStart(2, '0')}</span>
+                <div key={step.title} className="abv-step">
+                  <div className="abv-step-ico" aria-hidden="true">
+                    <Icon size={22} />
                   </div>
                   <h3>{step.title}</h3>
                   <p>{step.body}</p>
-                  <span className="ab-step-meta">{step.meta}</span>
-                </article>
+                </div>
               )
             })}
           </div>
-
-          <div className="ab-industries" data-reveal>
-            <div className="ab-industries-head">
-              <span className="ab-industries-icon"><Factory size={19} aria-hidden="true" /></span>
-              <div>
-                <strong>{copy.process.industries.title}</strong>
-                <small>{copy.process.industries.label}</small>
-              </div>
-            </div>
-            <div className="ab-industries-list">
-              {copy.process.industries.items.map(item => <span key={item}>{item}</span>)}
-            </div>
-          </div>
         </div>
       </section>
 
-      <section id="team" className="ab-section ab-team">
-        <div className="ab-wrap">
-          <header className="ab-section-head ab-center" data-reveal>
-            <span className="ab-eyebrow">{copy.team.eyebrow}</span>
+      <section id="team" className="abv-section">
+        <div className="abv-container abv-team-grid">
+          <figure className="abv-team-photo">
+            <img
+              src="/images/about/about-team.webp"
+              alt={copy.team.imageAlt}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <div>
+            <span className="abv-eyebrow">{copy.team.eyebrow}</span>
             <h2>{copy.team.title}</h2>
-            <p>{copy.team.desc}</p>
-          </header>
-
-          <div className="ab-team-grid">
-            {copy.team.cards.map((card, i) => (
-              <article key={card.title} className="ab-team-card" data-reveal>
-                <div className="ab-team-media">
-                  <Image
-                    src={TEAM_IMAGES[i] || TEAM_IMAGES[0]}
-                    alt={card.alt}
-                    fill
-                    sizes="(max-width: 760px) 100vw, (max-width: 1024px) 50vw, 32vw"
-                  />
-                  <span>{card.tag}</span>
-                </div>
-                <div className="ab-team-body">
-                  <h3>{card.title}</h3>
-                  <p>{card.body}</p>
-                  <div className="ab-team-foot">
-                    <span>{card.footLeft}</span>
-                    <strong>{card.footRight}</strong>
-                  </div>
-                </div>
-              </article>
-            ))}
+            <p className="abv-lead">{copy.team.body}</p>
+            <Link href="/inquiry" className="abv-btn abv-btn-primary">
+              {copy.team.cta}
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
 
-      <section id="commitment" className="ab-commitment">
-        <div className="ab-wrap ab-commitment-inner" data-reveal>
-          <span className="ab-quote-icon"><Quote size={30} aria-hidden="true" /></span>
-          <blockquote>
-            <p>
-              {copy.commitment.quoteLead}
-              <span>{copy.commitment.quoteAccent}</span>
-            </p>
-          </blockquote>
-          <div className="ab-commitment-actions">
-            <Link href="/inquiry" className="ab-btn ab-btn-primary">
-              {copy.commitment.primary}
-              <ArrowUpRight size={17} aria-hidden="true" />
+      <section id="contact" className="abv-cta">
+        <img
+          src="/images/about/about-cta.webp"
+          alt=""
+          className="abv-cta-bg"
+          loading="lazy"
+          decoding="async"
+        />
+        <div className="abv-cta-shade" aria-hidden="true" />
+        <div className="abv-container abv-cta-inner">
+          <h2>{copy.cta.title}</h2>
+          <div className="abv-cta-row">
+            <Link href="/inquiry" className="abv-btn abv-btn-light">
+              {copy.cta.button}
+              <span aria-hidden="true">→</span>
             </Link>
-            {sitePhone ? (
-              <a href={`tel:${sitePhone.replace(/[^\d+]/g, '')}`} className="ab-btn ab-btn-secondary">
-                <PhoneCall size={17} aria-hidden="true" />
-                {sitePhone}
-              </a>
-            ) : siteEmail ? (
-              <a href={`mailto:${siteEmail}`} className="ab-btn ab-btn-secondary">
-                <Mail size={17} aria-hidden="true" />
-                {siteEmail}
-              </a>
-            ) : null}
+            <div className="abv-contact-line">
+              {siteEmail ? (
+                <a href={`mailto:${siteEmail}`}>
+                  <Mail size={16} aria-hidden="true" />
+                  {siteEmail}
+                </a>
+              ) : null}
+              {sitePhone ? (
+                <a href={`tel:${sitePhone.replace(/[^\d+]/g, '')}`}>
+                  <PhoneCall size={16} aria-hidden="true" />
+                  {sitePhone}
+                </a>
+              ) : null}
+            </div>
           </div>
         </div>
       </section>
