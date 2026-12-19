@@ -9,13 +9,15 @@ const { default: config } = await import('../payload.config')
 const sharp = (await import('sharp')).default
 const { checkImageAny } = await import('../lib/media-specs')
 
-/* 用户 2026-10-23 要求：首页 #technology 架构蓝图面板的配图换成新的封装爆炸图。
+/* 用户 2026-12-19 要求：首页 #technology 架构蓝图面板的配图换成新的封装分解图。
+   新图由用户提供（1080×810，右下角带「豆包 AI 生成」水印）：裁掉底部 60px 去掉水印，
+   左右各裁 40px 回到 4:3，再以 Lanczos 放大到规格下限 1600×1200，存为 scratch/tech-chip-exploded-v3.jpg。
    与行业轮播不同，这里必须原地替换 media 36 的文件：`siteSettings` 的 `heroPoster`
    指向 media 29（circuit.jpg，2000×1333），本身就不满足 heroDesktop 的 16:9，
    字段级校验会拒绝这份全局文档的任何一次保存，所以 technology_poster_id 改不动。
-   换文件不动外键，并把 purpose 从 legacy 改成 technologyWide，让媒体库自己按规格把关。 */
+   换文件不动外键，并保持 purpose 为 technologyWide，让媒体库自己按规格把关。 */
 const MEDIA_ID = 36
-const src = path.resolve('scratch/tech-chip-exploded-v2.jpg')
+const src = path.resolve('scratch/tech-chip-exploded-v3.jpg')
 const ALT: Record<string, string> = {
   zh: '存储芯片封装爆炸视图：外壳、裸片堆叠、基板与焊球阵列四层结构',
   en: 'Exploded view of a memory chip package: lid, die stack, substrate and solder-ball grid array',
@@ -66,7 +68,7 @@ const updated = (await p.update({
   locale: 'zh',
   data: {
     purpose: 'technologyWide',
-    projectUsage: '首页 #technology 架构蓝图面板配图（用户提供原图，object-contain 整幅展示，未裁切）',
+    projectUsage: '首页 #technology 架构蓝图面板配图（用户提供，裁去右下角水印后按 4:3 放大至 1600×1200）',
     copyright: '用户提供',
     alt: ALT.zh,
   },

@@ -311,14 +311,13 @@
       1600
     ]
   },
-  "tech-chip-exploded-v2.jpg": {
-    "width": 2400,
+  "tech-chip-exploded-v3.jpg": {
+    "width": 1600,
     "variants": [
       480,
       768,
       1200,
-      1600,
-      2400
+      1600
     ]
   },
   "watch.png": {

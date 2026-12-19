@@ -9,9 +9,11 @@ assert.ok(BASE.startsWith('http://127.0.0.1'), 'verification must run against th
 
 const out = 'docs/verification/tech-poster'
 await fs.mkdir(out, { recursive: true })
-const MASTER = 'scratch/tech-chip-exploded-v2.jpg'
-const ASSET = 'public/media/tech-chip-exploded-v2.jpg'
-const FILE = 'tech-chip-exploded-v2.jpg'
+const MASTER = 'scratch/tech-chip-exploded-v3.jpg'
+const ASSET = 'public/media/tech-chip-exploded-v3.jpg'
+const FILE = 'tech-chip-exploded-v3.jpg'
+const VARIANT_PREFIX = '/media/variants/tech-chip-exploded-v3-'
+const RATIO = 1600 / 1200
 const ALT = {
   zh: '存储芯片封装爆炸视图：外壳、裸片堆叠、基板与焊球阵列四层结构',
   en: 'Exploded view of a memory chip package: lid, die stack, substrate and solder-ball grid array',
@@ -79,9 +81,14 @@ try {
       const panel = await page.evaluate(readPanel)
       assert.ok(!panel.missing, `${tag}: #technology has no image`)
       assert.equal(panel.pageImgs, 1, `${tag}: expected a single blueprint image, found ${panel.pageImgs}`)
-      assert.ok(!panel.src.includes('tech-chip-exploded.png'), `${tag}: still pointing at the replaced poster`)
+      assert.ok(!/tech-chip-exploded(?:\.png|-v2\.jpg)/.test(panel.src), `${tag}: still pointing at the replaced poster (${panel.src})`)
+      assert.ok(!/tech-chip-exploded(?:\.png|-v2\.jpg)/.test(panel.currentSrc), `${tag}: currentSrc still the replaced poster (${panel.currentSrc})`)
       assert.ok(
-        panel.src.includes(`/_next/image`) ? new URL(panel.src, BASE).searchParams.get('url') === `/api/media/file/${FILE}` : panel.src.includes(FILE),
+        panel.src.includes(VARIANT_PREFIX)
+          ? true
+          : panel.src.includes('/_next/image')
+            ? new URL(panel.src, BASE).searchParams.get('url') === `/api/media/file/${FILE}`
+            : panel.src.includes(FILE),
         `${tag}: served asset is not ${FILE} (${panel.src})`,
       )
       assert.ok(panel.complete && panel.natural[0] > 0, `${tag}: poster did not decode`)
@@ -111,8 +118,8 @@ try {
       assert.ok(delivered.width > 0 && delivered.height > 0, `${tag}: delivered poster did not decode`)
       const ratio = delivered.width / delivered.height
       assert.ok(
-        Math.abs(ratio - 2400 / 1792) / (2400 / 1792) < 0.02,
-        `${tag}: delivered aspect ${ratio.toFixed(4)} != master ${(2400 / 1792).toFixed(4)} (optimizer cropped it)`,
+        Math.abs(ratio - RATIO) / RATIO < 0.02,
+        `${tag}: delivered aspect ${ratio.toFixed(4)} != master ${RATIO.toFixed(4)} (optimizer cropped it)`,
       )
       // object-contain 按短边贴合：交付分辨率必须不低于画面在页面上占的那条边，否则就是放大发虚。
       const contentWidth = Math.min(panel.rect.width, (panel.rect.height * delivered.width) / delivered.height)
