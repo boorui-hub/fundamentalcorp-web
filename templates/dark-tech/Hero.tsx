@@ -169,7 +169,8 @@ export default function Hero({
       titleHighlight:'Dòng chờ µA|Ghi liền mạch 24/7',
       description:'ePOP, eMMC BGA siêu nhỏ và SPI NAND cho nhẫn thông minh, thiết bị trợ thính và IoT vi mô: tối ưu diện tích bo mạch và duy trì ghi dữ liệu cảm biến liên tục.',
       ctaLabel:'Xem hướng dẫn chọn',
-      ctaHref:'/products/selection'
+      ctaHref:'/products/selection',
+      poster:WEARABLE_RING_POSTER_URL,
     },
     {
       key:'smart_stb',
@@ -181,7 +182,8 @@ export default function Hero({
       titleHighlight:'eMMC 5.1 + SPI NAND + DDR|Tương thích SoC phổ biến',
       description:'eMMC 5.1 8–64GB cho Android TV, SPI/Parallel NAND cho khởi động IPTV, DDR3L/DDR4 cho bộ nhớ làm việc trên Amlogic, HiSilicon, Rockchip và Allwinner.',
       ctaLabel:'Xem chọn lựa STB',
-      ctaHref:'/products/selection'
+      ctaHref:'/products/selection',
+      poster:SET_TOP_BOX_POSTER_URL,
     }
   ] : [
     {
